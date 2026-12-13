@@ -243,21 +243,27 @@
     margin-top: 8px;
     font-size: 13px;
   }
-  .hotel-table {
+  .hotel-table,
+  .price-table {
     table-layout: fixed;
   }
-  .hotel-table th {
+  .hotel-table th,
+  .price-table th {
     position: relative;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .hotel-table td {
+  .hotel-table td,
+  .price-table td {
     overflow: hidden;
   }
   .hotel-table .tbl-input,
   .hotel-table .tbl-input.wide,
   .hotel-table .tbl-input.num,
-  .hotel-table select.tbl-select {
+  .hotel-table select.tbl-select,
+  .price-table .tbl-input,
+  .price-table .tbl-input.wide,
+  .price-table .tbl-input.num {
     min-width: 0;
     width: 100%;
   }
@@ -541,22 +547,24 @@
 
   <div class="summary-box">
     <div class="summary-box-head">
-      <h2>✈️ 已確認航班報價一覽（6 人同行，可直接編輯並即時更新每人預算）</h2>
+      <h2>✈️ 已確認航班報價一覽（6 人同行，可直接編輯內容與拖曳調整欄寬）</h2>
       <div class="box-actions no-print">
+        <button class="sm" onclick="resetFlightColWidths()">↔️ 重設欄寬</button>
         <button class="sm" onclick="addFlightRow()">＋ 新增航段 / 加購行李</button>
         <button class="sm" onclick="resetFlights()">↺ 還原預設航班</button>
         <button class="sm" id="copyFlightBtn" onclick="copyFlightTable()">📋 複製表格（Excel）</button>
       </div>
     </div>
-    <table class="price-table">
+    <table class="price-table" id="flight-table">
+      <colgroup id="flight-colgroup"></colgroup>
       <thead>
-        <tr>
+        <tr id="flight-thead-row">
           <th>日期</th>
           <th>航段與班次</th>
           <th>行李與票價條件</th>
           <th class="r">每人報價（可填外幣）</th>
           <th class="r">6 人總計（TWD）</th>
-          <th class="c no-print" style="width:42px">操作</th>
+          <th class="c no-print">操作</th>
         </tr>
       </thead>
       <tbody id="flight-tbody"></tbody>
@@ -599,10 +607,10 @@
 </div>
 
 <script>
-const STORAGE_KEY = "eu-trip-hotels-italy-v7";
-const FLIGHTS_KEY = "eu-trip-flights-italy-v7";
-const RATES_KEY = "eu-trip-rates-v7";
-const CLOUD_CFG_KEY = "eu-trip-cloud-cfg-v7";
+const STORAGE_KEY = "eu-trip-hotels-italy-v8";
+const FLIGHTS_KEY = "eu-trip-flights-italy-v8";
+const RATES_KEY = "eu-trip-rates-v8";
+const CLOUD_CFG_KEY = "eu-trip-cloud-cfg-v8";
 const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwiF6QB_84RvgGWmATorf2PpxOi03e7aVSrlD-8QwXD_0eXIM-WXr31XIkHNx5iqrze/exec";
 const GROUP_SIZE = 6;
 
@@ -851,7 +859,7 @@ function buildPayload() {
   const fullHotels = {};
   STAYS.forEach(s => { fullHotels[s.id] = getRowData(s, store); });
   return {
-    version: 7,
+    version: 8,
     rates: getRates(),
     hotels: fullHotels,
     flights: loadFlights()
@@ -1097,7 +1105,7 @@ function renderFlightTable() {
   const tbody = document.getElementById("flight-tbody");
   tbody.innerHTML = list.map(f => `
     <tr>
-      <td><input class="tbl-input" style="min-width:92px" placeholder="如：06/15 (二)" value="${esc(f.date)}" oninput="updateFlight('${f.id}','date',this.value)"></td>
+      <td><input class="tbl-input" placeholder="如：06/15 (二)" value="${esc(f.date)}" oninput="updateFlight('${f.id}','date',this.value)"></td>
       <td><input class="tbl-input wide" placeholder="航段與班次說明" value="${esc(f.route)}" oninput="updateFlight('${f.id}','route',this.value)"></td>
       <td><input class="tbl-input wide" placeholder="行李與票價條件" value="${esc(f.note)}" oninput="updateFlight('${f.id}','note',this.value)"></td>
       <td class="r">
@@ -1298,7 +1306,7 @@ function exportData() {
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "italy_16d_v7_backup.json";
+  a.download = "italy_16d_v8_backup.json";
   a.click();
 }
 
@@ -1309,7 +1317,7 @@ function importData(e) {
   reader.onload = () => {
     try {
       const obj = JSON.parse(reader.result);
-      if (obj && (obj.version === 2 || obj.version === 3 || obj.version === 4 || obj.version === 5 || obj.version === 6 || obj.version === 7)) {
+      if (obj && (obj.version === 2 || obj.version === 3 || obj.version === 4 || obj.version === 5 || obj.version === 6 || obj.version === 7 || obj.version === 8)) {
         applyPayload(obj);
       } else {
         saveStore(obj);
@@ -1339,27 +1347,30 @@ function esc(s) {
 }
 
 
-/* ---------- 住宿總表自由調整欄寬（支援滑鼠／觸控與記憶寬度） ---------- */
-const COL_WIDTHS_KEY = "eu-trip-hotel-col-widths-v7";
-const DEFAULT_HOTEL_COL_WIDTHS = [110, 56, 130, 260, 155, 115, 145, 115];
+/* ---------- 表格自由調整欄寬（支援住宿總表與航班報價一覽，滑鼠／觸控與記憶寬度） ---------- */
+const COL_WIDTHS_KEY = "eu-trip-hotel-col-widths-v8";
+const DEFAULT_HOTEL_COL_WIDTHS = [110, 56, 130, 260, 155, 88, 105, 115];
 
-function loadHotelColWidths() {
+const FLIGHT_COL_WIDTHS_KEY = "eu-trip-flight-col-widths-v8";
+const DEFAULT_FLIGHT_COL_WIDTHS = [105, 340, 310, 145, 125, 48];
+
+function loadColWidths(storageKey, defaults) {
   try {
-    const saved = JSON.parse(localStorage.getItem(COL_WIDTHS_KEY));
-    if (Array.isArray(saved) && saved.length === DEFAULT_HOTEL_COL_WIDTHS.length) {
-      return saved.map(w => Math.max(44, Number(w) || 100));
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved) && saved.length === defaults.length) {
+      return saved.map(w => Math.max(40, Number(w) || 100));
     }
   } catch (e) {}
-  return [...DEFAULT_HOTEL_COL_WIDTHS];
+  return [...defaults];
 }
 
-function saveHotelColWidths(widths) {
-  try { localStorage.setItem(COL_WIDTHS_KEY, JSON.stringify(widths)); } catch (e) {}
+function saveColWidths(storageKey, widths) {
+  try { localStorage.setItem(storageKey, JSON.stringify(widths)); } catch (e) {}
 }
 
-function applyHotelColWidths(widths) {
-  const table = document.getElementById("hotel-table");
-  const colgroup = document.getElementById("hotel-colgroup");
+function applyColWidths(tableId, colgroupId, widths) {
+  const table = document.getElementById(tableId);
+  const colgroup = document.getElementById(colgroupId);
   if (!table || !colgroup) return;
   colgroup.innerHTML = widths.map(w => `<col style="width:${w}px">`).join("");
   const totalW = widths.reduce((sum, w) => sum + w, 0);
@@ -1368,13 +1379,18 @@ function applyHotelColWidths(widths) {
 
 function resetHotelColWidths() {
   try { localStorage.removeItem(COL_WIDTHS_KEY); } catch (e) {}
-  applyHotelColWidths([...DEFAULT_HOTEL_COL_WIDTHS]);
+  applyColWidths("hotel-table", "hotel-colgroup", [...DEFAULT_HOTEL_COL_WIDTHS]);
 }
 
-function initHotelColumnResizers() {
-  const widths = loadHotelColWidths();
-  applyHotelColWidths(widths);
-  const ths = document.querySelectorAll("#hotel-thead-row th");
+function resetFlightColWidths() {
+  try { localStorage.removeItem(FLIGHT_COL_WIDTHS_KEY); } catch (e) {}
+  applyColWidths("flight-table", "flight-colgroup", [...DEFAULT_FLIGHT_COL_WIDTHS]);
+}
+
+function initTableColumnResizers(tableId, colgroupId, theadRowId, storageKey, defaults) {
+  const widths = loadColWidths(storageKey, defaults);
+  applyColWidths(tableId, colgroupId, widths);
+  const ths = document.querySelectorAll(`#${theadRowId} th`);
   ths.forEach((th, idx) => {
     const handle = document.createElement("div");
     handle.className = "col-resizer no-print";
@@ -1382,10 +1398,10 @@ function initHotelColumnResizers() {
 
     handle.addEventListener("dblclick", e => {
       e.stopPropagation();
-      const cur = loadHotelColWidths();
-      cur[idx] = DEFAULT_HOTEL_COL_WIDTHS[idx];
-      saveHotelColWidths(cur);
-      applyHotelColWidths(cur);
+      const cur = loadColWidths(storageKey, defaults);
+      cur[idx] = defaults[idx];
+      saveColWidths(storageKey, cur);
+      applyColWidths(tableId, colgroupId, cur);
     });
 
     handle.addEventListener("pointerdown", e => {
@@ -1394,13 +1410,13 @@ function initHotelColumnResizers() {
       handle.setPointerCapture(e.pointerId);
       handle.classList.add("resizing");
       const startX = e.clientX;
-      const curWidths = loadHotelColWidths();
+      const curWidths = loadColWidths(storageKey, defaults);
       const startW = th.getBoundingClientRect().width || curWidths[idx];
 
       const onMove = ev => {
-        const nextW = Math.max(44, Math.round(startW + (ev.clientX - startX)));
+        const nextW = Math.max(40, Math.round(startW + (ev.clientX - startX)));
         curWidths[idx] = nextW;
-        applyHotelColWidths(curWidths);
+        applyColWidths(tableId, colgroupId, curWidths);
       };
 
       const onUp = ev => {
@@ -1408,7 +1424,7 @@ function initHotelColumnResizers() {
         handle.releasePointerCapture(ev.pointerId);
         handle.removeEventListener("pointermove", onMove);
         handle.removeEventListener("pointerup", onUp);
-        saveHotelColWidths(curWidths);
+        saveColWidths(storageKey, curWidths);
       };
 
       handle.addEventListener("pointermove", onMove);
@@ -1420,7 +1436,8 @@ function initHotelColumnResizers() {
 }
 
 // 初始化載入本地快取，並啟動雲端同步
-initHotelColumnResizers();
+initTableColumnResizers("hotel-table", "hotel-colgroup", "hotel-thead-row", COL_WIDTHS_KEY, DEFAULT_HOTEL_COL_WIDTHS);
+initTableColumnResizers("flight-table", "flight-colgroup", "flight-thead-row", FLIGHT_COL_WIDTHS_KEY, DEFAULT_FLIGHT_COL_WIDTHS);
 const initCfg = getCloudConfig();
 document.getElementById("auto-sync-chk").checked = initCfg.autoSync;
 loadRates();
