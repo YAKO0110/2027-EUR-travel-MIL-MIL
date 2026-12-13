@@ -14,6 +14,8 @@
     --accent-light: #f0fdfa;
     --border: #e2e8f0;
     --danger: #dc2626;
+    --ok: #16a34a;
+    --warn: #d97706;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -25,6 +27,8 @@
       --accent-light: #134e4a;
       --border: #334155;
       --danger: #f87171;
+      --ok: #4ade80;
+      --warn: #fbbf24;
     }
   }
   * { box-sizing: border-box; }
@@ -62,6 +66,43 @@
   .meta {
     color: var(--muted);
     font-size: 13px;
+  }
+  .cloud-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .cloud-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .cloud-status.ok { color: var(--ok); }
+  .cloud-status.syncing { color: var(--warn); }
+  .cloud-status.err { color: var(--danger); }
+  .cloud-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .auto-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
   }
   .budget-banner {
     display: flex;
@@ -128,6 +169,10 @@
     font: inherit;
     font-size: 13px;
     cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
   }
   button.primary {
     background: var(--accent);
@@ -197,6 +242,56 @@
     border-collapse: collapse;
     margin-top: 8px;
     font-size: 13px;
+  }
+  .hotel-table {
+    table-layout: fixed;
+  }
+  .hotel-table th {
+    position: relative;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hotel-table td {
+    overflow: hidden;
+  }
+  .hotel-table .tbl-input,
+  .hotel-table .tbl-input.wide,
+  .hotel-table .tbl-input.num,
+  .hotel-table select.tbl-select {
+    min-width: 0;
+    width: 100%;
+  }
+  select.tbl-select {
+    padding: 4px 4px;
+    border: 1px dashed var(--border);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  select.tbl-select:focus {
+    outline: none;
+    border-style: solid;
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+  .col-resizer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 7px;
+    height: 100%;
+    cursor: col-resize;
+    user-select: none;
+    touch-action: none;
+    z-index: 2;
+  }
+  .col-resizer:hover,
+  .col-resizer.resizing {
+    background: var(--accent);
+    opacity: 0.45;
   }
   .price-table th, .price-table td,
   .hotel-table th, .hotel-table td {
@@ -312,12 +407,59 @@
     color: var(--muted);
     font-style: italic;
   }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 999;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    max-width: 540px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .modal-box h3 {
+    margin: 0;
+    font-size: 17px;
+    color: var(--accent);
+  }
+  .modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .modal-field input {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+  }
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 4px;
+  }
   @media print {
     body { background: #fff; color: #000; padding: 0; font-size: 12px; }
-    .actions, .filter-bar, .no-print { display: none !important; }
+    .actions, .filter-bar, .cloud-bar, .col-resizer, .no-print { display: none !important; }
     .summary-box, .day-card { break-inside: avoid; border: 1px solid #ccc; margin-bottom: 8px; padding: 8px 12px; }
     .day-card { border-left: 4px solid #0f766e; }
-    .tbl-input, .rate-input { border: none; padding: 0; }
+    .tbl-input, .tbl-select, .rate-input { border: none; padding: 0; appearance: none; -webkit-appearance: none; }
   }
 </style>
 </head>
@@ -337,6 +479,19 @@
         <button class="primary" onclick="window.print()">列印 / 存成 PDF</button>
       </div>
     </div>
+
+    <div class="cloud-bar no-print">
+      <div class="cloud-status" id="cloud-status">☁️ 準備連線至 Google 雲端...</div>
+      <div class="cloud-actions">
+        <label class="auto-toggle" title="開啟後，修改任何欄位將在 1.5 秒後自動上傳到雲端">
+          <input type="checkbox" id="auto-sync-chk" checked onchange="toggleAutoSync()"> 自動同步
+        </label>
+        <button class="sm" id="btn-pull" onclick="pullFromCloud(true)">⬇️ 載入雲端最新</button>
+        <button class="sm primary" id="btn-push" onclick="pushToCloud(true)">⬆️ 立即儲存至雲端</button>
+        <button class="sm" onclick="openCloudModal()">⚙️ 設定</button>
+      </div>
+    </div>
+
     <div class="budget-banner">
       <div class="budget-row">
         <div class="budget-main">💰 目前每人預算結算：<span id="pp-total">TWD 157,077</span></div>
@@ -352,19 +507,22 @@
 
   <div class="summary-box">
     <div class="summary-box-head">
-      <h2>🏨 住宿總表（已載入最新 14 晚配置，06/13 米蘭留白待補；可直接點擊編輯並自動儲存）</h2>
+      <h2>🏨 住宿總表（已載入最新 14 晚配置，06/13 米蘭留白待補；可拖曳表頭分隔線自由調整欄寬）</h2>
       <div class="box-actions no-print">
+        <button class="sm" onclick="resetHotelColWidths()">↔️ 重設欄寬</button>
         <button class="sm" id="copyBtn" onclick="copyHotelTable()">📋 複製表格（Excel）</button>
       </div>
     </div>
-    <table class="hotel-table">
+    <table class="hotel-table" id="hotel-table">
+      <colgroup id="hotel-colgroup"></colgroup>
       <thead>
-        <tr>
+        <tr id="hotel-thead-row">
           <th>住宿日期</th>
           <th class="c">天數</th>
           <th>區域</th>
           <th>住宿名稱</th>
           <th>房型配置</th>
+          <th>有無早餐</th>
           <th>訂房來源</th>
           <th class="r">價格（總價）</th>
         </tr>
@@ -374,7 +532,7 @@
         <tr>
           <td><strong>合計（台幣結算）</strong></td>
           <td class="c"><strong id="total-nights">14 晚</strong></td>
-          <td colspan="4" class="meta">輸入純數字預設為台幣，輸入 <code>€600</code> 或 <code>JPY 30000</code> 會自動依上方匯率折合台幣結算（06/13 米蘭尚未填入金額）</td>
+          <td colspan="5" class="meta">輸入純數字預設為台幣，輸入 <code>€600</code> 或 <code>JPY 30000</code> 會自動依上方匯率折合台幣結算（06/13 米蘭尚未填入金額）</td>
           <td class="r"><strong id="total-price">TWD 154,421</strong></td>
         </tr>
       </tfoot>
@@ -420,10 +578,32 @@
   <div id="itinerary"></div>
 </div>
 
+<!-- 雲端設定彈窗 -->
+<div class="modal-backdrop" id="cloud-modal" onclick="if(event.target===this)closeCloudModal()">
+  <div class="modal-box">
+    <h3>⚙️ Google Apps Script 雲端同步設定</h3>
+    <div class="modal-field">
+      <label for="cfg-gas-url">Web App 網址（exec）</label>
+      <input type="text" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec">
+    </div>
+    <div class="modal-field">
+      <label for="cfg-gas-token">通關密碼 Token（選填，需與 Apps Script 內 SECRET_TOKEN 一致）</label>
+      <input type="text" id="cfg-gas-token" placeholder="若未設定密碼請留空">
+    </div>
+    <div class="modal-footer">
+      <button onclick="resetGasUrl()">還原預設網址</button>
+      <button onclick="closeCloudModal()">取消</button>
+      <button class="primary" onclick="saveCloudConfig()">儲存並立即載入雲端</button>
+    </div>
+  </div>
+</div>
+
 <script>
-const STORAGE_KEY = "eu-trip-hotels-italy-v3";
-const FLIGHTS_KEY = "eu-trip-flights-italy-v3";
-const RATES_KEY = "eu-trip-rates-v1";
+const STORAGE_KEY = "eu-trip-hotels-italy-v7";
+const FLIGHTS_KEY = "eu-trip-flights-italy-v7";
+const RATES_KEY = "eu-trip-rates-v7";
+const CLOUD_CFG_KEY = "eu-trip-cloud-cfg-v7";
+const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwiF6QB_84RvgGWmATorf2PpxOi03e7aVSrlD-8QwXD_0eXIM-WXr31XIkHNx5iqrze/exec";
 const GROUP_SIZE = 6;
 
 const DEFAULT_FLIGHTS = [
@@ -472,7 +652,8 @@ const STAYS = [
     area: "東京羽田周邊",
     name: "東橫INN 東京羽田機場2號店 (Toyoko Inn Tokyo Haneda Airport No.2)",
     room: "雙人房 × 3 間",
-    source: "飯店官網會員直訂",
+    breakfast: "有",
+    source: "官網",
     price: "9069"
   },
   {
@@ -482,6 +663,7 @@ const STAYS = [
     area: "哥本哈根機場周邊",
     name: "Four Points Flex by Sheraton Copenhagen Airport",
     room: "雙人房 × 3 間",
+    breakfast: "",
     source: "易遊網",
     price: "15228"
   },
@@ -492,6 +674,7 @@ const STAYS = [
     area: "米蘭 Milan（待訂）",
     name: "",
     room: "",
+    breakfast: "",
     source: "",
     price: ""
   },
@@ -502,7 +685,8 @@ const STAYS = [
     area: "馬泰拉 Matera",
     name: "Al Primo Vico",
     room: "雙人房 × 3 間",
-    source: "Booking.com（可免費取消）",
+    breakfast: "",
+    source: "Booking",
     price: "10277"
   },
   {
@@ -512,7 +696,8 @@ const STAYS = [
     area: "莫諾波利 Monopoli",
     name: "ZEUS",
     room: "三臥室公寓",
-    source: "Booking.com（可免費取消）",
+    breakfast: "無",
+    source: "Booking",
     price: "25758"
   },
   {
@@ -522,7 +707,8 @@ const STAYS = [
     area: "馬爾他瓦萊塔 Valletta",
     name: "Mulberry Suites by The LVH Collection",
     room: "雙人房 × 3 間",
-    source: "Booking.com（可免費取消）",
+    breakfast: "",
+    source: "Booking",
     price: "29784"
   },
   {
@@ -532,7 +718,8 @@ const STAYS = [
     area: "拿坡里 Napoli",
     name: "Kalipè B&B",
     room: "雙人房 × 1 ＋ 四人房 × 1",
-    source: "Booking.com（可免費取消）",
+    breakfast: "",
+    source: "Booking",
     price: "11183"
   },
   {
@@ -542,7 +729,8 @@ const STAYS = [
     area: "蘇連多 Sorrento",
     name: "CiaoSud Apartments",
     room: "雙臥房（雙人床 × 3，6 人入住）",
-    source: "Booking.com",
+    breakfast: "無",
+    source: "Booking",
     price: "17402"
   },
   {
@@ -552,7 +740,8 @@ const STAYS = [
     area: "米蘭 Milan",
     name: "Easylife Milano Schiaparelli 2 Centrale",
     room: "三臥室整層公寓（附大露台）",
-    source: "Booking.com（可免費取消）",
+    breakfast: "無",
+    source: "Booking",
     price: "28728"
   }
 ];
@@ -608,6 +797,176 @@ const DATA = [
     plan: "早上 07:55 抵達羽田機場轉搭 10:50 班機返台，13:30 平安抵達台北松山機場。" }
 ];
 
+/* ---------- 雲端設定與同步控制 ---------- */
+let autoSyncTimer = null;
+let isSyncing = false;
+
+function getCloudConfig() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY)) || {};
+    return {
+      url: saved.url || DEFAULT_GAS_URL,
+      token: saved.token || "",
+      autoSync: saved.autoSync !== undefined ? saved.autoSync : true
+    };
+  } catch (e) {
+    return { url: DEFAULT_GAS_URL, token: "", autoSync: true };
+  }
+}
+
+function saveCloudConfigObj(cfg) {
+  try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+}
+
+function setCloudStatus(state, text) {
+  const el = document.getElementById("cloud-status");
+  if (!el) return;
+  el.className = "cloud-status " + (state || "");
+  el.textContent = text;
+}
+
+function toggleAutoSync() {
+  const cfg = getCloudConfig();
+  cfg.autoSync = document.getElementById("auto-sync-chk").checked;
+  saveCloudConfigObj(cfg);
+  if (cfg.autoSync) {
+    scheduleAutoPush();
+  } else if (autoSyncTimer) {
+    clearTimeout(autoSyncTimer);
+  }
+}
+
+function scheduleAutoPush() {
+  const cfg = getCloudConfig();
+  if (!cfg.autoSync || !cfg.url) return;
+  if (autoSyncTimer) clearTimeout(autoSyncTimer);
+  setCloudStatus("syncing", "⏳ 偵測到變更，即將自動同步至雲端...");
+  autoSyncTimer = setTimeout(() => {
+    pushToCloud(false);
+  }, 1500);
+}
+
+function buildPayload() {
+  const store = loadStore();
+  const fullHotels = {};
+  STAYS.forEach(s => { fullHotels[s.id] = getRowData(s, store); });
+  return {
+    version: 7,
+    rates: getRates(),
+    hotels: fullHotels,
+    flights: loadFlights()
+  };
+}
+
+function applyPayload(obj) {
+  if (!obj || typeof obj !== "object") return;
+  if (obj.hotels) saveStore(obj.hotels);
+  if (Array.isArray(obj.flights)) saveFlights(obj.flights);
+  if (obj.rates && obj.rates.eur && obj.rates.jpy) {
+    document.getElementById("rate-eur").value = obj.rates.eur;
+    document.getElementById("rate-jpy").value = obj.rates.jpy;
+    try { localStorage.setItem(RATES_KEY, JSON.stringify(obj.rates)); } catch (e) {}
+  }
+  renderHotelTable();
+  renderFlightTable();
+  renderDays();
+}
+
+async function pullFromCloud(isManual = false) {
+  const cfg = getCloudConfig();
+  if (!cfg.url) {
+    setCloudStatus("err", "⚠️ 尚未設定 Apps Script 網址");
+    return;
+  }
+  if (isSyncing) return;
+  isSyncing = true;
+  setCloudStatus("syncing", "⬇️ 正在從雲端載入最新資料...");
+  try {
+    const sep = cfg.url.includes("?") ? "&" : "?";
+    const reqUrl = cfg.token ? `${cfg.url}${sep}token=${encodeURIComponent(cfg.token)}` : cfg.url;
+    const res = await fetch(reqUrl, { method: "GET" });
+    const json = await res.json();
+    if (json.status === "ok" && json.data) {
+      applyPayload(json.data);
+      setCloudStatus("ok", `☁️ 已載入雲端最新資料（更新時間：${json.updatedAt || "剛剛"}）`);
+    } else if (json.status === "empty") {
+      setCloudStatus("syncing", "☁️ 雲端尚無資料，正在將目前版本初始化上傳...");
+      isSyncing = false;
+      await pushToCloud(false);
+      return;
+    } else {
+      setCloudStatus("err", `❌ 載入失敗：${json.message || "未知錯誤"}`);
+    }
+  } catch (err) {
+    setCloudStatus("err", "❌ 無法連線至雲端（請確認 GAS 部署權限設為「所有人」）");
+  } finally {
+    isSyncing = false;
+  }
+}
+
+async function pushToCloud(isManual = false) {
+  const cfg = getCloudConfig();
+  if (!cfg.url) {
+    setCloudStatus("err", "⚠️ 尚未設定 Apps Script 網址");
+    return;
+  }
+  if (autoSyncTimer) {
+    clearTimeout(autoSyncTimer);
+    autoSyncTimer = null;
+  }
+  if (isSyncing) return;
+  isSyncing = true;
+  setCloudStatus("syncing", "⬆️ 正在同步儲存至 Google 雲端...");
+  try {
+    const body = JSON.stringify({
+      token: cfg.token || "",
+      data: buildPayload()
+    });
+    // 使用 text/plain 避免瀏覽器觸發 CORS OPTIONS 預檢請求，Apps Script 仍可由 e.postData.contents 正常解析 JSON
+    const res = await fetch(cfg.url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: body
+    });
+    const json = await res.json();
+    if (json.status === "ok") {
+      setCloudStatus("ok", `☁️ 已同步至雲端（${json.updatedAt || "剛剛"}）`);
+    } else {
+      setCloudStatus("err", `❌ 同步失敗：${json.message || "未知錯誤"}`);
+    }
+  } catch (err) {
+    setCloudStatus("err", "❌ 上傳雲端失敗（請檢查網路或 GAS 部署設定）");
+  } finally {
+    isSyncing = false;
+  }
+}
+
+function openCloudModal() {
+  const cfg = getCloudConfig();
+  document.getElementById("cfg-gas-url").value = cfg.url;
+  document.getElementById("cfg-gas-token").value = cfg.token;
+  document.getElementById("cloud-modal").classList.add("open");
+}
+
+function closeCloudModal() {
+  document.getElementById("cloud-modal").classList.remove("open");
+}
+
+function resetGasUrl() {
+  document.getElementById("cfg-gas-url").value = DEFAULT_GAS_URL;
+  document.getElementById("cfg-gas-token").value = "";
+}
+
+function saveCloudConfig() {
+  const cfg = getCloudConfig();
+  cfg.url = document.getElementById("cfg-gas-url").value.trim() || DEFAULT_GAS_URL;
+  cfg.token = document.getElementById("cfg-gas-token").value.trim();
+  saveCloudConfigObj(cfg);
+  closeCloudModal();
+  pullFromCloud(true);
+}
+
+/* ---------- 匯率讀取與更新 ---------- */
 function loadRates() {
   try {
     const r = JSON.parse(localStorage.getItem(RATES_KEY));
@@ -629,6 +988,7 @@ function updateRates() {
   const r = getRates();
   try { localStorage.setItem(RATES_KEY, JSON.stringify(r)); } catch (e) {}
   updateTotals();
+  scheduleAutoPush();
 }
 
 function parseToTWD(rawStr, rates) {
@@ -660,6 +1020,7 @@ function getRowData(s, store) {
     area: r.area !== undefined ? r.area : s.area,
     name: r.name !== undefined ? r.name : s.name,
     room: r.room !== undefined ? r.room : s.room,
+    breakfast: r.breakfast !== undefined ? r.breakfast : s.breakfast,
     source: r.source !== undefined ? r.source : s.source,
     price: r.price !== undefined ? r.price : s.price
   };
@@ -672,6 +1033,7 @@ function updateStay(id, field, val) {
   saveStore(store);
   updateTotals();
   renderDays();
+  scheduleAutoPush();
 }
 
 /* ---------- 航班儲存、讀取與編輯 ---------- */
@@ -694,6 +1056,7 @@ function updateFlight(id, field, val) {
   item[field] = val;
   saveFlights(list);
   updateTotals();
+  scheduleAutoPush();
 }
 
 function addFlightRow() {
@@ -707,6 +1070,7 @@ function addFlightRow() {
   });
   saveFlights(list);
   renderFlightTable();
+  scheduleAutoPush();
 }
 
 function deleteFlightRow(id) {
@@ -718,12 +1082,14 @@ function deleteFlightRow(id) {
     saveFlights(list.filter(x => x.id !== id));
   }
   renderFlightTable();
+  scheduleAutoPush();
 }
 
 function resetFlights() {
   if (!confirm("確定還原為預設的 5 筆航班報價資料嗎？")) return;
   try { localStorage.removeItem(FLIGHTS_KEY); } catch (e) {}
   renderFlightTable();
+  scheduleAutoPush();
 }
 
 function renderFlightTable() {
@@ -760,7 +1126,6 @@ function updateTotals() {
   const flights = loadFlights();
   const rates = getRates();
 
-  // 1. 計算住宿總計（台幣）
   let nights = 0;
   let hotelTotalTWD = 0;
   STAYS.forEach(s => {
@@ -774,7 +1139,6 @@ function updateTotals() {
     }
   });
 
-  // 2. 計算航班總計（台幣）並更新每列折合數字
   let flightPP = 0;
   flights.forEach(f => {
     const parsed = parseToTWD(f.pricePP, rates);
@@ -793,11 +1157,9 @@ function updateTotals() {
   document.getElementById("f-total-pp").textContent = fmtTWD(flightPP);
   document.getElementById("f-total-6").textContent = fmtTWD(flightAll);
 
-  // 3. 更新住宿總計
   document.getElementById("total-nights").textContent = `${nights} 晚`;
   document.getElementById("total-price").textContent = fmtTWD(hotelTotalTWD);
 
-  // 4. 更新表頭每人預算結算
   const hotelPP = hotelTotalTWD / GROUP_SIZE;
   const grandPP = flightPP + hotelPP;
   document.getElementById("pp-total").textContent = fmtTWD(grandPP);
@@ -805,11 +1167,31 @@ function updateTotals() {
     `（已確認機票：${fmtTWD(flightPP)} ｜ 住宿分攤(6人均分)：${fmtTWD(hotelPP)} ｜ 6人總計：${fmtTWD(flightAll + hotelTotalTWD)}）`;
 }
 
+function normalizeBreakfast(val) {
+  const v = String(val || "").trim();
+  if (!v) return "";
+  if (v.startsWith("有")) return "有";
+  if (v.startsWith("無")) return "無";
+  return v;
+}
+
+function normalizeSource(val) {
+  const v = String(val || "").trim();
+  if (!v) return "";
+  if (/booking/i.test(v)) return "Booking";
+  if (v.includes("易遊網")) return "易遊網";
+  if (v.includes("官網")) return "官網";
+  if (["Booking", "易遊網", "官網", "其他"].includes(v)) return v;
+  return "其他";
+}
+
 function renderHotelTable() {
   const store = loadStore();
   const tbody = document.getElementById("hotel-tbody");
   tbody.innerHTML = STAYS.map(s => {
     const row = getRowData(s, store);
+    const bfVal = normalizeBreakfast(row.breakfast);
+    const srcVal = normalizeSource(row.source);
     return `
       <tr>
         <td><input class="tbl-input" value="${esc(row.dates)}" oninput="updateStay('${s.id}','dates',this.value)"></td>
@@ -817,7 +1199,22 @@ function renderHotelTable() {
         <td><input class="tbl-input" value="${esc(row.area)}" oninput="updateStay('${s.id}','area',this.value)"></td>
         <td><input class="tbl-input wide" placeholder="輸入飯店 / 公寓名稱" value="${esc(row.name)}" oninput="updateStay('${s.id}','name',this.value)"></td>
         <td><input class="tbl-input" placeholder="如：雙人房×3" value="${esc(row.room)}" oninput="updateStay('${s.id}','room',this.value)"></td>
-        <td><input class="tbl-input" placeholder="如：Booking" value="${esc(row.source)}" oninput="updateStay('${s.id}','source',this.value)"></td>
+        <td>
+          <select class="tbl-select" onchange="updateStay('${s.id}','breakfast',this.value)">
+            <option value="" ${bfVal === "" ? "selected" : ""}>—</option>
+            <option value="有" ${bfVal === "有" ? "selected" : ""}>有</option>
+            <option value="無" ${bfVal === "無" ? "selected" : ""}>無</option>
+          </select>
+        </td>
+        <td>
+          <select class="tbl-select" onchange="updateStay('${s.id}','source',this.value)">
+            <option value="" ${srcVal === "" ? "selected" : ""}>—</option>
+            <option value="Booking" ${srcVal === "Booking" ? "selected" : ""}>Booking</option>
+            <option value="易遊網" ${srcVal === "易遊網" ? "selected" : ""}>易遊網</option>
+            <option value="官網" ${srcVal === "官網" ? "selected" : ""}>官網</option>
+            <option value="其他" ${srcVal === "其他" ? "selected" : ""}>其他</option>
+          </select>
+        </td>
         <td class="r">
           <input class="tbl-input num" placeholder="如：15000" value="${esc(row.price)}" oninput="updateStay('${s.id}','price',this.value)">
           <span class="sub-note" id="h-twd-${s.id}"></span>
@@ -836,7 +1233,7 @@ function renderDays() {
     const stayObj = item.stayId ? STAYS.find(x => x.id === item.stayId) : null;
     const row = stayObj ? getRowData(stayObj, store) : {};
     const priceText = formatPriceDisplay(row.price);
-    const hSummary = stayObj ? [row.name, row.room, row.source ? `(${row.source})` : "", priceText].filter(Boolean).join(" ｜ ") : "";
+    const hSummary = stayObj ? [row.name, row.room, row.breakfast ? `早餐：${row.breakfast}` : "", row.source ? `(${row.source})` : "", priceText].filter(Boolean).join(" ｜ ") : "";
 
     const hay = `${item.day} ${item.date} ${item.route} ${item.nightNote} ${item.traffic} ${item.plan} ${hSummary}`.toLowerCase();
     if (q && !hay.includes(q)) return "";
@@ -867,10 +1264,10 @@ function renderDays() {
 
 function copyHotelTable() {
   const store = loadStore();
-  const header = ["住宿日期", "天數", "區域", "住宿名稱", "房型配置", "訂房來源", "價格"].join("\t");
+  const header = ["住宿日期", "天數", "區域", "住宿名稱", "房型配置", "有無早餐", "訂房來源", "價格"].join("\t");
   const rows = STAYS.map(s => {
     const row = getRowData(s, store);
-    return [row.dates, row.nights, row.area, row.name, row.room, row.source, row.price].join("\t");
+    return [row.dates, row.nights, row.area, row.name, row.room, row.breakfast, row.source, row.price].join("\t");
   });
   const text = [header, ...rows].join("\n");
   navigator.clipboard.writeText(text).then(() => {
@@ -897,19 +1294,11 @@ function copyFlightTable() {
 }
 
 function exportData() {
-  const store = loadStore();
-  const fullHotels = {};
-  STAYS.forEach(s => { fullHotels[s.id] = getRowData(s, store); });
-  const payload = {
-    version: 3,
-    rates: getRates(),
-    hotels: fullHotels,
-    flights: loadFlights()
-  };
+  const payload = buildPayload();
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "italy_16d_v3_backup.json";
+  a.download = "italy_16d_v7_backup.json";
   a.click();
 }
 
@@ -920,20 +1309,15 @@ function importData(e) {
   reader.onload = () => {
     try {
       const obj = JSON.parse(reader.result);
-      if (obj && (obj.version === 2 || obj.version === 3)) {
-        if (obj.hotels) saveStore(obj.hotels);
-        if (Array.isArray(obj.flights)) saveFlights(obj.flights);
-        if (obj.rates && obj.rates.eur && obj.rates.jpy) {
-          document.getElementById("rate-eur").value = obj.rates.eur;
-          document.getElementById("rate-jpy").value = obj.rates.jpy;
-          try { localStorage.setItem(RATES_KEY, JSON.stringify(obj.rates)); } catch (e) {}
-        }
+      if (obj && (obj.version === 2 || obj.version === 3 || obj.version === 4 || obj.version === 5 || obj.version === 6 || obj.version === 7)) {
+        applyPayload(obj);
       } else {
         saveStore(obj);
+        renderHotelTable();
+        renderFlightTable();
+        renderDays();
       }
-      renderHotelTable();
-      renderFlightTable();
-      renderDays();
+      scheduleAutoPush();
     } catch (err) {
       alert("JSON 檔案格式不正確");
     }
@@ -947,16 +1331,103 @@ function resetHotels() {
   try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
   renderHotelTable();
   renderDays();
+  scheduleAutoPush();
 }
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
+
+/* ---------- 住宿總表自由調整欄寬（支援滑鼠／觸控與記憶寬度） ---------- */
+const COL_WIDTHS_KEY = "eu-trip-hotel-col-widths-v7";
+const DEFAULT_HOTEL_COL_WIDTHS = [110, 56, 130, 260, 155, 115, 145, 115];
+
+function loadHotelColWidths() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(COL_WIDTHS_KEY));
+    if (Array.isArray(saved) && saved.length === DEFAULT_HOTEL_COL_WIDTHS.length) {
+      return saved.map(w => Math.max(44, Number(w) || 100));
+    }
+  } catch (e) {}
+  return [...DEFAULT_HOTEL_COL_WIDTHS];
+}
+
+function saveHotelColWidths(widths) {
+  try { localStorage.setItem(COL_WIDTHS_KEY, JSON.stringify(widths)); } catch (e) {}
+}
+
+function applyHotelColWidths(widths) {
+  const table = document.getElementById("hotel-table");
+  const colgroup = document.getElementById("hotel-colgroup");
+  if (!table || !colgroup) return;
+  colgroup.innerHTML = widths.map(w => `<col style="width:${w}px">`).join("");
+  const totalW = widths.reduce((sum, w) => sum + w, 0);
+  table.style.width = totalW + "px";
+}
+
+function resetHotelColWidths() {
+  try { localStorage.removeItem(COL_WIDTHS_KEY); } catch (e) {}
+  applyHotelColWidths([...DEFAULT_HOTEL_COL_WIDTHS]);
+}
+
+function initHotelColumnResizers() {
+  const widths = loadHotelColWidths();
+  applyHotelColWidths(widths);
+  const ths = document.querySelectorAll("#hotel-thead-row th");
+  ths.forEach((th, idx) => {
+    const handle = document.createElement("div");
+    handle.className = "col-resizer no-print";
+    handle.title = "左右拖曳調整欄寬（雙擊恢復預設寬度）";
+
+    handle.addEventListener("dblclick", e => {
+      e.stopPropagation();
+      const cur = loadHotelColWidths();
+      cur[idx] = DEFAULT_HOTEL_COL_WIDTHS[idx];
+      saveHotelColWidths(cur);
+      applyHotelColWidths(cur);
+    });
+
+    handle.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      handle.setPointerCapture(e.pointerId);
+      handle.classList.add("resizing");
+      const startX = e.clientX;
+      const curWidths = loadHotelColWidths();
+      const startW = th.getBoundingClientRect().width || curWidths[idx];
+
+      const onMove = ev => {
+        const nextW = Math.max(44, Math.round(startW + (ev.clientX - startX)));
+        curWidths[idx] = nextW;
+        applyHotelColWidths(curWidths);
+      };
+
+      const onUp = ev => {
+        handle.classList.remove("resizing");
+        handle.releasePointerCapture(ev.pointerId);
+        handle.removeEventListener("pointermove", onMove);
+        handle.removeEventListener("pointerup", onUp);
+        saveHotelColWidths(curWidths);
+      };
+
+      handle.addEventListener("pointermove", onMove);
+      handle.addEventListener("pointerup", onUp);
+    });
+
+    th.appendChild(handle);
+  });
+}
+
+// 初始化載入本地快取，並啟動雲端同步
+initHotelColumnResizers();
+const initCfg = getCloudConfig();
+document.getElementById("auto-sync-chk").checked = initCfg.autoSync;
 loadRates();
 renderHotelTable();
 renderFlightTable();
 renderDays();
+pullFromCloud(false);
 </script>
 </body>
 </html>
