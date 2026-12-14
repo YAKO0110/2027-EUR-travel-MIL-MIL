@@ -350,6 +350,10 @@
     text-align: right;
     min-width: 96px;
   }
+  .tbl-input.price-unbooked {
+    color: var(--muted);
+    opacity: 0.6;
+  }
   .tbl-input.wide {
     min-width: 180px;
   }
@@ -531,6 +535,7 @@
           <th>房型配置</th>
           <th>有無早餐</th>
           <th>訂房來源</th>
+          <th>已預訂</th>
           <th class="r">價格（總價）</th>
         </tr>
       </thead>
@@ -539,7 +544,7 @@
         <tr>
           <td><strong>合計（台幣結算）</strong></td>
           <td class="c"><strong id="total-nights">14 晚</strong></td>
-          <td colspan="5" class="meta">輸入純數字預設為台幣，輸入 <code>€600</code> 或 <code>JPY 30000</code> 會自動依上方匯率折合台幣結算（改期或新增項目價格暫時留白）</td>
+          <td colspan="6" class="meta">輸入純數字預設為台幣，輸入 <code>€600</code> 或 <code>JPY 30000</code> 會自動依上方匯率折合台幣結算（改期或新增項目價格暫時留白）</td>
           <td class="r"><strong id="total-price">TWD 154,421</strong></td>
         </tr>
       </tfoot>
@@ -642,14 +647,14 @@
 </div>
 
 <script>
-const CURRENT_SCHEMA_VERSION = 16;
-const STORAGE_KEY = "eu-trip-hotels-italy-v16";
-const FLIGHTS_KEY = "eu-trip-flights-italy-v16";
-const RATES_KEY = "eu-trip-rates-v16";
-const CLOUD_CFG_KEY = "eu-trip-cloud-cfg-v16";
+const CURRENT_SCHEMA_VERSION = 18;
+const STORAGE_KEY = "eu-trip-hotels-italy-v18";
+const FLIGHTS_KEY = "eu-trip-flights-italy-v18";
+const RATES_KEY = "eu-trip-rates-v18";
+const CLOUD_CFG_KEY = "eu-trip-cloud-cfg-v18";
 const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwiF6QB_84RvgGWmATorf2PpxOi03e7aVSrlD-8QwXD_0eXIM-WXr31XIkHNx5iqrze/exec";
 const GROUP_SIZE = 6;
-const TRANSPORTS_KEY = "eu-trip-transports-italy-v16";
+const TRANSPORTS_KEY = "eu-trip-transports-italy-v18";
 
 const DEFAULT_TRANSPORTS = [
   {
@@ -793,6 +798,7 @@ const STAYS = [
     room: "雙人房 × 3 間",
     breakfast: "有",
     source: "官網",
+    booked: "有",
     price: "9069"
   },
   {
@@ -804,6 +810,7 @@ const STAYS = [
     room: "雙人房 × 3 間",
     breakfast: "有",
     source: "Booking",
+    booked: "有",
     price: "16615"
   },
   {
@@ -815,6 +822,7 @@ const STAYS = [
     room: "雙人房 × 3 間",
     breakfast: "",
     source: "",
+    booked: "無",
     price: ""
   },
   {
@@ -826,6 +834,7 @@ const STAYS = [
     room: "三臥室公寓",
     breakfast: "無",
     source: "Booking",
+    booked: "無",
     price: ""
   },
   {
@@ -837,6 +846,7 @@ const STAYS = [
     room: "雙人房 × 3 間",
     breakfast: "有",
     source: "Booking",
+    booked: "無",
     price: ""
   },
   {
@@ -848,6 +858,7 @@ const STAYS = [
     room: "雙臥房（雙人床 × 3，6 人入住）",
     breakfast: "無",
     source: "Booking",
+    booked: "無",
     price: ""
   },
   {
@@ -859,6 +870,7 @@ const STAYS = [
     room: "雙人房 × 1 ＋ 四人房 × 1",
     breakfast: "無",
     source: "Booking",
+    booked: "有",
     price: "11183"
   },
   {
@@ -870,6 +882,7 @@ const STAYS = [
     room: "雙人房 × 3 間",
     breakfast: "無",
     source: "Booking",
+    booked: "無",
     price: ""
   },
   {
@@ -881,6 +894,7 @@ const STAYS = [
     room: "三臥室整層公寓（附大露台）",
     breakfast: "無",
     source: "Booking",
+    booked: "有",
     price: "28728"
   }
 ];
@@ -1170,6 +1184,7 @@ function getRowData(s, store) {
     room: r.room !== undefined ? r.room : s.room,
     breakfast: r.breakfast !== undefined ? r.breakfast : s.breakfast,
     source: r.source !== undefined ? r.source : s.source,
+    booked: r.booked !== undefined ? r.booked : s.booked,
     price: r.price !== undefined ? r.price : s.price
   };
 }
@@ -1179,6 +1194,12 @@ function updateStay(id, field, val) {
   if (!store[id]) store[id] = {};
   store[id][field] = val;
   saveStore(store);
+  if (field === "booked") {
+    const priceInput = document.getElementById(`h-price-${id}`);
+    if (priceInput) {
+      priceInput.classList.toggle("price-unbooked", normalizeBooked(val) !== "有");
+    }
+  }
   updateTotals();
   renderDays();
   scheduleAutoPush();
@@ -1460,6 +1481,14 @@ function normalizeSource(val) {
   return "其他";
 }
 
+function normalizeBooked(val) {
+  const v = String(val || "").trim();
+  if (!v) return "";
+  if (v.startsWith("有") || v === "是" || /yes|true/i.test(v)) return "有";
+  if (v.startsWith("無") || v === "否" || /no|false/i.test(v)) return "無";
+  return v;
+}
+
 function renderHotelTable() {
   const store = loadStore();
   const tbody = document.getElementById("hotel-tbody");
@@ -1467,6 +1496,7 @@ function renderHotelTable() {
     const row = getRowData(s, store);
     const bfVal = normalizeBreakfast(row.breakfast);
     const srcVal = normalizeSource(row.source);
+    const bkVal = normalizeBooked(row.booked);
     return `
       <tr>
         <td><input class="tbl-input" value="${esc(row.dates)}" oninput="updateStay('${s.id}','dates',this.value)"></td>
@@ -1490,8 +1520,15 @@ function renderHotelTable() {
             <option value="其他" ${srcVal === "其他" ? "selected" : ""}>其他</option>
           </select>
         </td>
+        <td>
+          <select class="tbl-select" onchange="updateStay('${s.id}','booked',this.value)">
+            <option value="" ${bkVal === "" ? "selected" : ""}>—</option>
+            <option value="有" ${bkVal === "有" ? "selected" : ""}>有</option>
+            <option value="無" ${bkVal === "無" ? "selected" : ""}>無</option>
+          </select>
+        </td>
         <td class="r">
-          <input class="tbl-input num" placeholder="如：15000" value="${esc(row.price)}" oninput="updateStay('${s.id}','price',this.value)">
+          <input id="h-price-${s.id}" class="tbl-input num ${bkVal === "有" ? "" : "price-unbooked"}" placeholder="如：15000" value="${esc(row.price)}" oninput="updateStay('${s.id}','price',this.value)">
           <span class="sub-note" id="h-twd-${s.id}"></span>
         </td>
       </tr>`;
@@ -1508,7 +1545,7 @@ function renderDays() {
     const stayObj = item.stayId ? STAYS.find(x => x.id === item.stayId) : null;
     const row = stayObj ? getRowData(stayObj, store) : {};
     const priceText = formatPriceDisplay(row.price);
-    const hSummary = stayObj ? [row.name, row.room, row.breakfast ? `早餐：${row.breakfast}` : "", row.source ? `(${row.source})` : "", priceText].filter(Boolean).join(" ｜ ") : "";
+    const hSummary = stayObj ? [row.name, row.room, row.breakfast ? `早餐：${row.breakfast}` : "", row.source ? `(${row.source})` : "", row.booked ? `已預訂：${row.booked}` : "", priceText].filter(Boolean).join(" ｜ ") : "";
 
     const hay = `${item.day} ${item.date} ${item.route} ${item.nightNote} ${item.traffic} ${item.plan} ${hSummary}`.toLowerCase();
     if (q && !hay.includes(q)) return "";
@@ -1539,10 +1576,10 @@ function renderDays() {
 
 function copyHotelTable() {
   const store = loadStore();
-  const header = ["住宿日期", "天數", "區域", "住宿名稱", "房型配置", "有無早餐", "訂房來源", "價格"].join("\t");
+  const header = ["住宿日期", "天數", "區域", "住宿名稱", "房型配置", "有無早餐", "訂房來源", "已預訂", "價格"].join("\t");
   const rows = STAYS.map(s => {
     const row = getRowData(s, store);
-    return [row.dates, row.nights, row.area, row.name, row.room, row.breakfast, row.source, row.price].join("\t");
+    return [row.dates, row.nights, row.area, row.name, row.room, row.breakfast, row.source, row.booked, row.price].join("\t");
   });
   const text = [header, ...rows].join("\n");
   navigator.clipboard.writeText(text).then(() => {
@@ -1573,7 +1610,7 @@ function exportData() {
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "italy_16d_v16_backup.json";
+  a.download = "italy_16d_v18_backup.json";
   a.click();
 }
 
@@ -1584,7 +1621,7 @@ function importData(e) {
   reader.onload = () => {
     try {
       const obj = JSON.parse(reader.result);
-      if (obj && (obj.version === 2 || obj.version === 3 || obj.version === 4 || obj.version === 5 || obj.version === 6 || obj.version === 7 || obj.version === 8 || obj.version === 9 || obj.version === 10 || obj.version === 11 || obj.version === 12 || obj.version === 13 || obj.version === 14 || obj.version === 15 || obj.version === 16)) {
+      if (obj && (obj.version === 2 || obj.version === 3 || obj.version === 4 || obj.version === 5 || obj.version === 6 || obj.version === 7 || obj.version === 8 || obj.version === 9 || obj.version === 10 || obj.version === 11 || obj.version === 12 || obj.version === 13 || obj.version === 14 || obj.version === 15 || obj.version === 16 || obj.version === 17 || obj.version === 18)) {
         applyPayload(obj);
       } else {
         saveStore(obj);
@@ -1615,13 +1652,13 @@ function esc(s) {
 
 
 /* ---------- 表格自由調整欄寬（支援住宿總表與航班報價一覽，滑鼠／觸控與記憶寬度） ---------- */
-const COL_WIDTHS_KEY = "eu-trip-hotel-col-widths-v16";
-const DEFAULT_HOTEL_COL_WIDTHS = [110, 56, 130, 260, 155, 88, 105, 115];
+const COL_WIDTHS_KEY = "eu-trip-hotel-col-widths-v18";
+const DEFAULT_HOTEL_COL_WIDTHS = [110, 56, 130, 240, 150, 82, 98, 76, 115];
 
-const FLIGHT_COL_WIDTHS_KEY = "eu-trip-flight-col-widths-v16";
+const FLIGHT_COL_WIDTHS_KEY = "eu-trip-flight-col-widths-v18";
 const DEFAULT_FLIGHT_COL_WIDTHS = [105, 340, 310, 145, 125, 48];
 
-const TRANSPORT_COL_WIDTHS_KEY = "eu-trip-transport-col-widths-v16";
+const TRANSPORT_COL_WIDTHS_KEY = "eu-trip-transport-col-widths-v18";
 const DEFAULT_TRANSPORT_COL_WIDTHS = [115, 430, 130, 185, 130, 48];
 
 function loadColWidths(storageKey, defaults) {
