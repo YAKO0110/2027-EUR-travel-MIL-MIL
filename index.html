@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>歐洲 16 天精簡行程與住宿表（東京・哥本哈根・米蘭・南義・馬爾他｜2027/06/11–06/26）</title>
+<title>歐洲 16 天精簡行程與住宿表（東京・哥本哈根・南義・馬爾他・米蘭｜2027/06/11–06/26）</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -263,7 +263,8 @@
   .hotel-table select.tbl-select,
   .price-table .tbl-input,
   .price-table .tbl-input.wide,
-  .price-table .tbl-input.num {
+  .price-table .tbl-input.num,
+  .price-table select.tbl-select {
     min-width: 0;
     width: 100%;
   }
@@ -474,8 +475,8 @@
   <header>
     <div class="header-top">
       <div>
-        <h1>歐洲 16 天行程與住宿表（東京・哥本哈根・米蘭・南義・馬爾他）</h1>
-        <div class="meta">2027/06/11 (五) – 06/26 (六) ｜ 6 人同行 ｜ 14 晚地面住宿（13 晚已訂 + 1 晚待訂）+ 1 晚機上</div>
+        <h1>歐洲 16 天行程與住宿表（東京・哥本哈根・南義・馬爾他・米蘭）</h1>
+        <div class="meta">2027/06/11 (五) – 06/26 (六) ｜ 6 人同行 ｜ 14 晚地面住宿（8 筆原價鎖定 + 1 筆新增待補）+ 1 晚機上</div>
       </div>
       <div class="actions">
         <button onclick="exportData()">匯出 JSON 備份</button>
@@ -513,7 +514,7 @@
 
   <div class="summary-box">
     <div class="summary-box-head">
-      <h2>🏨 住宿總表（已載入最新 14 晚配置，06/13 米蘭留白待補；可拖曳表頭分隔線自由調整欄寬）</h2>
+      <h2>🏨 住宿總表（已更新 14 晚最新配置；改期/新增項目價格留白待確認，可自由調整欄寬）</h2>
       <div class="box-actions no-print">
         <button class="sm" onclick="resetHotelColWidths()">↔️ 重設欄寬</button>
         <button class="sm" id="copyBtn" onclick="copyHotelTable()">📋 複製表格（Excel）</button>
@@ -538,7 +539,7 @@
         <tr>
           <td><strong>合計（台幣結算）</strong></td>
           <td class="c"><strong id="total-nights">14 晚</strong></td>
-          <td colspan="5" class="meta">輸入純數字預設為台幣，輸入 <code>€600</code> 或 <code>JPY 30000</code> 會自動依上方匯率折合台幣結算（06/13 米蘭尚未填入金額）</td>
+          <td colspan="5" class="meta">輸入純數字預設為台幣，輸入 <code>€600</code> 或 <code>JPY 30000</code> 會自動依上方匯率折合台幣結算（改期或新增項目價格暫時留白）</td>
           <td class="r"><strong id="total-price">TWD 154,421</strong></td>
         </tr>
       </tfoot>
@@ -579,6 +580,40 @@
     </table>
   </div>
 
+  <div class="summary-box">
+    <div class="summary-box-head">
+      <h2>🚗 陸路交通預估費用明細（6 人同行；可直接編輯、選取交通方式、調整欄寬並自動計入總預算）</h2>
+      <div class="box-actions no-print">
+        <button class="sm" onclick="resetTransportColWidths()">↔️ 重設欄寬</button>
+        <button class="sm" onclick="addTransportRow()">＋ 新增陸路交通</button>
+        <button class="sm" onclick="resetTransports()">↺ 還原預設交通</button>
+        <button class="sm" id="copyTransportBtn" onclick="copyTransportTable()">📋 複製表格（Excel）</button>
+      </div>
+    </div>
+    <table class="price-table" id="transport-table">
+      <colgroup id="transport-colgroup"></colgroup>
+      <thead>
+        <tr id="transport-thead-row">
+          <th>日期</th>
+          <th>移動路線與行程說明</th>
+          <th>交通工具方式</th>
+          <th class="r">預估費用（6人總價，可填外幣）</th>
+          <th class="r">每人均攤（TWD）</th>
+          <th class="c no-print">操作</th>
+        </tr>
+      </thead>
+      <tbody id="transport-tbody"></tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3"><strong>陸路交通預估小計（台幣結算；輸入 <code>€150</code> 或 <code>JPY 5000</code> 會自動依上方匯率折算）</strong></td>
+          <td class="r"><strong id="t-total-6">TWD 0</strong></td>
+          <td class="r"><strong id="t-total-pp">TWD 0</strong></td>
+          <td class="no-print"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
   <div class="filter-bar">
     <input type="text" id="q" placeholder="輸入日期、城市、航班、住宿或景點關鍵字快速篩選（例如：AZ1655、Mulberry、馬泰拉）..." oninput="renderDays()">
   </div>
@@ -607,48 +642,144 @@
 </div>
 
 <script>
-const STORAGE_KEY = "eu-trip-hotels-italy-v8";
-const FLIGHTS_KEY = "eu-trip-flights-italy-v8";
-const RATES_KEY = "eu-trip-rates-v8";
-const CLOUD_CFG_KEY = "eu-trip-cloud-cfg-v8";
+const CURRENT_SCHEMA_VERSION = 16;
+const STORAGE_KEY = "eu-trip-hotels-italy-v16";
+const FLIGHTS_KEY = "eu-trip-flights-italy-v16";
+const RATES_KEY = "eu-trip-rates-v16";
+const CLOUD_CFG_KEY = "eu-trip-cloud-cfg-v16";
 const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwiF6QB_84RvgGWmATorf2PpxOi03e7aVSrlD-8QwXD_0eXIM-WXr31XIkHNx5iqrze/exec";
 const GROUP_SIZE = 6;
+const TRANSPORTS_KEY = "eu-trip-transports-italy-v16";
+
+const DEFAULT_TRANSPORTS = [
+  {
+    id: "t1",
+    date: "06/11 & 06/12",
+    route: "D1–D2 東京羽田機場 HND ⇄ 大鳥居站（京急機場線往返）",
+    mode: "火車／捷運",
+    priceTotal: "JPY 2,400"
+  },
+  {
+    id: "t2",
+    date: "06/12 & 06/13",
+    route: "D2–D3 哥本哈根機場 CPH ⇄ 市區／飯店往返（地鐵／火車）",
+    mode: "火車／捷運",
+    priceTotal: "€60"
+  },
+  {
+    id: "t3",
+    date: "06/13 (日)",
+    route: "D3 巴里機場 BRI ➔ 機場周邊飯店接駁（2 台計程車或飯店接駁）",
+    mode: "計程車／接駁",
+    priceTotal: "€45"
+  },
+  {
+    id: "t4",
+    date: "06/14 (一)",
+    route: "D4 巴里 BRI ➔ 莫諾波利 Monopoli（FR2 機場快線＋義鐵區域火車）",
+    mode: "火車／捷運",
+    priceTotal: "€60"
+  },
+  {
+    id: "t5",
+    date: "06/15 (二)",
+    route: "D5 波利尼亞諾・蘑菇村阿爾貝羅貝洛一日遊（義鐵火車＋區域巴士）",
+    mode: "火車＋巴士",
+    priceTotal: "€70"
+  },
+  {
+    id: "t6",
+    date: "06/16 (三)",
+    route: "D6 莫諾波利 Monopoli ➔ 馬泰拉 Matera（8–9 人座商務車單程包車）",
+    mode: "私人包車",
+    priceTotal: "€240"
+  },
+  {
+    id: "t7",
+    date: "06/17 (四)",
+    route: "D7 馬泰拉 ➔ 拉維洛・阿瑪菲・波西塔諾 ➔ 蘇連多（全日包車順遊，行李隨車）",
+    mode: "私人包車",
+    priceTotal: "€780"
+  },
+  {
+    id: "t8",
+    date: "06/18 (五)",
+    route: "D8 卡布里島 Capri 一日遊（蘇連多碼頭高速快艇往返＋島上公車／纜車）",
+    mode: "渡輪／快艇",
+    priceTotal: "€330"
+  },
+  {
+    id: "t9",
+    date: "06/19 (六)",
+    route: "D9 蘇連多 ➔ 龐貝古城（停 3h）➔ 拿坡里飯店（半日包車順遊接送）",
+    mode: "私人包車",
+    priceTotal: "€290"
+  },
+  {
+    id: "t10",
+    date: "06/20 (日)",
+    route: "D10 拿坡里飯店 ➔ 拿坡里機場 NAP（6 人分乘 2 台計程車）",
+    mode: "計程車／接駁",
+    priceTotal: "€50"
+  },
+  {
+    id: "t11",
+    date: "06/20–06/22",
+    route: "D10–D12 馬爾他機場接送＋瓦萊塔・姆迪納古城・藍洞交通（包車／計程車／巴士）",
+    mode: "私人包車",
+    priceTotal: "€220"
+  },
+  {
+    id: "t12",
+    date: "06/22 (二)",
+    route: "D12 米蘭馬爾彭薩機場 MXP ➔ 中央車站（Malpensa Express 機場快線）",
+    mode: "火車／捷運",
+    priceTotal: "€78"
+  },
+  {
+    id: "t13",
+    date: "06/23–06/24",
+    route: "D13–D14 科莫湖 Lake Como 區域火車往返＋米蘭市區地鐵交通",
+    mode: "火車／捷運",
+    priceTotal: "€120"
+  },
+  {
+    id: "t14",
+    date: "06/25 (五)",
+    route: "D15 米蘭中央車站 ➔ 馬爾彭薩機場 MXP（Malpensa Express 機場快線）",
+    mode: "火車／捷運",
+    priceTotal: "€78"
+  }
+];
 
 const DEFAULT_FLIGHTS = [
   {
     id: "f1",
     date: "06/11–06/26",
     route: "國際線四段聯程（長榮 BR190/189 ＋ 北歐航空 SAS：TSA-HND-CPH-MXP / MXP-CPH-HND-TSA）",
-    note: "長榮商務艙 D、SAS 商務艙 Z／豪華經濟艙 Z；含 2×32KG 託運；退票 TWD 7,324 起、更改 TWD 0 起（可能需補價差）",
+    note: "長榮商務艙 D、SAS 商務艙 Z／豪經 Z；含 2×32KG 託運；已開票沿用",
     pricePP: "TWD 113,472"
   },
   {
     id: "f2",
-    date: "06/14 (一)",
-    route: "義大利航空 AZ1655（10:55 米蘭林納 LIN → 12:20 巴里 BRI，空中巴士 A220，飛行 1h25m）",
-    note: "商務艙 Z；含 1×23KG 託運行李；不可退票、更改費 TWD 1,097 起",
-    pricePP: "TWD 4,557"
+    date: "06/13 (日)",
+    route: "瑞安航空 FR 278（21:30 米蘭馬爾彭薩 MXP → 23:10 巴里 BRI，Malta Air 營運，飛行 1h40m）",
+    note: "PLUS 票價；含 20KG 託運行李（每人 €150.39）",
+    pricePP: "€150.39"
   },
   {
     id: "f3",
-    date: "06/17 (四)",
-    route: "瑞安航空 FR 7107（08:15 巴里 BRI → 09:35 馬爾他 MLA，Malta Air 營運，飛行 1h20m）",
-    note: "PLUS 票價；含 20KG 託運行李（每人 €60.98）",
-    pricePP: "€60.98"
+    date: "06/20 (日)",
+    route: "瑞安航空 FR1722（14:50 拿坡里 NAP → 16:10 馬爾他 MLA，Malta Air 營運，飛行 1h20m）",
+    note: "PLUS 票價；含 20KG 託運行李（每人 €124.48）",
+    pricePP: "€124.48"
   },
   {
     id: "f4",
-    date: "06/19 (六)",
-    route: "瑞安航空 FR 1723（12:40 馬爾他 MLA → 14:00 拿坡里 NAP，Malta Air 營運，飛行 1h20m）",
-    note: "PLUS 票價；含 20KG 託運行李（每人 €110.98）",
-    pricePP: "€110.98"
-  },
-  {
-    id: "f5",
     date: "06/22 (二)",
-    route: "義大利航空 AZ1298（21:30 拿坡里 NAP → 22:50 米蘭林納 LIN，飛行 1h20m）",
-    note: "商務艙 Z；含 1×23KG 託運行李；不可退票、更改費 TWD 1,097 起",
-    pricePP: "TWD 5,473"
+    route: "瑞安航空 FR5971（19:15 馬爾他 MLA → 21:20 米蘭馬爾彭薩 MXP，Malta Air 營運，飛行 2h05m）",
+    note: "PLUS 票價；含 20KG 託運行李（每人 €81.48）",
+    pricePP: "€81.48"
   }
 ];
 
@@ -668,56 +799,56 @@ const STAYS = [
     id: "s2",
     dates: "06/12 – 06/13",
     nights: 1,
-    area: "哥本哈根機場周邊",
-    name: "Four Points Flex by Sheraton Copenhagen Airport",
+    area: "哥本哈根機場/市區",
+    name: "City Hotel Nebo",
     room: "雙人房 × 3 間",
-    breakfast: "",
-    source: "易遊網",
-    price: "15228"
+    breakfast: "有",
+    source: "Booking",
+    price: "16615"
   },
   {
     id: "s3",
     dates: "06/13 – 06/14",
     nights: 1,
-    area: "米蘭 Milan（待訂）",
-    name: "",
-    room: "",
+    area: "巴里機場周邊 (BRI)",
+    name: "待訂（建議 Parco dei Principi 等機場飯店）",
+    room: "雙人房 × 3 間",
     breakfast: "",
     source: "",
     price: ""
   },
   {
     id: "s4",
-    dates: "06/14 – 06/15",
-    nights: 1,
-    area: "馬泰拉 Matera",
-    name: "Al Primo Vico",
-    room: "雙人房 × 3 間",
-    breakfast: "",
-    source: "Booking",
-    price: "10277"
-  },
-  {
-    id: "s5",
-    dates: "06/15 – 06/17",
+    dates: "06/14 – 06/16",
     nights: 2,
     area: "莫諾波利 Monopoli",
     name: "ZEUS",
     room: "三臥室公寓",
     breakfast: "無",
     source: "Booking",
-    price: "25758"
+    price: ""
+  },
+  {
+    id: "s5",
+    dates: "06/16 – 06/17",
+    nights: 1,
+    area: "馬泰拉 Matera",
+    name: "Al Primo Vico",
+    room: "雙人房 × 3 間",
+    breakfast: "有",
+    source: "Booking",
+    price: ""
   },
   {
     id: "s6",
     dates: "06/17 – 06/19",
     nights: 2,
-    area: "馬爾他瓦萊塔 Valletta",
-    name: "Mulberry Suites by The LVH Collection",
-    room: "雙人房 × 3 間",
-    breakfast: "",
+    area: "蘇連多 Sorrento",
+    name: "CiaoSud Apartments",
+    room: "雙臥房（雙人床 × 3，6 人入住）",
+    breakfast: "無",
     source: "Booking",
-    price: "29784"
+    price: ""
   },
   {
     id: "s7",
@@ -726,7 +857,7 @@ const STAYS = [
     area: "拿坡里 Napoli",
     name: "Kalipè B&B",
     room: "雙人房 × 1 ＋ 四人房 × 1",
-    breakfast: "",
+    breakfast: "無",
     source: "Booking",
     price: "11183"
   },
@@ -734,18 +865,18 @@ const STAYS = [
     id: "s8",
     dates: "06/20 – 06/22",
     nights: 2,
-    area: "蘇連多 Sorrento",
-    name: "CiaoSud Apartments",
-    room: "雙臥房（雙人床 × 3，6 人入住）",
+    area: "馬爾他瓦萊塔 Valletta",
+    name: "Mulberry Suites by The LVH Collection",
+    room: "雙人房 × 3 間",
     breakfast: "無",
     source: "Booking",
-    price: "17402"
+    price: ""
   },
   {
     id: "s9",
     dates: "06/22 – 06/25",
     nights: 3,
-    area: "米蘭 Milan",
+    area: "米蘭中央車站周邊",
     name: "Easylife Milano Schiaparelli 2 Centrale",
     room: "三臥室整層公寓（附大露台）",
     breakfast: "無",
@@ -756,53 +887,53 @@ const STAYS = [
 
 const DATA = [
   { day: "D1", date: "06/11 (五)", route: "台北 TSA → 東京 HND", stayId: "s1", nightNote: "宿：東京羽田周邊（1 晚）",
-    traffic: "✈️ 長榮航空 BR190（16:20 台北松山 TSA T1 → 20:20 東京羽田 HND T3，商務艙 D，波音 787-10，飛行 3h00m，行李 2×32KG）｜四段聯程機票：每人 TWD 113,472（6 人共 TWD 680,832）",
-    plan: "下午由松山機場出發，20:20 降落羽田後入境並領行李（隔天 11:05 起飛需重新託運）。搭京急機場線 5 分鐘至大鳥居站，步行 4 分鐘入住羽田東橫 INN 休息。" },
-  { day: "D2", date: "06/12 (六)", route: "東京 HND → 哥本哈根 CPH（轉機過夜）", stayId: "s2", nightNote: "宿：哥本哈根機場周邊（1 晚）",
-    traffic: "✈️ 北歐航空 SK984（11:05 東京羽田 HND T3 → 17:30 哥本哈根 CPH T3，商務艙 Z，空中巴士 A359，飛行 13h25m，於哥本哈根轉機 23h30m，行李直掛米蘭 MXP）",
-    plan: "行李直掛米蘭，僅能使用隨身行李入境。飯店在機場旁但需步行約 1.7 公里（從 T3 搭免費接駁巴士到租車點下車再步行）；隔日班機為 17:00 起飛，今晚可充分休息。" },
-  { day: "D3", date: "06/13 (日)", route: "哥本哈根 CPH → 米蘭 MXP", stayId: "s3", nightNote: "宿：米蘭（1 晚・待訂）",
-    traffic: "✈️ 北歐航空 SK687（17:00 哥本哈根 CPH T3 → 19:10 米蘭馬爾彭薩 MXP T1，豪華經濟艙 Z，空中巴士 A320，飛行 2h10m）＋ 🚄 機場快線 Malpensa Express 進市區",
-    plan: "白天在哥本哈根有充裕時間（建議約 14:30 前返回機場即可），可輕鬆進市區新港（Nyhavn）或市中心散步午餐。19:10 飛抵米蘭 MXP 領取 6 人行李後進市區入住（建議選中央車站周邊，方便隔天一早前往 LIN 機場）。" },
-  { day: "D4", date: "06/14 (一)", route: "米蘭 LIN → 巴里 BRI → 馬泰拉 Matera", stayId: "s4", nightNote: "宿：馬泰拉（1 晚）",
-    traffic: "🚕 飯店赴米蘭林納機場 LIN（車程約 20m）＋ ✈️ 義大利航空 AZ1655（10:55 LIN → 12:20 巴里 BRI，商務艙 Z，A220，飛行 1h25m｜每人 TWD 4,557，含 1×23KG 託運）＋ 🚗 巴里機場私人包車直達馬泰拉（8–9 人座小巴，車程約 1h）",
-    plan: "原定巴里住宿已取消。12:20 飛抵巴里機場後由包車司機接機直奔馬泰拉（約 13:50 前抵達），入住 Sassi 洞穴城區並保留完整下午與黃昏時光，欣賞絕美點燈夜景（6 月白天炎熱建議備水防曬，階梯多行李宜輕）。" },
-  { day: "D5", date: "06/15 (二)", route: "馬泰拉 Matera → 莫諾波利 Monopoli", stayId: "s5", nightNote: "宿：莫諾波利（第 1/2 晚）",
-    traffic: "🚗 包車（8–9 人座小巴，馬泰拉直達莫諾波利約 1–1.5 小時，不再繞回巴里）",
-    plan: "退房後從馬泰拉直接包車前往海濱漁村莫諾波利，下午入住市中心三臥室公寓（連住 2 晚免搬行李），傍晚海邊散步與海鮮晚餐。" },
-  { day: "D6", date: "06/16 (三)", route: "波利尼亞諾・阿爾貝羅貝洛一日遊", stayId: "s5", nightNote: "宿：莫諾波利（第 2/2 晚）",
-    traffic: "🚗 包車一整天（6 人分攤，莫諾波利往返）",
-    plan: "上午先到懸崖小鎮波利尼亞諾（Polignano a Mare），下午前往世界遺產蘑菇村阿爾貝羅貝洛（Alberobello）深度觀光（時間充裕可順遊奧斯圖尼 Ostuni 白城），傍晚返回莫諾波利早點休息。" },
-  { day: "D7", date: "06/17 (四)", route: "莫諾波利 → 巴里 BRI → 馬爾他瓦萊塔 Valletta", stayId: "s6", nightNote: "宿：馬爾他瓦萊塔（第 1/2 晚）",
-    traffic: "🚗 清晨 05:00–05:15 包車／計程車赴巴里機場（約 45m–1h）＋ ✈️ 瑞安航空 FR 7107（08:15 BRI → 09:35 MLA，Malta Air 營運，飛行 1h20m｜PLUS 含 20kg 託運：每人 €60.98）",
-    plan: "清晨火車班次少務必包車赴機場。09:35 抵達馬爾他先寄放行李，上午起逛首都瓦萊塔：舊薄荷街、聖若望副主教座堂、上巴拉卡花園（連住 2 晚，馬爾他使用英式三孔插座）。" },
-  { day: "D8", date: "06/18 (五)", route: "姆迪納古城 Mdina・藍洞 Blue Grotto", stayId: "s6", nightNote: "宿：馬爾他瓦萊塔（第 2/2 晚）",
-    traffic: "🚌 當地巴士 / 交通",
-    plan: "全日深入參觀中世紀寧靜之城姆迪納（Mdina），並前往藍洞（Blue Grotto）搭小船（藍洞視海況可能停開，請預留備案）；晚間返回瓦萊塔早點休息。" },
-  { day: "D9", date: "06/19 (六)", route: "瓦萊塔 → 馬爾他 MLA → 拿坡里 Napoli", stayId: "s7", nightNote: "宿：拿坡里（1 晚）",
-    traffic: "🚕 上午約 09:30 計程車／巴士赴機場 ＋ ✈️ 瑞安航空 FR 1723（12:40 MLA → 14:00 NAP，Malta Air 營運，飛行 1h20m｜PLUS 含 20kg 託運：每人 €110.98）",
-    plan: "上午在瓦萊塔輕鬆逛到約 09:30 再出發赴機場。14:00 抵達拿坡里入住後下午市區漫步，傍晚晚餐朝聖百年披薩老店（週六人潮多建議先訂位或避開尖峰）。" },
-  { day: "D10", date: "06/20 (日)", route: "拿坡里 → 龐貝古城 Pompeii → 蘇連多 Sorrento", stayId: "s8", nightNote: "宿：蘇連多（第 1/2 晚）",
-    traffic: "🚄 維蘇威地方鐵道 Circumvesuviana（拿坡里 → 龐貝 → 蘇連多）",
-    plan: "全日探索火山灰凝結的龐貝古城（週日人多且 6 月炎熱，建議開門即進場並自備水與帽子），傍晚搭火車抵達南義度假門戶蘇連多入住（連住 2 晚，舊城區中心步行可達車站與碼頭）。" },
-  { day: "D11", date: "06/21 (一)", route: "卡布里島 Capri 一日遊", stayId: "s8", nightNote: "宿：蘇連多（第 2/2 晚）",
+    traffic: "✈️ 長榮航空 BR190（16:20 台北松山 TSA T1 → 20:20 東京羽田 HND T3，商務艙 D，787-10，飛行 3h00m，行李 2×32KG）＋ 京急機場線至大鳥居站（5 分鐘）",
+    plan: "入境領取託運行李（隔天 11:05 起飛需重新掛行李），步行 4 分鐘入住飯店休息。" },
+  { day: "D2", date: "06/12 (六)", route: "東京 HND → 哥本哈根 CPH（轉機過夜）", stayId: "s2", nightNote: "宿：哥本哈根機場/市區（1 晚）",
+    traffic: "✈️ 北歐航空 SK984（11:05 羽田 HND T3 → 17:30 哥本哈根 CPH T3，商務艙 Z，A359，飛行 13h25m，於哥本哈根轉機 23h30m）",
+    plan: "行李直掛米蘭 MXP，僅攜帶隨身行李入境哥本哈根休息調整時差。" },
+  { day: "D3", date: "06/13 (日)", route: "哥本哈根 CPH → 米蘭 MXP → 巴里 BRI", stayId: "s3", nightNote: "宿：巴里機場周邊（1 晚・待訂）",
+    traffic: "✈️ 北歐航空 SK687（17:00 CPH T3 → 19:10 米蘭 MXP T1，豪經艙 Z，飛行 2h10m）＋ ✈️ 瑞安航空 FR 278（21:30 米蘭 MXP T1 → 23:10 巴里 BRI，Malta Air 營運，飛行 1h40m｜PLUS 含 20kg 託運：每人 €150.39）",
+    plan: "白天在哥本哈根市區（新港 Nyhavn）悠閒散步午餐，約 14:30 返回機場即可；19:10 抵米蘭 MXP T1 入境領取 6 人大行李後，於同航廈轉搭 21:30 瑞安航空飛往巴里（轉機間隔 2h20m），23:10 抵達後入住機場旁飯店休息（原米蘭 LIN 住宿已取消）。" },
+  { day: "D4", date: "06/14 (一)", route: "巴里 BRI → 莫諾波利 Monopoli", stayId: "s4", nightNote: "宿：莫諾波利（第 1/2 晚）",
+    traffic: "🚄 FR2 機場快線（約 15m 至巴里中央車站 Bari Centrale）＋ 🚄 義鐵 Trenitalia 區域火車（約 30–40m 直達 Monopoli，6 人總計約 €56–€62）",
+    plan: "睡飽退房後前往巴里機場站搭 FR2 機場快線進巴里中央車站，站內轉乘義鐵區域火車直達莫諾波利（出站步行即可進公寓，連住 2 晚免搬行李），傍晚老城散步與海鮮晚餐。" },
+  { day: "D5", date: "06/15 (二)", route: "波利尼亞諾・蘑菇村阿爾貝羅貝洛一日遊", stayId: "s4", nightNote: "宿：莫諾波利（第 2/2 晚）",
+    traffic: "🚄 義鐵區域火車（莫諾波利 ⇄ 波利尼亞諾 Polignano a Mare，車程約 5 分鐘，每人 €1.5）＋ 🚌 區域巴士（往返蘑菇村 Alberobello，車程約 35–45 分鐘，6 人全日總計約 €55–€85）",
+    plan: "輕裝出門免帶行李：上午搭 5 分鐘火車前往懸崖海濱小鎮波利尼亞諾（Polignano a Mare）拍照散步；下午轉搭區域巴士前往世界遺產蘑菇村阿爾貝羅貝洛（Alberobello）參觀（留意回程末班巴士時間），傍晚返回莫諾波利。" },
+  { day: "D6", date: "06/16 (三)", route: "莫諾波利 Monopoli → 馬泰拉 Matera", stayId: "s5", nightNote: "宿：馬泰拉（1 晚）",
+    traffic: "🚗 包車（8–9 人座商務車，莫諾波利直達馬泰拉，車程約 1 小時）",
+    plan: "下午抵達千年石窟古城馬泰拉，入住 Sassi 洞穴城區並保留完整黃昏時光，欣賞絕美石屋點燈夜景。" },
+  { day: "D7", date: "06/17 (四)", route: "馬泰拉 → 阿瑪菲海岸（拉維洛・阿瑪菲・波西塔諾）→ 蘇連多", stayId: "s6", nightNote: "宿：蘇連多（第 1/2 晚）",
+    traffic: "🚗 全日 6 人包車順遊（8–9 人座商務車，行李全程隨車由司機看顧）",
+    plan: "08:00 馬泰拉退房出發往西行駛（車程約 2h45m）→ 10:45–12:00 俯瞰海灣全景的山城拉維洛（Ravello）→ 12:15–14:30 阿瑪菲小鎮（Amalfi）海濱午餐與主教座堂 → 14:30–16:30 懸崖彩色小鎮波西塔諾（Positano）散步拍照 → 17:15 抵達蘇連多（Sorrento）入住公寓（連住 2 晚）。" },
+  { day: "D8", date: "06/18 (五)", route: "卡布里島 Capri 一日遊", stayId: "s6", nightNote: "宿：蘇連多（第 2/2 晚）",
     traffic: "⛴️ 蘇連多碼頭高速快艇往返",
-    plan: "清晨搭快艇進卡布里島藍洞，下午在安那卡布里搭單人纜車登索拉羅山頂看海景，傍晚返回蘇連多（若遇停航或海況不佳，可與 D12 阿瑪菲對調）。" },
-  { day: "D12", date: "06/22 (二)", route: "蘇連多 → 阿瑪菲海岸 → 拿坡里 NAP → 米蘭 LIN", stayId: "s9", nightNote: "宿：米蘭（第 1/3 晚）",
-    traffic: "🚗 全日私人包車遊阿瑪菲海岸並送達拿坡里機場 NAP ＋ ✈️ 義大利航空 AZ1298（21:30 NAP → 22:50 米蘭林納 LIN，商務艙 Z，飛行 1h20m｜每人 TWD 5,473，含 1×23KG 託運）",
-    plan: "退房行李隨車，整天包車悠閒遊覽波西塔諾、阿瑪菲與拉維洛（Ravello），約 19:00 前送達拿坡里機場即可；22:50 飛抵米蘭林納機場（LIN，離市區近），搭計程車約 20 分鐘入住中央車站周邊公寓（請提前向房東確認夜間自助入住方式）。" },
-  { day: "D13", date: "06/23 (三)", route: "科莫湖 Lake Como / 米蘭採買彈性日", stayId: "s9", nightNote: "宿：米蘭（第 2/3 晚）",
-    traffic: "🚄 捷運 / 區域火車",
-    plan: "彈性日：可安排半日遊前往近郊科莫湖感受湖光山色，或於米蘭大教堂周邊採買；若想休息亦可取消科莫湖。" },
-  { day: "D14", date: "06/24 (四)", route: "米蘭市區文化巡禮", stayId: "s9", nightNote: "宿：米蘭（第 3/3 晚）",
+    plan: "清晨搭快艇登島參觀藍洞（Blue Grotto），下午在安那卡布里搭單人纜車登索拉羅山頂俯瞰海景，傍晚返回蘇連多逛舊城吃晚餐。" },
+  { day: "D9", date: "06/19 (六)", route: "蘇連多 → 龐貝古城 Pompeii → 拿坡里 Napoli", stayId: "s7", nightNote: "宿：拿坡里（1 晚）",
+    traffic: "🚗 包車順遊接送（蘇連多 → 龐貝 35–40m → 拿坡里飯店 25–30m，行李全程放車上）",
+    plan: "08:30 蘇連多退房出發 → 09:10–12:00 抵達龐貝古城一開門即進場參觀（避開午後烈日，停留約 2.5–3 小時，6 件大行李鎖在包車內免寄物）→ 12:30 進入拿坡里市中心享用百年披薩老店午餐，辦理入住後下午逛老城區、翁貝托長廊與海岸散步。" },
+  { day: "D10", date: "06/20 (日)", route: "拿坡里 NAP → 馬爾他 MLA", stayId: "s8", nightNote: "宿：馬爾他瓦萊塔（第 1/2 晚）",
+    traffic: "🚕 約 12:30 計程車赴機場（車程約 15–20 分鐘）＋ ✈️ 瑞安航空 FR1722（14:50 拿坡里 NAP → 16:10 馬爾他 MLA，Malta Air 執飛，飛行 1h20m｜PLUS 含 20kg 託運：每人 €124.48）",
+    plan: "上午在拿坡里吃早餐、步行前往拿坡里國家考古博物館（MANN）看龐貝真品壁畫與馬賽克；中午赴機場搭 14:50 班機飛往馬爾他，傍晚入住首都瓦萊塔。" },
+  { day: "D11", date: "06/21 (一)", route: "馬爾他深度巡禮（瓦萊塔・姆迪納古城・藍洞）", stayId: "s8", nightNote: "宿：馬爾他瓦萊塔（第 2/2 晚）",
+    traffic: "🚗 包車一日遊或當地計程車／巴士",
+    plan: "上午參觀首都瓦萊塔（聖若望副主教座堂、上巴拉卡花園），下午前往中世紀寧靜之城姆迪納（Mdina）與藍洞（Blue Grotto）搭小船（馬爾他使用英式三孔插座）。" },
+  { day: "D12", date: "06/22 (二)", route: "馬爾他 MLA → 米蘭 MXP", stayId: "s9", nightNote: "宿：米蘭中央車站周邊（第 1/3 晚）",
+    traffic: "🚕 約 16:45 計程車赴機場 ＋ ✈️ 瑞安航空 FR5971（19:15 馬爾他 MLA → 21:20 米蘭馬爾彭薩 MXP，Malta Air 執飛，飛行 2h05m｜PLUS 含 20kg 託運：每人 €81.48）＋ 🚄 機場快線 Malpensa Express（約 50m）或包車進中央車站",
+    plan: "白天在馬爾他瓦萊塔與三姐妹城悠閒觀光採買，傍晚赴機場搭 19:15 班機；21:20 飛抵米蘭馬爾彭薩機場（MXP），領行李後搭機場快線直達米蘭中央車站周邊公寓入住（連住 3 晚，請提前向房東確認晚間 22:30 後入住方式）。" },
+  { day: "D13", date: "06/23 (三)", route: "科莫湖 Lake Como / 米蘭採買彈性日", stayId: "s9", nightNote: "宿：米蘭中央車站周邊（第 2/3 晚）",
+    traffic: "🚄 區域火車 / 市區捷運",
+    plan: "可安排半日遊前往近郊科莫湖感受湖光山色，或於米蘭大教堂、艾曼紐二世迴廊周邊精品採買。" },
+  { day: "D14", date: "06/24 (四)", route: "米蘭市區文化巡禮", stayId: "s9", nightNote: "宿：米蘭中央車站周邊（第 3/3 晚）",
     traffic: "🚇 市區步行 / 捷運",
-    plan: "週四可預約參觀《最後的晚餐》壁畫（需提早預約，6 人同一場次，週一休館）、斯福爾扎城堡、米蘭大教堂與運河區（運河區用餐不要太晚，隔天 09:20 班機要早起）。" },
-  { day: "D15", date: "06/25 (五)", route: "米蘭 MXP → 哥本哈根 CPH → 飛往東京", stayId: null, nightNote: "宿：機上",
-    traffic: "🚄 機場快線 Malpensa Express ＋ ✈️ 北歐航空 SK684（09:20 MXP T1 → 11:25 CPH T3，城捷航空執飛 CRJ-900，豪華經濟艙 Z，飛行 2h05m，轉機 1h20m，行李直掛東京）→ SK983（12:45 CPH T3 飛東京 HND，商務艙 Z，A359，飛行 12h10m）",
-    plan: "清晨從米蘭中央車站搭機場快線前往馬爾彭薩機場（MXP），VAT 退稅海關蓋章請先確認辦理機場並預留 3 小時以上；於哥本哈根 T3 轉機 1h20m（申根出境查驗）銜接長程航班。" },
+    plan: "預約參觀《最後的晚餐》壁畫（需提早預約 6 人同一場次）、斯福爾扎城堡、米蘭大教堂登頂與運河區晚餐（早點休息準備隔天早班機）。" },
+  { day: "D15", date: "06/25 (五)", route: "米蘭 MXP → 哥本哈根 CPH → 飛往東京 HND", stayId: null, nightNote: "宿：機上",
+    traffic: "🚄 機場快線 Malpensa Express ＋ ✈️ 北歐航空 SK684（09:20 MXP T1 → 11:25 CPH T3，豪經艙 Z，飛行 2h05m，轉機 1h20m，行李直掛東京）→ SK983（12:45 CPH T3 → 東京 HND，商務艙 Z，A359，飛行 12h10m）",
+    plan: "清晨赴 MXP 辦理 VAT 退稅海關蓋章（預留 3 小時以上），於哥本哈根 T3 完成申根出境查驗銜接長程返程。" },
   { day: "D16", date: "06/26 (六)", route: "東京 HND → 台北 TSA", stayId: null, nightNote: "溫暖的家",
-    traffic: "✈️ 07:55 降落東京羽田 HND T3（轉機 2h55m，行李直掛台北）→ 長榮航空 BR189（10:50 HND T3 → 13:30 TSA T1，商務艙 D，波音 787-10，飛行 3h40m）",
-    plan: "早上 07:55 抵達羽田機場轉搭 10:50 班機返台，13:30 平安抵達台北松山機場。" }
+    traffic: "✈️ 07:55 降落東京羽田 T3（轉機 2h55m，行李直掛台北）→ 長榮航空 BR189（10:50 HND T3 → 13:30 TSA T1，商務艙 D，787-10，飛行 3h40m）",
+    plan: "下午 13:30 平安抵達台北松山機場，圓滿結束 16 天旅程。" }
 ];
 
 /* ---------- 雲端設定與同步控制 ---------- */
@@ -859,10 +990,11 @@ function buildPayload() {
   const fullHotels = {};
   STAYS.forEach(s => { fullHotels[s.id] = getRowData(s, store); });
   return {
-    version: 8,
+    version: CURRENT_SCHEMA_VERSION,
     rates: getRates(),
     hotels: fullHotels,
-    flights: loadFlights()
+    flights: loadFlights(),
+    transports: loadTransports()
   };
 }
 
@@ -870,6 +1002,7 @@ function applyPayload(obj) {
   if (!obj || typeof obj !== "object") return;
   if (obj.hotels) saveStore(obj.hotels);
   if (Array.isArray(obj.flights)) saveFlights(obj.flights);
+  if (Array.isArray(obj.transports)) saveTransports(obj.transports);
   if (obj.rates && obj.rates.eur && obj.rates.jpy) {
     document.getElementById("rate-eur").value = obj.rates.eur;
     document.getElementById("rate-jpy").value = obj.rates.jpy;
@@ -877,6 +1010,7 @@ function applyPayload(obj) {
   }
   renderHotelTable();
   renderFlightTable();
+  renderTransportTable();
   renderDays();
 }
 
@@ -895,6 +1029,12 @@ async function pullFromCloud(isManual = false) {
     const res = await fetch(reqUrl, { method: "GET" });
     const json = await res.json();
     if (json.status === "ok" && json.data) {
+      if ((json.data.version || 0) < CURRENT_SCHEMA_VERSION) {
+        setCloudStatus("syncing", "☁️ 偵測到新版行程結構，正在自動更新雲端資料庫...");
+        isSyncing = false;
+        await pushToCloud(false);
+        return;
+      }
       applyPayload(json.data);
       setCloudStatus("ok", `☁️ 已載入雲端最新資料（更新時間：${json.updatedAt || "剛剛"}）`);
     } else if (json.status === "empty") {
@@ -1094,10 +1234,10 @@ function deleteFlightRow(id) {
 }
 
 function resetFlights() {
-  if (!confirm("確定還原為預設的 5 筆航班報價資料嗎？")) return;
+  if (!confirm("確定還原為預設的 4 筆航班報價資料嗎？")) return;
   try { localStorage.removeItem(FLIGHTS_KEY); } catch (e) {}
   renderFlightTable();
-  scheduleAutoPush();
+  pushToCloud(false);
 }
 
 function renderFlightTable() {
@@ -1165,14 +1305,141 @@ function updateTotals() {
   document.getElementById("f-total-pp").textContent = fmtTWD(flightPP);
   document.getElementById("f-total-6").textContent = fmtTWD(flightAll);
 
+  const transports = loadTransports();
+  let transportAll = 0;
+  transports.forEach(t => {
+    const parsed = parseToTWD(t.priceTotal, rates);
+    transportAll += parsed.twd;
+    const twdHintEl = document.getElementById(`t-twd-${t.id}`);
+    const ppEl = document.getElementById(`t-pp-${t.id}`);
+    if (twdHintEl) {
+      twdHintEl.textContent = parsed.isForeign && parsed.twd > 0 ? `≈ ${fmtTWD(parsed.twd)}` : "";
+    }
+    if (ppEl) {
+      ppEl.textContent = fmtTWD(parsed.twd / GROUP_SIZE);
+    }
+  });
+  const transportPP = transportAll / GROUP_SIZE;
+
+  const tAllEl = document.getElementById("t-total-6");
+  const tPpEl = document.getElementById("t-total-pp");
+  if (tAllEl) tAllEl.textContent = fmtTWD(transportAll);
+  if (tPpEl) tPpEl.textContent = fmtTWD(transportPP);
+
   document.getElementById("total-nights").textContent = `${nights} 晚`;
   document.getElementById("total-price").textContent = fmtTWD(hotelTotalTWD);
 
   const hotelPP = hotelTotalTWD / GROUP_SIZE;
-  const grandPP = flightPP + hotelPP;
+  const grandPP = flightPP + hotelPP + transportPP;
+  const grandAll = flightAll + hotelTotalTWD + transportAll;
   document.getElementById("pp-total").textContent = fmtTWD(grandPP);
   document.getElementById("pp-breakdown").textContent =
-    `（已確認機票：${fmtTWD(flightPP)} ｜ 住宿分攤(6人均分)：${fmtTWD(hotelPP)} ｜ 6人總計：${fmtTWD(flightAll + hotelTotalTWD)}）`;
+    `（機票：${fmtTWD(flightPP)} ｜ 住宿(6人均分)：${fmtTWD(hotelPP)} ｜ 陸路交通(6人均分)：${fmtTWD(transportPP)} ｜ 6人總計：${fmtTWD(grandAll)}）`;
+}
+
+/* ---------- 陸路交通儲存、讀取與編輯 ---------- */
+const TRANSPORT_MODES = ["私人包車", "火車／捷運", "火車＋巴士", "渡輪／快艇", "計程車／接駁", "巴士", "其他"];
+
+function loadTransports() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(TRANSPORTS_KEY));
+    if (Array.isArray(saved) && saved.length) return saved;
+  } catch (e) {}
+  return DEFAULT_TRANSPORTS.map(t => ({ ...t }));
+}
+
+function saveTransports(list) {
+  try { localStorage.setItem(TRANSPORTS_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+function updateTransport(id, field, val) {
+  const list = loadTransports();
+  const item = list.find(x => x.id === id);
+  if (!item) return;
+  item[field] = val;
+  saveTransports(list);
+  updateTotals();
+  scheduleAutoPush();
+}
+
+function addTransportRow() {
+  const list = loadTransports();
+  list.push({
+    id: "t" + Date.now(),
+    date: "",
+    route: "",
+    mode: "私人包車",
+    priceTotal: ""
+  });
+  saveTransports(list);
+  renderTransportTable();
+  scheduleAutoPush();
+}
+
+function deleteTransportRow(id) {
+  const list = loadTransports();
+  if (list.length <= 1) {
+    if (!confirm("確定清除最後一筆陸路交通資料嗎？")) return;
+    saveTransports([{ id: "t" + Date.now(), date: "", route: "", mode: "私人包車", priceTotal: "" }]);
+  } else {
+    saveTransports(list.filter(x => x.id !== id));
+  }
+  renderTransportTable();
+  scheduleAutoPush();
+}
+
+function resetTransports() {
+  if (!confirm("確定還原為預設的 14 筆陸路交通預估明細嗎？")) return;
+  try { localStorage.removeItem(TRANSPORTS_KEY); } catch (e) {}
+  renderTransportTable();
+  pushToCloud(false);
+}
+
+function renderTransportTable() {
+  const list = loadTransports();
+  const tbody = document.getElementById("transport-tbody");
+  if (!tbody) return;
+  tbody.innerHTML = list.map(t => {
+    const curMode = TRANSPORT_MODES.includes(t.mode) ? t.mode : (t.mode ? "其他" : "");
+    const opts = [
+      `<option value="" ${curMode === "" ? "selected" : ""}>—</option>`,
+      ...TRANSPORT_MODES.map(m => `<option value="${esc(m)}" ${curMode === m ? "selected" : ""}>${esc(m)}</option>`)
+    ].join("");
+    return `
+      <tr>
+        <td><input class="tbl-input" placeholder="如：06/16 (三)" value="${esc(t.date)}" oninput="updateTransport('${t.id}','date',this.value)"></td>
+        <td><input class="tbl-input wide" placeholder="移動路線與行程說明" value="${esc(t.route)}" oninput="updateTransport('${t.id}','route',this.value)"></td>
+        <td>
+          <select class="tbl-select" onchange="updateTransport('${t.id}','mode',this.value)">
+            ${opts}
+          </select>
+        </td>
+        <td class="r">
+          <input class="tbl-input num" placeholder="如：€240 或 8500" value="${esc(t.priceTotal)}" oninput="updateTransport('${t.id}','priceTotal',this.value)">
+          <span class="sub-note" id="t-twd-${t.id}"></span>
+        </td>
+        <td class="r"><strong id="t-pp-${t.id}">TWD 0</strong></td>
+        <td class="c no-print"><button class="del-btn" title="刪除此列" onclick="deleteTransportRow('${t.id}')">✕</button></td>
+      </tr>
+    `;
+  }).join("");
+  updateTotals();
+}
+
+function copyTransportTable() {
+  const list = loadTransports();
+  const rates = getRates();
+  const header = ["日期", "移動路線與行程說明", "交通工具方式", "6人原幣預估", "6人台幣(TWD)", "每人均攤(TWD)"].join("\t");
+  const rows = list.map(t => {
+    const twd = Math.round(parseToTWD(t.priceTotal, rates).twd);
+    return [t.date, t.route, t.mode, t.priceTotal, twd, Math.round(twd / GROUP_SIZE)].join("\t");
+  });
+  const text = [header, ...rows].join("\n");
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById("copyTransportBtn");
+    btn.textContent = "✅ 已複製（可直接貼上 Excel）";
+    setTimeout(() => { btn.textContent = "📋 複製表格（Excel）"; }, 2200);
+  });
 }
 
 function normalizeBreakfast(val) {
@@ -1306,7 +1573,7 @@ function exportData() {
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "italy_16d_v8_backup.json";
+  a.download = "italy_16d_v16_backup.json";
   a.click();
 }
 
@@ -1317,7 +1584,7 @@ function importData(e) {
   reader.onload = () => {
     try {
       const obj = JSON.parse(reader.result);
-      if (obj && (obj.version === 2 || obj.version === 3 || obj.version === 4 || obj.version === 5 || obj.version === 6 || obj.version === 7 || obj.version === 8)) {
+      if (obj && (obj.version === 2 || obj.version === 3 || obj.version === 4 || obj.version === 5 || obj.version === 6 || obj.version === 7 || obj.version === 8 || obj.version === 9 || obj.version === 10 || obj.version === 11 || obj.version === 12 || obj.version === 13 || obj.version === 14 || obj.version === 15 || obj.version === 16)) {
         applyPayload(obj);
       } else {
         saveStore(obj);
@@ -1339,7 +1606,7 @@ function resetHotels() {
   try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
   renderHotelTable();
   renderDays();
-  scheduleAutoPush();
+  pushToCloud(false);
 }
 
 function esc(s) {
@@ -1348,11 +1615,14 @@ function esc(s) {
 
 
 /* ---------- 表格自由調整欄寬（支援住宿總表與航班報價一覽，滑鼠／觸控與記憶寬度） ---------- */
-const COL_WIDTHS_KEY = "eu-trip-hotel-col-widths-v8";
+const COL_WIDTHS_KEY = "eu-trip-hotel-col-widths-v16";
 const DEFAULT_HOTEL_COL_WIDTHS = [110, 56, 130, 260, 155, 88, 105, 115];
 
-const FLIGHT_COL_WIDTHS_KEY = "eu-trip-flight-col-widths-v8";
+const FLIGHT_COL_WIDTHS_KEY = "eu-trip-flight-col-widths-v16";
 const DEFAULT_FLIGHT_COL_WIDTHS = [105, 340, 310, 145, 125, 48];
+
+const TRANSPORT_COL_WIDTHS_KEY = "eu-trip-transport-col-widths-v16";
+const DEFAULT_TRANSPORT_COL_WIDTHS = [115, 430, 130, 185, 130, 48];
 
 function loadColWidths(storageKey, defaults) {
   try {
@@ -1385,6 +1655,11 @@ function resetHotelColWidths() {
 function resetFlightColWidths() {
   try { localStorage.removeItem(FLIGHT_COL_WIDTHS_KEY); } catch (e) {}
   applyColWidths("flight-table", "flight-colgroup", [...DEFAULT_FLIGHT_COL_WIDTHS]);
+}
+
+function resetTransportColWidths() {
+  try { localStorage.removeItem(TRANSPORT_COL_WIDTHS_KEY); } catch (e) {}
+  applyColWidths("transport-table", "transport-colgroup", [...DEFAULT_TRANSPORT_COL_WIDTHS]);
 }
 
 function initTableColumnResizers(tableId, colgroupId, theadRowId, storageKey, defaults) {
@@ -1438,11 +1713,13 @@ function initTableColumnResizers(tableId, colgroupId, theadRowId, storageKey, de
 // 初始化載入本地快取，並啟動雲端同步
 initTableColumnResizers("hotel-table", "hotel-colgroup", "hotel-thead-row", COL_WIDTHS_KEY, DEFAULT_HOTEL_COL_WIDTHS);
 initTableColumnResizers("flight-table", "flight-colgroup", "flight-thead-row", FLIGHT_COL_WIDTHS_KEY, DEFAULT_FLIGHT_COL_WIDTHS);
+initTableColumnResizers("transport-table", "transport-colgroup", "transport-thead-row", TRANSPORT_COL_WIDTHS_KEY, DEFAULT_TRANSPORT_COL_WIDTHS);
 const initCfg = getCloudConfig();
 document.getElementById("auto-sync-chk").checked = initCfg.autoSync;
 loadRates();
 renderHotelTable();
 renderFlightTable();
+renderTransportTable();
 renderDays();
 pullFromCloud(false);
 </script>
