@@ -1,1802 +1,2452 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>歐洲 16 天精簡行程與住宿表（東京・哥本哈根・南義・馬爾他・米蘭｜2027/06/11–06/26）</title>
-<style>
-  :root {
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #1e293b;
-    --muted: #64748b;
-    --accent: #0f766e;
-    --accent-light: #f0fdfa;
-    --border: #e2e8f0;
-    --danger: #dc2626;
-    --ok: #16a34a;
-    --warn: #d97706;
-  }
-  @media (prefers-color-scheme: dark) {
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 義大利南部・阿瑪菲・西西里島 16 日行程規劃 (6人團)</title>
+  <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #2dd4bf;
-      --accent-light: #134e4a;
-      --border: #334155;
-      --danger: #f87171;
-      --ok: #4ade80;
-      --warn: #fbbf24;
+      --navy: #1B365D;
+      --navy-light: #2A4D80;
+      --terracotta: #C85A32;
+      --terracotta-soft: #FDF1EC;
+      --olive: #4A6B53;
+      --olive-soft: #EEF4F0;
+      --ochre: #D9822B;
+      --ochre-soft: #FEF6EC;
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --text-muted: #6B7280;
+      --border: #E5E0D8;
+      --shadow: 0 4px 16px rgba(27, 54, 93, 0.06);
+      --radius: 14px;
+      --radius-sm: 8px;
     }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 20px 16px 40px;
-    background: var(--bg);
-    color: var(--text);
-    font: 15px/1.6 system-ui, -apple-system, "Noto Sans TC", sans-serif;
-  }
-  .container {
-    max-width: 1140px;
-    margin: 0 auto;
-  }
-  header {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 20px;
-    padding-bottom: 14px;
-    border-bottom: 2px solid var(--accent);
-  }
-  .header-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 12px;
-  }
-  h1 {
-    margin: 0 0 4px;
-    font-size: 22px;
-    color: var(--accent);
-  }
-  .meta {
-    color: var(--muted);
-    font-size: 13px;
-  }
-  .cloud-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 12px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 14px;
-    font-size: 13px;
-  }
-  .cloud-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 600;
-    color: var(--muted);
-  }
-  .cloud-status.ok { color: var(--ok); }
-  .cloud-status.syncing { color: var(--warn); }
-  .cloud-status.err { color: var(--danger); }
-  .cloud-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .auto-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 12px;
-    color: var(--muted);
-    cursor: pointer;
-    user-select: none;
-  }
-  .budget-banner {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    background: var(--accent-light);
-    border: 1px solid var(--accent);
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 14px;
-  }
-  .budget-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 16px;
-  }
-  .budget-main {
-    font-weight: 700;
-    color: var(--accent);
-    font-size: 16px;
-  }
-  .budget-detail {
-    color: var(--text);
-    font-size: 13px;
-  }
-  .rate-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    font-size: 12px;
-    color: var(--muted);
-    padding-top: 6px;
-    border-top: 1px dashed var(--border);
-  }
-  .rate-bar label {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .rate-input {
-    width: 68px;
-    padding: 2px 6px;
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    background: var(--card);
-    color: var(--text);
-    font: inherit;
-    text-align: right;
-  }
-  .actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  button {
-    padding: 7px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font: inherit;
-    font-size: 13px;
-    cursor: pointer;
-  }
-  button:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
-  button.primary {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-    font-weight: 600;
-  }
-  button.sm {
-    padding: 4px 10px;
-    font-size: 12px;
-  }
-  button.del-btn {
-    padding: 2px 7px;
-    font-size: 12px;
-    color: var(--danger);
-    border-color: transparent;
-    background: transparent;
-  }
-  button.del-btn:hover {
-    background: rgba(220, 38, 38, 0.1);
-  }
-  .filter-bar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
-  }
-  .filter-bar input {
-    flex: 1;
-    min-width: 220px;
-    padding: 8px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font: inherit;
-  }
-  .summary-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin-bottom: 20px;
-    font-size: 14px;
-    overflow-x: auto;
-  }
-  .summary-box-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .summary-box h2 {
-    margin: 0;
-    font-size: 16px;
-    color: var(--accent);
-  }
-  .box-actions {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .price-table, .hotel-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 8px;
-    font-size: 13px;
-  }
-  .hotel-table,
-  .price-table {
-    table-layout: fixed;
-  }
-  .hotel-table th,
-  .price-table th {
-    position: relative;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .hotel-table td,
-  .price-table td {
-    overflow: hidden;
-  }
-  .hotel-table .tbl-input,
-  .hotel-table .tbl-input.wide,
-  .hotel-table .tbl-input.num,
-  .hotel-table select.tbl-select,
-  .price-table .tbl-input,
-  .price-table .tbl-input.wide,
-  .price-table .tbl-input.num,
-  .price-table select.tbl-select {
-    min-width: 0;
-    width: 100%;
-  }
-  select.tbl-select {
-    padding: 4px 4px;
-    border: 1px dashed var(--border);
-    border-radius: 5px;
-    background: transparent;
-    color: var(--text);
-    font: inherit;
-    font-size: 13px;
-    cursor: pointer;
-  }
-  select.tbl-select:focus {
-    outline: none;
-    border-style: solid;
-    border-color: var(--accent);
-    background: var(--accent-light);
-  }
-  .col-resizer {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 7px;
-    height: 100%;
-    cursor: col-resize;
-    user-select: none;
-    touch-action: none;
-    z-index: 2;
-  }
-  .col-resizer:hover,
-  .col-resizer.resizing {
-    background: var(--accent);
-    opacity: 0.45;
-  }
-  .price-table th, .price-table td,
-  .hotel-table th, .hotel-table td {
-    border: 1px solid var(--border);
-    padding: 6px 8px;
-    text-align: left;
-    vertical-align: middle;
-  }
-  .price-table th, .hotel-table th {
-    background: var(--accent-light);
-    color: var(--accent);
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .price-table td.r, .price-table th.r,
-  .hotel-table td.r, .hotel-table th.r {
-    text-align: right;
-    white-space: nowrap;
-  }
-  .hotel-table td.c, .hotel-table th.c,
-  .price-table td.c, .price-table th.c {
-    text-align: center;
-    white-space: nowrap;
-  }
-  .sub-note {
-    display: block;
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-  .tbl-input {
-    width: 100%;
-    min-width: 84px;
-    padding: 4px 6px;
-    border: 1px dashed var(--border);
-    border-radius: 5px;
-    background: transparent;
-    color: var(--text);
-    font: inherit;
-    font-size: 13px;
-  }
-  .tbl-input:focus {
-    outline: none;
-    border-style: solid;
-    border-color: var(--accent);
-    background: var(--accent-light);
-  }
-  .tbl-input.num {
-    text-align: right;
-    min-width: 96px;
-  }
-  .tbl-input.price-unbooked {
-    color: var(--muted);
-    opacity: 0.6;
-  }
-  .tbl-input.wide {
-    min-width: 180px;
-  }
-  .day-card {
-    --stay-color: var(--accent);
-    --stay-bg: var(--accent-light);
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-left: 6px solid var(--stay-color);
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
-  }
-  .day-card .day-badge {
-    background: var(--stay-color);
-  }
-  .day-card .stay-tag {
-    color: var(--stay-color);
-    background: var(--stay-bg);
-    padding: 2px 9px;
-    border-radius: 999px;
-    font-size: 12.5px;
-  }
-  .hotel-table tbody tr {
-    border-left: 5px solid var(--stay-color, transparent);
-  }
-  .stay-dot {
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--stay-color, var(--accent));
-    margin-right: 6px;
-    vertical-align: middle;
-  }
-  .day-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-    margin-bottom: 10px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--border);
-  }
-  .day-title {
-    font-weight: 700;
-    font-size: 16px;
-  }
-  .day-badge {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 6px;
-    margin-right: 6px;
-  }
-  .stay-tag {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent);
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .row-item {
-    display: grid;
-    grid-template-columns: 76px 1fr;
-    gap: 8px;
-    align-items: baseline;
-  }
-  .label {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--muted);
-  }
-  .hotel-preview {
-    font-size: 14px;
-    color: var(--text);
-  }
-  .hotel-preview.empty {
-    color: var(--muted);
-    font-style: italic;
-  }
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.55);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 999;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
-    max-width: 540px;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .modal-box h3 {
-    margin: 0;
-    font-size: 17px;
-    color: var(--accent);
-  }
-  .modal-field {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 13px;
-  }
-  .modal-field input {
-    padding: 8px 10px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--bg);
-    color: var(--text);
-    font: inherit;
-  }
-  .modal-footer {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: 4px;
-  }
-  @media print {
-    body { background: #fff; color: #000; padding: 0; font-size: 12px; }
-    .actions, .filter-bar, .cloud-bar, .col-resizer, .no-print { display: none !important; }
-    .summary-box, .day-card { break-inside: avoid; border: 1px solid #ccc; margin-bottom: 8px; padding: 8px 12px; }
-    .day-card { border-left: 5px solid var(--stay-color, #0f766e); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .tbl-input, .tbl-select, .rate-input { border: none; padding: 0; appearance: none; -webkit-appearance: none; }
-  }
-</style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header & KPI Dashboard */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #122643 100%);
+      color: #FFFFFF;
+      padding: 28px 20px 24px;
+      border-bottom: 4px solid var(--terracotta);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .title-group h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .title-group p {
+      color: #CBD5E1;
+      font-size: 0.92rem;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background-color: #B34D27; }
+
+    .btn-outline-light {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .btn-outline-light:hover { background-color: rgba(255, 255, 255, 0.2); }
+
+    .btn-secondary {
+      background-color: var(--card);
+      color: var(--navy);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background-color: #F3EFEA; }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      backdrop-filter: blur(6px);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: #E2E8F0;
+      margin-top: 4px;
+    }
+
+    .rate-inputs {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .rate-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+
+    .rate-box input {
+      width: 62px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-align: right;
+      padding: 1px 2px;
+    }
+    .rate-box input:focus {
+      outline: none;
+      border-bottom-color: var(--terracotta);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .nav-tabs-inner {
+      display: flex;
+      overflow-x: auto;
+      gap: 4px;
+      padding: 0 16px;
+    }
+
+    .tab-btn {
+      padding: 14px 18px;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover { color: var(--navy); }
+    .tab-btn.active {
+      color: var(--terracotta);
+      border-bottom-color: var(--terracotta);
+    }
+
+    /* Main Content */
+    main {
+      padding: 24px 16px 60px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Filter Pills */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* Itinerary Timeline Cards */
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+
+    .day-card.adjusted-day {
+      border-left: 5px solid var(--terracotta);
+    }
+
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 14px;
+    }
+
+    .day-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-badge {
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .day-card.adjusted-day .day-badge {
+      background: var(--terracotta);
+    }
+
+    .day-date {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .adjusted-tag {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      border: 1px solid rgba(200, 90, 50, 0.3);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Color-coded Stay Badges */
+    .stay-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .stay-transit { background: #F1F5F9; color: #334155; }
+    .stay-bari { background: #E0F2FE; color: #0369A1; }
+    .stay-matera { background: #FEF3C7; color: #B45309; }
+    .stay-napoli { background: #FEE2E2; color: #B91C1C; }
+    .stay-sorrento { background: #CCFBF1; color: #0F766E; }
+    .stay-train { background: #EDE9FE; color: #6D28D9; }
+    .stay-taormina { background: #FCE7F3; color: #BE185D; }
+    .stay-palermo { background: #FFEDD5; color: #C2410C; }
+    .stay-milan { background: #DCFCE7; color: #15803D; }
+
+    /* Quick Summary Cards & Status Pills */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 14px;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .summary-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(27, 54, 93, 0.1);
+    }
+
+    .summary-card.adjusted-core {
+      border-top: 4px solid var(--terracotta);
+      background: linear-gradient(to bottom, #FFFDFB, #FFFFFF);
+    }
+
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .summary-route {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.45;
+    }
+
+    .summary-info-box {
+      background: #F8F6F2;
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 0.83rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .summary-info-label {
+      font-weight: 700;
+      color: var(--olive);
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .summary-stay-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #F1EDE6;
+      font-size: 0.82rem;
+    }
+
+    .hotel-state-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .state-green { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+    .state-yellow { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .state-red { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
+    .state-blue { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+    .state-gray { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+
+    /* Logistics Alert Box */
+    .logistics-alert {
+      background: var(--ochre-soft);
+      border: 1px solid rgba(217, 130, 43, 0.35);
+      border-left: 4px solid var(--ochre);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: #7C3F0B;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* Activity List */
+    .activity-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .activity-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #FAF9F6;
+      border-radius: var(--radius-sm);
+      border: 1px solid #EFECE6;
+    }
+
+    .activity-main {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .activity-time {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--olive);
+      background: var(--olive-soft);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+
+    .activity-title {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .activity-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Tables */
+    .table-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th {
+      background: #F4F1EA;
+      color: var(--navy);
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background-color: #FCFBF9; }
+
+    tr.row-cancelled td {
+      opacity: 0.55;
+      text-decoration: line-through;
+      background-color: #F9FAFB;
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-confirmed { background: #DCFCE7; color: #166534; }
+    .status-modify { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+    .status-pending { background: #DBEAFE; color: #1E40AF; }
+    .status-cancelled { background: #F1F5F9; color: #64748B; }
+
+    /* Editable Inputs in Tables */
+    .inline-input {
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid #D1D5DB;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      background: #FFFFFF;
+    }
+    .inline-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(27, 54, 93, 0.12);
+    }
+    .num-input {
+      width: 96px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .checklist-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .checklist-group h3 {
+      font-size: 1.02rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 8px;
+      border-bottom: 1px dashed #ECE8E0;
+      cursor: pointer;
+    }
+    .todo-item:last-child { border-bottom: none; }
+
+    .todo-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--olive);
+      cursor: pointer;
+    }
+
+    .todo-item.done .todo-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .todo-meta {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--terracotta);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--card);
+      border-radius: var(--radius);
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Print Styles (A4) */
+    @media print {
+      body { background: #FFFFFF; font-size: 11pt; }
+      header { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 14px; }
+      .action-bar, .nav-tabs, .filter-pills, .no-print { display: none !important; }
+      .tab-panel { display: block !important; margin-bottom: 24px; page-break-after: always; }
+      .tab-panel:last-child { page-break-after: auto; }
+      .day-card, .table-card, .checklist-group { box-shadow: none; break-inside: avoid; border: 1px solid #CCCCCC; }
+      .stay-badge, .status-badge, .day-badge, .logistics-alert { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    @media (max-width: 640px) {
+      .title-group h1 { font-size: 1.3rem; }
+      .day-card { padding: 14px; }
+      .summary-grid { grid-template-columns: 1fr; }
+      th, td { padding: 8px 10px; font-size: 0.8rem; }
+    }
+
+    /* Interactive Map Mode Styles */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .map-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .map-canvas-card {
+      background: #E8F2F8;
+      border: 1px solid #C5D9E8;
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+      border: 1px solid #D5E3EE;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .legend-line {
+      width: 20px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    #realGoogleStyleMap {
+      width: 100%;
+      height: 610px;
+      border-radius: 10px;
+      z-index: 1;
+      border: 1px solid #CBD5E1;
+    }
+
+    @media (max-width: 640px) {
+      #realGoogleStyleMap {
+        height: 440px;
+      }
+    }
+
+    #schematicSvgWrapper {
+      width: 100%;
+      height: 610px;
+      background: linear-gradient(180deg, #E3EFF8 0%, #D4E6F4 100%);
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    @media (max-width: 640px) {
+      #schematicSvgWrapper {
+        height: 440px;
+      }
+    }
+
+    .svg-stop-node {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .svg-stop-node:hover circle.node-dot {
+      r: 12;
+    }
+
+    /* Google Maps 風格圓形數字標記 */
+    .gmap-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 12px;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .gmap-pin:hover, .gmap-pin.active {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 4px rgba(200, 90, 50, 0.35), 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    .gmap-pin.stay { background-color: #EA4335; }
+    .gmap-pin.visit { background-color: #1B365D; }
+
+    .gmap-tooltip {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12px;
+      color: #1B365D;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 2px 7px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    .map-detail-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .route-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .route-step-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #FAF8F5;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .route-step-btn:hover {
+      background: #F2ECE3;
+    }
+
+    .route-step-btn.active {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+    }
+  </style>
 </head>
 <body>
-<div class="container">
+
+  <!-- 頂部導覽與 KPI 儀表板 -->
   <header>
-    <div class="header-top">
-      <div>
-        <h1>歐洲 16 天行程與住宿表（東京・哥本哈根・南義・馬爾他・米蘭）</h1>
-        <div class="meta">2027/06/11 (五) – 06/26 (六) ｜ 6 人同行 ｜ 14 晚地面住宿（8 筆全數已預訂確認）+ 1 晚機上</div>
+    <div class="container">
+      <div class="header-top">
+        <div class="title-group">
+          <h1>2027 義大利南部・阿瑪菲・西西里島 16 日行程規劃 (6人團)</h1>
+          <p>2027/06/11 (五) – 06/26 (六) ｜ 16 天 14 夜（含 1 晚夜行臥鋪火車渡輪）｜ 3 間雙人房 / 6 人分攤</p>
+        </div>
+        <div class="action-bar no-print">
+          <button class="btn btn-primary" onclick="window.print()">🖨️ 列印 A4 行程表</button>
+          <button class="btn btn-outline-light" onclick="exportJSON()">📤 匯出 JSON</button>
+          <button class="btn btn-outline-light" onclick="triggerImport()">📥 匯入 JSON</button>
+          <button class="btn btn-outline-light" onclick="resetDefaultData()">🔄 重設為調整版預設</button>
+          <input type="file" id="jsonFileInput" accept=".json" style="display:none" onchange="handleImportJSON(event)" />
+        </div>
       </div>
-      <div class="actions">
-        <button onclick="exportData()">匯出 JSON 備份</button>
-        <button onclick="document.getElementById('imp').click()">匯入 JSON</button>
-        <input type="file" id="imp" accept=".json" hidden onchange="importData(event)">
-        <button onclick="resetHotels()">↺ 還原預設住宿</button>
-        <button class="primary" onclick="window.print()">列印 / 存成 PDF</button>
-      </div>
-    </div>
 
-    <div class="cloud-bar no-print">
-      <div class="cloud-status" id="cloud-status">☁️ 準備連線至 Google 雲端...</div>
-      <div class="cloud-actions">
-        <label class="auto-toggle" title="開啟後，修改任何欄位將在 1.5 秒後自動上傳到雲端">
-          <input type="checkbox" id="auto-sync-chk" checked onchange="toggleAutoSync()"> 自動同步
-        </label>
-        <button class="sm" id="btn-pull" onclick="pullFromCloud(true)">⬇️ 載入雲端最新</button>
-        <button class="sm primary" id="btn-push" onclick="pushToCloud(true)">⬆️ 立即儲存至雲端</button>
-        <button class="sm" onclick="openCloudModal()">⚙️ 設定</button>
-      </div>
-    </div>
-
-    <div class="budget-banner">
-      <div class="budget-row">
-        <div class="budget-main">💰 目前每人預算結算：<span id="pp-total">TWD 157,077</span></div>
-        <div class="budget-detail" id="pp-breakdown"></div>
-      </div>
-      <div class="rate-bar">
-        <span>匯率換算設定（可隨時修改即時重算）：</span>
-        <label>1 EUR = <input class="rate-input" id="rate-eur" type="number" step="0.01" value="35.66" oninput="updateRates()"> TWD</label>
-        <label>1 JPY = <input class="rate-input" id="rate-jpy" type="number" step="0.001" value="0.205" oninput="updateRates()"> TWD</label>
+      <!-- KPI 摘要卡片 -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">6 人總預算估算 (機票+住宿+交通)</div>
+          <div class="kpi-value" id="kpiTotalTWD">NT$ 0</div>
+          <div class="kpi-sub" id="kpiTotalEUR">約 € 0 EUR（含已訂與待訂估算）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">每人平均分攤 (÷ 6 人)</div>
+          <div class="kpi-value" id="kpiPerPersonTWD">NT$ 0</div>
+          <div class="kpi-sub" id="kpiPerPersonEUR">約 € 0 EUR / 人</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">分類支出結構 (6人合計)</div>
+          <div class="kpi-value" style="font-size:1.05rem; margin-top:4px;" id="kpiBreakdown">機票 0 ｜ 住宿 0 ｜ 交通 0</div>
+          <div class="kpi-sub">住宿共 13 晚飯店 + 1 晚臥鋪火車</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">即時匯率設定 (修改自動重算)</div>
+          <div class="rate-inputs">
+            <div class="rate-box">
+              <span>1 EUR =</span>
+              <input type="number" step="0.01" id="rateEUR" value="35.66" onchange="updateRates()" />
+              <span>TWD</span>
+            </div>
+            <div class="rate-box">
+              <span>1 JPY =</span>
+              <input type="number" step="0.001" id="rateJPY" value="0.205" onchange="updateRates()" />
+              <span>TWD</span>
+            </div>
+          </div>
+          <div class="kpi-sub">資料自動儲存於瀏覽器 localStorage</div>
+        </div>
       </div>
     </div>
   </header>
 
-  <div class="summary-box">
-    <div class="summary-box-head">
-      <h2>🏨 住宿總表（14 晚全數已預訂確認；可直接點擊編輯並同步雲端，可自由調整欄寬）</h2>
-      <div class="box-actions no-print">
-        <button class="sm" onclick="resetHotelColWidths()">↔️ 重設欄寬</button>
-        <button class="sm" id="copyBtn" onclick="copyHotelTable()">📋 複製表格（Excel）</button>
+  <!-- 分頁導覽列 -->
+  <nav class="nav-tabs no-print">
+    <div class="container nav-tabs-inner">
+      <button class="tab-btn active" data-tab="quick" onclick="switchTab('quick', this)">📋 每日住宿及交通簡介（簡易版）</button>
+      <button class="tab-btn" data-tab="map" onclick="switchTab('map', this)">🗺️ 路線與景點地圖模式</button>
+      <button class="tab-btn" data-tab="itinerary" onclick="switchTab('itinerary', this)">🗓️ 完整行程與動線檢核</button>
+      <button class="tab-btn" data-tab="hotels" onclick="switchTab('hotels', this)">🏨 住宿管理與改期表</button>
+      <button class="tab-btn" data-tab="transport" onclick="switchTab('transport', this)">✈️ 航班與跨區交通預算</button>
+      <button class="tab-btn" data-tab="checklist" onclick="switchTab('checklist', this)">✅ 訂票時程與待辦清單</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ================= 分頁零：每日住宿及交通簡介（簡易版） ================= -->
+    <section id="tab-quick" class="tab-panel active">
+      <div class="section-header">
+        <div>
+          <div class="section-title">📋 D1 – D16 每日住宿及交通簡介（簡易總覽版）</div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-top:3px;">一頁掌握每日路線、關鍵車船班次、行李寄放重點與當晚住宿房型狀態</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+          <button class="btn btn-primary btn-sm" onclick="copyLineSummary()">📲 複製 LINE 群組簡易行程文字</button>
+          <button class="btn btn-secondary btn-sm" onclick="printQuickTabOnly()">🖨️ 僅列印此簡易總表</button>
+        </div>
+      </div>
+
+      <div class="filter-pills no-print">
+        <button class="pill active" onclick="filterQuickSummary('all', this)">顯示全部 16 天</button>
+        <button class="pill" onclick="filterQuickSummary('adjusted', this)">🔥 僅看 6/14–6/22 調整核心段</button>
+        <button class="pill" onclick="filterQuickSummary('unbooked', this)">🔴 僅看尚未訂房／需改期日</button>
+      </div>
+
+      <div class="summary-grid" id="quickSummaryContainer"></div>
+    </section>
+
+    <!-- ================= 地圖模式分頁：義大利與西西里相對位置路線圖 ================= -->
+    <section id="tab-map" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <div class="section-title">🗺️ 義大利南部・阿瑪菲・西西里島相對位置與移動路線圖</div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-top:3px;">點擊地圖上的城市圓點或右側路線站點，即可檢視該站相對位置、停留日期、交通接駁與住宿安排</p>
+        </div>
+        <div class="filter-pills no-print" style="margin-bottom:0;">
+          <button class="pill active" onclick="filterMapRegion('all', this)">🇮🇹 全境總覽（米蘭＋南義＋西西里）</button>
+          <button class="pill" onclick="filterMapRegion('south', this)">🔍 放大聚焦：南義—阿瑪菲—西西里核心圈</button>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <!-- 左側互動真實街道地圖 -->
+        <div class="map-canvas-card">
+          <div class="map-legend">
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <span class="legend-item"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#EA4335;"></span>過夜住宿點</span>
+              <span class="legend-item"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#1B365D;"></span>當日遊覽／轉機</span>
+              <span class="legend-item"><span class="legend-line" style="background:#0284C7;"></span>✈️ 航班</span>
+              <span class="legend-item"><span class="legend-line" style="background:#EA4335;"></span>🚐 陸路</span>
+              <span class="legend-item"><span class="legend-line" style="background:#0D9488;"></span>⛴️ 渡輪</span>
+              <span class="legend-item"><span class="legend-line" style="background:#7C3AED;"></span>🚆 夜車渡輪</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-secondary btn-sm" id="btnMapStyleStreet" style="background:var(--navy);color:#fff;" onclick="switchMapTile('street')">🌍 真實街道圖</button>
+              <button class="btn btn-secondary btn-sm" id="btnMapStyleTerrain" onclick="switchMapTile('terrain')">⛰️ 真實地形圖</button>
+              <button class="btn btn-secondary btn-sm" id="btnMapStyleSchematic" onclick="switchMapTile('schematic')">🧭 簡易示意圖</button>
+            </div>
+          </div>
+          <div id="realGoogleStyleMap"></div>
+          <div id="schematicSvgWrapper"></div>
+        </div>
+
+        <!-- 右側站點詳情與路線清單 -->
+        <div class="map-detail-panel">
+          <div id="mapSelectedCard"></div>
+          <div>
+            <div style="font-size:0.88rem; font-weight:800; color:var(--navy); margin-bottom:8px; display:flex; justify-content:space-between;">
+              <span>📍 依移動順序點選站點（1 → 14）</span>
+              <span style="font-weight:500; color:var(--text-muted); font-size:0.78rem;">順時針由北往南不走回頭路</span>
+            </div>
+            <div class="route-step-list" id="mapRouteList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 分頁一：每日詳細行程 ================= -->
+    <section id="tab-itinerary" class="tab-panel">
+      <div class="section-header">
+        <div class="section-title">🗓️ D1 – D16 每日詳細行程與動線檢核</div>
+        <div class="filter-pills no-print">
+          <button class="pill active" onclick="filterDays('all', this)">顯示全部 16 天</button>
+          <button class="pill" onclick="filterDays('adjusted', this)">🔥 僅看 6/14–6/22 調整核心段</button>
+          <button class="pill" onclick="filterDays('booked', this)">已確認前後段 (6/11–13, 6/23–26)</button>
+        </div>
+      </div>
+      <div id="itineraryContainer"></div>
+    </section>
+
+    <!-- ================= 分頁二：住宿管理 ================= -->
+    <section id="tab-hotels" class="tab-panel">
+      <div class="section-header">
+        <div class="section-title">🏨 住宿管理與改期檢核表 (s1 – s9，3間雙人房/6人)</div>
+        <button class="btn btn-secondary btn-sm no-print" onclick="addHotelRow()">＋ 新增住宿項目</button>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table id="hotelsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>入住–退房日期</th>
+                <th>晚數</th>
+                <th>地區</th>
+                <th>飯店 / 公寓名稱</th>
+                <th>房型配置</th>
+                <th>早餐</th>
+                <th>狀態與改期動作</th>
+                <th>幣別</th>
+                <th style="text-align:right;">6人總價 (原幣)</th>
+                <th style="text-align:right;">6人總價 (TWD)</th>
+                <th style="text-align:right;">每人均攤 (TWD)</th>
+              </tr>
+            </thead>
+            <tbody id="hotelsBody"></tbody>
+            <tfoot id="hotelsFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 分頁三：航班與跨區交通 ================= -->
+    <section id="tab-transport" class="tab-panel">
+      <div class="section-header">
+        <div class="section-title">✈️ 航班明細表 (f1 – f4)</div>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>日期</th>
+                <th>航段</th>
+                <th>航空公司 / 班號</th>
+                <th>時間與備註</th>
+                <th>狀態</th>
+                <th>幣別</th>
+                <th style="text-align:right;">6人總價 (原幣)</th>
+                <th style="text-align:right;">6人總價 (TWD)</th>
+                <th style="text-align:right;">每人均攤 (TWD)</th>
+              </tr>
+            </thead>
+            <tbody id="flightsBody"></tbody>
+            <tfoot id="flightsFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">🚐 地面包車、渡輪與跨區鐵路巴士預算表 (t1 – t15)</div>
+        <button class="btn btn-secondary btn-sm no-print" onclick="addGroundRow()">＋ 新增交通項目</button>
+      </div>
+      <div class="table-card">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>日期</th>
+                <th>起訖路線與交通方式</th>
+                <th>預估時間 / 訂票備註</th>
+                <th>幣別</th>
+                <th style="text-align:right;">6人總價 (原幣)</th>
+                <th style="text-align:right;">6人總價 (TWD)</th>
+                <th style="text-align:right;">每人均攤 (TWD)</th>
+              </tr>
+            </thead>
+            <tbody id="groundBody"></tbody>
+            <tfoot id="groundFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 分頁四：訂票時程與待辦清單 ================= -->
+    <section id="tab-checklist" class="tab-panel">
+      <div class="section-header">
+        <div class="section-title">✅ 訂票時程與行前待辦清單 (自動儲存勾選進度)</div>
+        <div style="display:flex; gap:8px;" class="no-print">
+          <input type="text" id="newTodoInput" class="inline-input" style="width:240px;" placeholder="輸入自訂待辦事項..." />
+          <button class="btn btn-primary btn-sm" onclick="addCustomTodo()">＋ 新增待辦</button>
+        </div>
+      </div>
+      <div class="checklist-grid" id="checklistContainer"></div>
+    </section>
+  </main>
+
+  <!-- 編輯景點/筆記 Modal -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-box">
+      <div class="modal-title" id="modalTitle">編輯行程項目</div>
+      <div class="form-group">
+        <label>時段 / 標籤</label>
+        <input type="text" id="editTime" placeholder="例如：上午 09:00 或 交通接駁" />
+      </div>
+      <div class="form-group">
+        <label>景點 / 活動名稱</label>
+        <input type="text" id="editTitle" />
+      </div>
+      <div class="form-group">
+        <label>詳細動線、行李寄放或餐廳筆記</label>
+        <textarea id="editNote" rows="4"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+        <button class="btn btn-primary" onclick="saveActivityEdit()">儲存變更</button>
       </div>
     </div>
-    <table class="hotel-table" id="hotel-table">
-      <colgroup id="hotel-colgroup"></colgroup>
-      <thead>
-        <tr id="hotel-thead-row">
-          <th>住宿日期</th>
-          <th class="c">天數</th>
-          <th>區域</th>
-          <th>住宿名稱</th>
-          <th>房型配置</th>
-          <th>有無早餐</th>
-          <th>訂房來源</th>
-          <th>已預訂</th>
-          <th class="r">價格（總價）</th>
-        </tr>
-      </thead>
-      <tbody id="hotel-tbody"></tbody>
-      <tfoot>
-        <tr>
-          <td><strong>合計（台幣結算）</strong></td>
-          <td class="c"><strong id="total-nights">14 晚</strong></td>
-          <td colspan="6" class="meta">輸入純數字預設為台幣，輸入 <code>€600</code> 或 <code>JPY 30000</code> 會自動依上方匯率折合台幣結算</td>
-          <td class="r"><strong id="total-price">TWD 154,421</strong></td>
-        </tr>
-      </tfoot>
-    </table>
   </div>
 
-  <div class="summary-box">
-    <div class="summary-box-head">
-      <h2>✈️ 已確認航班報價一覽（6 人同行，可直接編輯內容與拖曳調整欄寬）</h2>
-      <div class="box-actions no-print">
-        <button class="sm" onclick="resetFlightColWidths()">↔️ 重設欄寬</button>
-        <button class="sm" onclick="addFlightRow()">＋ 新增航段 / 加購行李</button>
-        <button class="sm" onclick="resetFlights()">↺ 還原預設航班</button>
-        <button class="sm" id="copyFlightBtn" onclick="copyFlightTable()">📋 複製表格（Excel）</button>
-      </div>
-    </div>
-    <table class="price-table" id="flight-table">
-      <colgroup id="flight-colgroup"></colgroup>
-      <thead>
-        <tr id="flight-thead-row">
-          <th>日期</th>
-          <th>航段與班次</th>
-          <th>行李與票價條件</th>
-          <th class="r">每人報價（可填外幣）</th>
-          <th class="r">6 人總計（TWD）</th>
-          <th class="c no-print">操作</th>
-        </tr>
-      </thead>
-      <tbody id="flight-tbody"></tbody>
-      <tfoot>
-        <tr>
-          <td colspan="3"><strong>已查詢機票小計（台幣結算；可點「＋ 新增航段 / 加購行李」補列其他項目）</strong></td>
-          <td class="r"><strong id="f-total-pp">TWD 131,340</strong></td>
-          <td class="r"><strong id="f-total-6">TWD 788,042</strong></td>
-          <td class="no-print"></td>
-        </tr>
-      </tfoot>
-    </table>
-  </div>
+  <!-- Toast 提示框 -->
+  <div class="toast" id="toast">已儲存變更</div>
 
-  <div class="summary-box">
-    <div class="summary-box-head">
-      <h2>🚗 陸路交通預估費用明細（6 人同行；可直接編輯、選取交通方式、調整欄寬並自動計入總預算）</h2>
-      <div class="box-actions no-print">
-        <button class="sm" onclick="resetTransportColWidths()">↔️ 重設欄寬</button>
-        <button class="sm" onclick="addTransportRow()">＋ 新增陸路交通</button>
-        <button class="sm" onclick="resetTransports()">↺ 還原預設交通</button>
-        <button class="sm" id="copyTransportBtn" onclick="copyTransportTable()">📋 複製表格（Excel）</button>
-      </div>
-    </div>
-    <table class="price-table" id="transport-table">
-      <colgroup id="transport-colgroup"></colgroup>
-      <thead>
-        <tr id="transport-thead-row">
-          <th>日期</th>
-          <th>移動路線與行程說明</th>
-          <th>交通工具方式</th>
-          <th class="r">預估費用（6人總價，可填外幣）</th>
-          <th class="r">每人均攤（TWD）</th>
-          <th class="c no-print">操作</th>
-        </tr>
-      </thead>
-      <tbody id="transport-tbody"></tbody>
-      <tfoot>
-        <tr>
-          <td colspan="3"><strong>陸路交通預估小計（台幣結算；輸入 <code>€150</code> 或 <code>JPY 5000</code> 會自動依上方匯率折算）</strong></td>
-          <td class="r"><strong id="t-total-6">TWD 0</strong></td>
-          <td class="r"><strong id="t-total-pp">TWD 0</strong></td>
-          <td class="no-print"></td>
-        </tr>
-      </tfoot>
-    </table>
-  </div>
+  <script>
+    const STORAGE_KEY = 'EUR_2027_MIL_SIL_MIL_V3_NAPOLI';
 
-  <div class="filter-bar">
-    <input type="text" id="q" placeholder="輸入日期、城市、航班、住宿或景點關鍵字快速篩選（例如：AZ1655、Mulberry、馬泰拉）..." oninput="renderDays()">
-  </div>
-
-  <div id="itinerary"></div>
-</div>
-
-<!-- 雲端設定彈窗 -->
-<div class="modal-backdrop" id="cloud-modal" onclick="if(event.target===this)closeCloudModal()">
-  <div class="modal-box">
-    <h3>⚙️ Google Apps Script 雲端同步設定</h3>
-    <div class="modal-field">
-      <label for="cfg-gas-url">Web App 網址（exec）</label>
-      <input type="text" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec">
-    </div>
-    <div class="modal-field">
-      <label for="cfg-gas-token">通關密碼 Token（選填，需與 Apps Script 內 SECRET_TOKEN 一致）</label>
-      <input type="text" id="cfg-gas-token" placeholder="若未設定密碼請留空">
-    </div>
-    <div class="modal-footer">
-      <button onclick="resetGasUrl()">還原預設網址</button>
-      <button onclick="closeCloudModal()">取消</button>
-      <button class="primary" onclick="saveCloudConfig()">儲存並立即載入雲端</button>
-    </div>
-  </div>
-</div>
-
-<script>
-const CURRENT_SCHEMA_VERSION = 20;
-const STORAGE_KEY = "eu-trip-hotels-italy-v20";
-const FLIGHTS_KEY = "eu-trip-flights-italy-v20";
-const RATES_KEY = "eu-trip-rates-v20";
-const CLOUD_CFG_KEY = "eu-trip-cloud-cfg-v20";
-const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwiF6QB_84RvgGWmATorf2PpxOi03e7aVSrlD-8QwXD_0eXIM-WXr31XIkHNx5iqrze/exec";
-const GROUP_SIZE = 6;
-const TRANSPORTS_KEY = "eu-trip-transports-italy-v20";
-
-const DEFAULT_TRANSPORTS = [
-  {
-    id: "t1",
-    date: "06/11 & 06/12",
-    route: "D1–D2 東京羽田機場 HND ⇄ 大鳥居站（京急機場線往返）",
-    mode: "火車／捷運",
-    priceTotal: "JPY 2,400"
-  },
-  {
-    id: "t2",
-    date: "06/12 & 06/13",
-    route: "D2–D3 哥本哈根機場 CPH ⇄ 市區／飯店往返（地鐵／火車）",
-    mode: "火車／捷運",
-    priceTotal: "€60"
-  },
-  {
-    id: "t3",
-    date: "06/13 (日)",
-    route: "D3 巴里機場 BRI ➔ 巴里市區公寓接駁（23:10 抵達，2 台計程車或接送）",
-    mode: "計程車／接駁",
-    priceTotal: "€60"
-  },
-  {
-    id: "t4",
-    date: "06/14 (一)",
-    route: "D4 巴里中央車站 ⇄ 波利尼亞諾 Polignano a Mare（義鐵區域火車往返）",
-    mode: "火車／捷運",
-    priceTotal: "€35"
-  },
-  {
-    id: "t5",
-    date: "06/15 (二)",
-    route: "D5 巴里中央車站 ⇄ 蘑菇村阿爾貝羅貝洛 Alberobello（FSE 區域火車／巴士往返）",
-    mode: "火車＋巴士",
-    priceTotal: "€65"
-  },
-  {
-    id: "t6",
-    date: "06/16 (三)",
-    route: "D6 巴里 Bari ➔ 馬泰拉 Matera（8–9 人座商務車單程包車）",
-    mode: "私人包車",
-    priceTotal: "€210"
-  },
-  {
-    id: "t7",
-    date: "06/17 (四)",
-    route: "D7 馬泰拉 ➔ 拉維洛・阿瑪菲・波西塔諾 ➔ 蘇連多（全日包車順遊，行李隨車）",
-    mode: "私人包車",
-    priceTotal: "€780"
-  },
-  {
-    id: "t8",
-    date: "06/18 (五)",
-    route: "D8 卡布里島 Capri 一日遊（蘇連多碼頭高速快艇往返＋島上公車／纜車）",
-    mode: "渡輪／快艇",
-    priceTotal: "€330"
-  },
-  {
-    id: "t9",
-    date: "06/19 (六)",
-    route: "D9 蘇連多 ➔ 龐貝古城（停 3h）➔ 拿坡里飯店（半日包車順遊接送）",
-    mode: "私人包車",
-    priceTotal: "€290"
-  },
-  {
-    id: "t10",
-    date: "06/20 (日)",
-    route: "D10 拿坡里飯店 ➔ 拿坡里機場 NAP（6 人分乘 2 台計程車）",
-    mode: "計程車／接駁",
-    priceTotal: "€50"
-  },
-  {
-    id: "t11",
-    date: "06/20–06/22",
-    route: "D10–D12 馬爾他機場接送＋瓦萊塔・姆迪納古城・藍洞交通（包車／計程車／巴士）",
-    mode: "私人包車",
-    priceTotal: "€220"
-  },
-  {
-    id: "t12",
-    date: "06/22 (二)",
-    route: "D12 米蘭馬爾彭薩機場 MXP ➔ 中央車站（Malpensa Express 機場快線）",
-    mode: "火車／捷運",
-    priceTotal: "€78"
-  },
-  {
-    id: "t13",
-    date: "06/23–06/24",
-    route: "D13–D14 科莫湖 Lake Como 區域火車往返＋米蘭市區地鐵交通",
-    mode: "火車／捷運",
-    priceTotal: "€120"
-  },
-  {
-    id: "t14",
-    date: "06/25 (五)",
-    route: "D15 米蘭中央車站 ➔ 馬爾彭薩機場 MXP（Malpensa Express 機場快線）",
-    mode: "火車／捷運",
-    priceTotal: "€78"
-  }
-];
-
-const DEFAULT_FLIGHTS = [
-  {
-    id: "f1",
-    date: "06/11–06/26",
-    route: "國際線四段聯程（長榮 BR190/189 ＋ 北歐航空 SAS：TSA-HND-CPH-MXP / MXP-CPH-HND-TSA）",
-    note: "長榮商務艙 D、SAS 商務艙 Z／豪經 Z；含 2×32KG 託運；已開票沿用",
-    pricePP: "TWD 113,472"
-  },
-  {
-    id: "f2",
-    date: "06/13 (日)",
-    route: "瑞安航空 FR 278（21:30 米蘭馬爾彭薩 MXP → 23:10 巴里 BRI，Malta Air 營運，飛行 1h40m）",
-    note: "PLUS 票價；含 20KG 託運行李（每人 €150.39）",
-    pricePP: "€150.39"
-  },
-  {
-    id: "f3",
-    date: "06/20 (日)",
-    route: "瑞安航空 FR1722（14:50 拿坡里 NAP → 16:10 馬爾他 MLA，Malta Air 營運，飛行 1h20m）",
-    note: "PLUS 票價；含 20KG 託運行李（每人 €124.48）",
-    pricePP: "€124.48"
-  },
-  {
-    id: "f4",
-    date: "06/22 (二)",
-    route: "瑞安航空 FR5971（19:15 馬爾他 MLA → 21:20 米蘭馬爾彭薩 MXP，Malta Air 營運，飛行 2h05m）",
-    note: "PLUS 票價；含 20KG 託運行李（每人 €81.48）",
-    pricePP: "€81.48"
-  }
-];
-
-const STAY_PALETTE = {
-  s1: { light: "#0f766e", lightBg: "#f0fdfa", dark: "#2dd4bf", darkBg: "rgba(45, 212, 191, 0.14)" },   // 東京羽田 - 青綠
-  s2: { light: "#2563eb", lightBg: "#eff6ff", dark: "#60a5fa", darkBg: "rgba(96, 165, 250, 0.14)" },   // 哥本哈根 - 寶藍
-  s3: { light: "#d97706", lightBg: "#fffbeb", dark: "#fbbf24", darkBg: "rgba(251, 191, 36, 0.14)" },   // 巴里(3晚) - 琥珀金
-  s4: { light: "#7c3aed", lightBg: "#f5f3ff", dark: "#a78bfa", darkBg: "rgba(167, 139, 250, 0.14)" },  // 馬泰拉 - 紫羅蘭
-  s5: { light: "#0284c7", lightBg: "#f0f9ff", dark: "#38bdf8", darkBg: "rgba(56, 189, 248, 0.14)" },   // 蘇連多(2晚) - 海洋藍
-  s6: { light: "#e11d48", lightBg: "#fff1f2", dark: "#fb7185", darkBg: "rgba(251, 113, 133, 0.14)" },  // 拿坡里 - 珊瑚紅
-  s7: { light: "#059669", lightBg: "#ecfdf5", dark: "#34d399", darkBg: "rgba(52, 211, 153, 0.14)" },   // 馬爾他(2晚) - 翡翠綠
-  s8: { light: "#9333ea", lightBg: "#faf5ff", dark: "#c084fc", darkBg: "rgba(192, 132, 252, 0.14)" }   // 米蘭(3晚) - 皇家紫
-};
-
-function getStayStyleAttr(stayId) {
-  if (!stayId || !STAY_PALETTE[stayId]) {
-    return `--stay-color:#64748b;--stay-bg:rgba(100,116,139,0.12);`;
-  }
-  const p = STAY_PALETTE[stayId];
-  const isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  return `--stay-color:${isDark ? p.dark : p.light};--stay-bg:${isDark ? p.darkBg : p.lightBg};`;
-}
-
-const STAYS = [
-  {
-    id: "s1",
-    dates: "06/11 – 06/12",
-    nights: 1,
-    area: "東京羽田周邊",
-    name: "東橫INN 東京羽田機場2號店 (Toyoko Inn Tokyo Haneda Airport No.2)",
-    room: "雙人房 × 3 間",
-    breakfast: "有",
-    source: "官網",
-    booked: "有",
-    price: "9069"
-  },
-  {
-    id: "s2",
-    dates: "06/12 – 06/13",
-    nights: 1,
-    area: "哥本哈根市區（中央車站旁）",
-    name: "尼波城市酒店 City Hotel Nebo",
-    room: "經濟雙人床房(帶公共浴室) × 3 間",
-    breakfast: "有",
-    source: "易遊網",
-    booked: "有",
-    price: "13683"
-  },
-  {
-    id: "s3",
-    dates: "06/13 – 06/16",
-    nights: 3,
-    area: "巴里 Bari（普利亞基地）",
-    name: "Enea Luxury Apartments - Putignani",
-    room: "公寓（6 人入住）",
-    breakfast: "無",
-    source: "Booking",
-    booked: "有",
-    price: "39455"
-  },
-  {
-    id: "s4",
-    dates: "06/16 – 06/17",
-    nights: 1,
-    area: "馬泰拉 Matera",
-    name: "Al Primo Vico",
-    room: "雙人房 × 3 間",
-    breakfast: "有",
-    source: "Booking",
-    booked: "有",
-    price: "11589"
-  },
-  {
-    id: "s5",
-    dates: "06/17 – 06/19",
-    nights: 2,
-    area: "蘇連多 Sorrento",
-    name: "Marziale Luxury Apartment",
-    room: "公寓（6 人入住）",
-    breakfast: "無",
-    source: "Booking",
-    booked: "有",
-    price: "31405"
-  },
-  {
-    id: "s6",
-    dates: "06/19 – 06/20",
-    nights: 1,
-    area: "拿坡里 Napoli",
-    name: "H22 Hotel",
-    room: "客房 × 3 間",
-    breakfast: "無",
-    source: "Booking",
-    booked: "有",
-    price: "12677"
-  },
-  {
-    id: "s7",
-    dates: "06/20 – 06/22",
-    nights: 2,
-    area: "馬爾他瓦萊塔 Valletta",
-    name: "The Silk - V1",
-    room: "公寓（6 人入住）",
-    breakfast: "無",
-    source: "Booking",
-    booked: "有",
-    price: "18321"
-  },
-  {
-    id: "s8",
-    dates: "06/22 – 06/25",
-    nights: 3,
-    area: "米蘭中央車站周邊",
-    name: "Easylife - Milano - Schiaparelli 2 - Centrale",
-    room: "三臥室整層公寓（附大露台）",
-    breakfast: "無",
-    source: "Booking",
-    booked: "有",
-    price: "43037"
-  }
-];
-
-const DATA = [
-  { day: "D1", date: "06/11 (五)", route: "台北 TSA → 東京 HND", stayId: "s1", nightNote: "宿：東京羽田周邊（1 晚）",
-    traffic: "✈️ 長榮航空 BR190（16:20 台北松山 TSA T1 → 20:20 東京羽田 HND T3，商務艙 D，787-10，飛行 3h00m，行李 2×32KG）＋ 京急機場線至大鳥居站（5 分鐘）",
-    plan: "入境領取託運行李（隔天 11:05 起飛需重新掛行李），步行 4 分鐘入住飯店休息。" },
-  { day: "D2", date: "06/12 (六)", route: "東京 HND → 哥本哈根 CPH（轉機過夜）", stayId: "s2", nightNote: "宿：哥本哈根市區（1 晚）",
-    traffic: "✈️ 北歐航空 SK984（11:05 羽田 HND T3 → 17:30 哥本哈根 CPH T3，商務艙 Z，A359，飛行 13h25m，於哥本哈根轉機 23h30m）＋ 🚄 火車／地鐵進中央車站",
-    plan: "行李直掛米蘭 MXP，僅攜帶隨身行李入境哥本哈根市區（中央車站旁 City Hotel Nebo）休息調整時差。" },
-  { day: "D3", date: "06/13 (日)", route: "哥本哈根 CPH → 米蘭 MXP → 巴里 BRI", stayId: "s3", nightNote: "宿：巴里市區（第 1/3 晚）",
-    traffic: "✈️ 北歐航空 SK687（17:00 CPH T3 → 19:10 米蘭 MXP T1，豪經艙 Z，飛行 2h10m）＋ ✈️ 瑞安航空 FR 278（21:30 米蘭 MXP T1 → 23:10 巴里 BRI，Malta Air 營運，飛行 1h40m｜PLUS 含 20kg 託運：每人 €150.39）＋ 🚕 計程車／機場接駁進市區",
-    plan: "白天在哥本哈根市區（新港 Nyhavn）悠閒散步午餐，約 14:30 返回機場即可；19:10 抵米蘭 MXP T1 入境領取 6 人大行李後，於同航廈轉搭 21:30 瑞安航空飛往巴里（轉機間隔 2h20m），23:10 抵達後直接進巴里市中心公寓連住 3 晚（免除隔天換飯店搬行李）。" },
-  { day: "D4", date: "06/14 (一)", route: "巴里市區巡禮 ＋ 波利尼亞諾 Polignano a Mare", stayId: "s3", nightNote: "宿：巴里市區（第 2/3 晚）",
-    traffic: "🚶 巴里老城步行 ＋ 🚄 義鐵 Trenitalia 區域火車（巴里中央車站 ⇄ 波利尼亞諾 Polignano a Mare，車程約 30m）",
-    plan: "睡飽後上午悠閒逛巴里老城區（聖尼各老聖殿、貓耳朵麵街），下午搭區域火車前往懸崖海濱小鎮波利尼亞諾（Polignano a Mare）拍照散步，傍晚返回巴里（連住第 2 晚）。" },
-  { day: "D5", date: "06/15 (二)", route: "蘑菇村阿爾貝羅貝洛 Alberobello（・白城奧斯圖尼）一日遊", stayId: "s3", nightNote: "宿：巴里市區（第 3/3 晚）",
-    traffic: "🚄 FSE 區域火車／巴士（巴里中央車站 ⇄ 阿爾貝羅貝洛 Alberobello，約 1h15m–1h30m）",
-    plan: "輕裝出門免帶行李：從巴里中央車站搭車前往世界遺產蘑菇村阿爾貝羅貝洛（Alberobello）深度參觀（時間充裕可順遊白城奧斯圖尼 Ostuni），傍晚返回巴里市區公寓。" },
-  { day: "D6", date: "06/16 (三)", route: "巴里 Bari → 馬泰拉 Matera", stayId: "s4", nightNote: "宿：馬泰拉（1 晚）",
-    traffic: "🚗 包車（8–9 人座商務車，巴里直達馬泰拉，車程約 1 小時）或 🚄 FAL 私鐵（約 1h30m）",
-    plan: "上午退房後前往千年石窟古城馬泰拉，入住 Sassi 洞穴城區並保留完整下午與黃昏時光，欣賞絕美石屋點燈夜景。" },
-  { day: "D7", date: "06/17 (四)", route: "馬泰拉 → 阿瑪菲海岸（拉維洛・阿瑪菲・波西塔諾）→ 蘇連多", stayId: "s5", nightNote: "宿：蘇連多（第 1/2 晚）",
-    traffic: "🚗 全日 6 人包車順遊（8–9 人座商務車，行李全程隨車由司機看顧）",
-    plan: "08:00 馬泰拉退房出發往西行駛（車程約 2h45m）→ 10:45–12:00 俯瞰海灣全景的山城拉維洛（Ravello）→ 12:15–14:30 阿瑪菲小鎮（Amalfi）海濱午餐與主教座堂 → 14:30–16:30 懸崖彩色小鎮波西塔諾（Positano）散步拍照 → 17:15 抵達蘇連多（Sorrento）入住 Marziale Luxury Apartment（連住 2 晚）。" },
-  { day: "D8", date: "06/18 (五)", route: "卡布里島 Capri 一日遊", stayId: "s5", nightNote: "宿：蘇連多（第 2/2 晚）",
-    traffic: "⛴️ 蘇連多碼頭高速快艇往返",
-    plan: "清晨搭快艇登島參觀藍洞（Blue Grotto），下午在安那卡布里搭單人纜車登索拉羅山頂俯瞰海景，傍晚返回蘇連多逛舊城吃晚餐。" },
-  { day: "D9", date: "06/19 (六)", route: "蘇連多 → 龐貝古城 Pompeii → 拿坡里 Napoli", stayId: "s6", nightNote: "宿：拿坡里（1 晚）",
-    traffic: "🚗 包車順遊接送（蘇連多 → 龐貝 35–40m → 拿坡里飯店 25–30m，行李全程放車上）",
-    plan: "08:30 蘇連多退房出發 → 09:10–12:00 抵達龐貝古城一開門即進場參觀（避開午後烈日，停留約 2.5–3 小時，6 件大行李鎖在包車內免寄物）→ 12:30 進入拿坡里市中心享用百年披薩老店午餐，辦理入住 H22 Hotel 後下午逛老城區、翁貝托長廊與海岸散步。" },
-  { day: "D10", date: "06/20 (日)", route: "拿坡里 NAP → 馬爾他 MLA", stayId: "s7", nightNote: "宿：馬爾他瓦萊塔（第 1/2 晚）",
-    traffic: "🚕 約 12:30 計程車赴機場（車程約 15–20 分鐘）＋ ✈️ 瑞安航空 FR1722（14:50 拿坡里 NAP → 16:10 馬爾他 MLA，Malta Air 執飛，飛行 1h20m｜PLUS 含 20kg 託運：每人 €124.48）",
-    plan: "上午在拿坡里吃早餐、步行前往拿坡里國家考古博物館（MANN）看龐貝真品壁畫與馬賽克；中午赴機場搭 14:50 班機飛往馬爾他，傍晚入住首都瓦萊塔 The Silk - V1（連住 2 晚）。" },
-  { day: "D11", date: "06/21 (一)", route: "馬爾他深度巡禮（瓦萊塔・姆迪納古城・藍洞）", stayId: "s7", nightNote: "宿：馬爾他瓦萊塔（第 2/2 晚）",
-    traffic: "🚗 包車一日遊或當地計程車／巴士",
-    plan: "上午參觀首都瓦萊塔（聖若望副主教座堂、上巴拉卡花園），下午前往中世紀寧靜之城姆迪納（Mdina）與藍洞（Blue Grotto）搭小船（馬爾他使用英式三孔插座）。" },
-  { day: "D12", date: "06/22 (二)", route: "馬爾他 MLA → 米蘭 MXP", stayId: "s8", nightNote: "宿：米蘭中央車站周邊（第 1/3 晚）",
-    traffic: "🚕 約 16:45 計程車赴機場 ＋ ✈️ 瑞安航空 FR5971（19:15 馬爾他 MLA → 21:20 米蘭馬爾彭薩 MXP，Malta Air 執飛，飛行 2h05m｜PLUS 含 20kg 託運：每人 €81.48）＋ 🚄 機場快線 Malpensa Express（約 50m）或包車進中央車站",
-    plan: "白天在馬爾他瓦萊塔與三姐妹城悠閒觀光採買，傍晚赴機場搭 19:15 班機；21:20 飛抵米蘭馬爾彭薩機場（MXP），領行李後搭機場快線直達米蘭中央車站周邊公寓入住（連住 3 晚，請提前向房東確認晚間 22:30 後入住方式）。" },
-  { day: "D13", date: "06/23 (三)", route: "科莫湖 Lake Como / 米蘭採買彈性日", stayId: "s8", nightNote: "宿：米蘭中央車站周邊（第 2/3 晚）",
-    traffic: "🚄 區域火車 / 市區捷運",
-    plan: "可安排半日遊前往近郊科莫湖感受湖光山色，或於米蘭大教堂、艾曼紐二世迴廊周邊精品採買。" },
-  { day: "D14", date: "06/24 (四)", route: "米蘭市區文化巡禮", stayId: "s8", nightNote: "宿：米蘭中央車站周邊（第 3/3 晚）",
-    traffic: "🚇 市區步行 / 捷運",
-    plan: "預約參觀《最後的晚餐》壁畫（需提早預約 6 人同一場次）、斯福爾扎城堡、米蘭大教堂登頂與運河區晚餐（早點休息準備隔天早班機）。" },
-  { day: "D15", date: "06/25 (五)", route: "米蘭 MXP → 哥本哈根 CPH → 飛往東京 HND", stayId: null, nightNote: "宿：機上",
-    traffic: "🚄 機場快線 Malpensa Express ＋ ✈️ 北歐航空 SK684（09:20 MXP T1 → 11:25 CPH T3，豪經艙 Z，飛行 2h05m，轉機 1h20m，行李直掛東京）→ SK983（12:45 CPH T3 → 東京 HND，商務艙 Z，A359，飛行 12h10m）",
-    plan: "清晨赴 MXP 辦理 VAT 退稅海關蓋章（預留 3 小時以上），於哥本哈根 T3 完成申根出境查驗銜接長程返程。" },
-  { day: "D16", date: "06/26 (六)", route: "東京 HND → 台北 TSA", stayId: null, nightNote: "溫暖的家",
-    traffic: "✈️ 07:55 降落東京羽田 T3（轉機 2h55m，行李直掛台北）→ 長榮航空 BR189（10:50 HND T3 → 13:30 TSA T1，商務艙 D，787-10，飛行 3h40m）",
-    plan: "下午 13:30 平安抵達台北松山機場，圓滿結束 16 天旅程。" }
-];
-
-/* ---------- 雲端設定與同步控制 ---------- */
-let autoSyncTimer = null;
-let isSyncing = false;
-
-function getCloudConfig() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY)) || {};
-    return {
-      url: saved.url || DEFAULT_GAS_URL,
-      token: saved.token || "",
-      autoSync: saved.autoSync !== undefined ? saved.autoSync : true
+    // 預設完整資料結構 (相容 CloudSyncData 格式)
+    const DEFAULT_DATA = {
+      meta: {
+        project: '2027-EUR-travel-MIL-SIL-MIL',
+        version: '3.0-matera-to-napoli',
+        pax: 6,
+        rooms: 3,
+        updatedAt: new Date().toISOString()
+      },
+      rates: {
+        EUR: 35.66,
+        JPY: 0.205,
+        TWD: 1
+      },
+      days: [
+        {
+          dayNum: 1,
+          date: '6/11 (五)',
+          title: '台北出發 → 東京羽田過境轉機',
+          isAdjusted: false,
+          stayLabel: '東京羽田｜東橫INN 羽田2號店 (已訂)',
+          stayClass: 'stay-transit',
+          logistics: '',
+          activities: [
+            { time: '下午', title: '台北松山 TSA → 東京羽田 HND（長榮航空 BR190）', note: '16:00 起飛 / 20:10 抵達羽田機場，辦理入境並搭接駁車前往飯店。' },
+            { time: '晚間', title: '入住：東橫INN 東京羽田機場2號店', note: '已預訂 3 間雙人房，隔天一早前往羽田 T3 航廈報到。' }
+          ]
+        },
+        {
+          dayNum: 2,
+          date: '6/12 (六)',
+          title: '東京羽田 → 哥本哈根過境',
+          isAdjusted: false,
+          stayLabel: '哥本哈根｜City Hotel Nebo (已訂)',
+          stayClass: 'stay-transit',
+          logistics: '',
+          activities: [
+            { time: '上午', title: '東京羽田 HND → 哥本哈根 CPH（北歐航空 SAS 商務艙）', note: '長程跨洲段，抵達哥本哈根後搭火車約 15 分鐘直達中央車站。' },
+            { time: '傍晚', title: '哥本哈根市區散步 & 入住尼波城市酒店', note: '步行可達蒂沃利花園、新港運河區晚餐調整時差。' }
+          ]
+        },
+        {
+          dayNum: 3,
+          date: '6/13 (日)',
+          title: '哥本哈根 → 米蘭 MXP → 飛抵南義巴里',
+          isAdjusted: false,
+          stayLabel: '巴里｜Enea Luxury Apartments (需改期為2晚)',
+          stayClass: 'stay-bari',
+          logistics: '⚠️ 巴里住宿改為 6/13–6/15 (2晚)，先確認免費取消期限。米蘭轉瑞安是另外開票，SAS 抵達到起飛建議至少留 4 小時。',
+          activities: [
+            { time: '白天', title: '哥本哈根 CPH → 米蘭馬爾彭薩 MXP（SAS 航空）', note: '於 MXP 機場領取行李並重新辦理瑞安航空登機與託運。' },
+            { time: '晚間', title: '米蘭 MXP → 巴里 BRI（瑞安航空 FR 278，23:10 抵達）', note: '已提前預約巴里機場接機包車（6人+6件大行李）直達公寓入住。' }
+          ]
+        },
+        {
+          dayNum: 4,
+          date: '6/14 (一)',
+          title: '【調整日】巴里基地一日遊：懸崖海灘 & 蘑菇屋聚落',
+          isAdjusted: true,
+          stayLabel: '巴里｜Enea Luxury Apartments (已訂第2晚)',
+          stayClass: 'stay-bari',
+          logistics: '🧳 行李動線：6 件大行李全數留在巴里公寓，輕裝一日遊！兩鎮之間無直達火車，強烈建議使用 6 人包車接駁，節省轉車等車時間。',
+          activities: [
+            { time: '09:00', title: '出發前往波利尼亞諾阿馬雷 (Polignano a Mare)', note: '車程約 35 分鐘。走訪著名的 Lama Monachile 懸崖峽灣海灘、老城區白牆巷弄與海景露台拍照。' },
+            { time: '12:30', title: '老城海鮮午餐 或 洞穴餐廳外圍景觀巡禮', note: '品嚐普利亞特色生食海鮮或義式帕尼尼、手工冰淇淋。' },
+            { time: '14:00', title: '轉往阿爾貝羅貝洛 (Alberobello) 蘑菇屋聚落', note: '車程約 35 分鐘。漫步 Rione Monti 與 Aia Piccola 區超過千座圓錐石頂 Trulli 建築、參觀聖安東尼奧教堂，17:30 返回巴里。' }
+          ]
+        },
+        {
+          dayNum: 5,
+          date: '6/15 (二)',
+          title: '【調整日】巴里 → 馬泰拉石窟古城 (Matera)',
+          isAdjusted: true,
+          stayLabel: '馬泰拉｜Al Primo Vico (需改期為6/15–6/16共1晚)',
+          stayClass: 'stay-matera',
+          logistics: '⚠️ 住宿與行李提醒：Al Primo Vico 原訂 6/16–6/17 (1晚)，請聯繫改期提前一天為 6/15–6/16 (1晚)！今日由 6 人包車從巴里公寓直送馬泰拉（約 1 小時），請司機開至離洞穴飯店最近的平面道路卸行李。',
+          activities: [
+            { time: '09:30', title: '退房並搭乘 6 人包車前往馬泰拉', note: '直接將 6 件大行李載至馬泰拉飯店寄放，免去窄軌私鐵搬運行李上下樓梯的辛苦。' },
+            { time: '11:30', title: '探索 Sasso Barisano 石窟區與馬泰拉主教堂', note: '漫步千年石灰岩山城，參觀 Palombaro Lungo 地下蓄水池並登高俯瞰薩西石窟地貌。' },
+            { time: '16:00', title: '漫步 Sasso Caveoso 洞穴區 & Murgia Timone 觀景台夜景', note: '傍晚時分石窟燈火陸續亮起，欣賞馬泰拉最魔幻的日落與萬家燈火夜景。' }
+          ]
+        },
+        {
+          dayNum: 6,
+          date: '6/16 (三)',
+          title: '【最新調整】馬泰拉 → 那不勒斯 (Napoli) 老城與披薩巡禮',
+          isAdjusted: true,
+          stayLabel: '那不勒斯｜Napoli 3間雙人房/公寓 (待訂 6/16–6/17)',
+          stayClass: 'stay-napoli',
+          logistics: '🚌 跨區交通與住宿：上午搭乘 Miccolis / MarinoBus 直達長途巴士前往那不勒斯（約 3.5–4 小時，亦可改包 8-9 人座箱型車點對點直送飯店）。建議訂在 Napoli Centrale 車站或托萊多大道周邊，方便隔天輕裝搭私鐵逛龐貝！',
+          activities: [
+            { time: '08:30', title: '退房並搭乘直達長途巴士（或包車）從馬泰拉前往那不勒斯', note: '約中午 12:30 左右抵達那不勒斯，先至飯店辦理入住或寄放 6 件大行李。' },
+            { time: '14:30', title: '那不勒斯歷史老城區 (Spaccanapoli) & 聖塞維諾小堂', note: '漫步世界遺產老城區、聖誕巷 (Via San Gregorio Armeno)，品嚐現烤 Sfogliatella 貝殼千層酥與義式濃縮咖啡。' },
+            { time: '17:30', title: '新堡 (Castel Nuovo)、翁貝托一世拱廊街 & 普雷比席特廣場', note: '傍晚散步至蛋堡海濱遠眺維蘇威火山，晚餐大啖世界遺產正宗拿坡里窯烤瑪格麗特披薩（如 Da Michele 或 Sorbillo）。' }
+          ]
+        },
+        {
+          dayNum: 7,
+          date: '6/17 (四)',
+          title: '【調整日】那不勒斯 → 龐貝古城 → 南下蘇連多 (Sorrento)',
+          isAdjusted: true,
+          stayLabel: '蘇連多｜Sorrento 3間雙人房/公寓 (待訂 6/17–6/19)',
+          stayClass: 'stay-sorrento',
+          logistics: '🚐 建議 6 人包車：那不勒斯 → 龐貝（行李留車上，需先向司機確認可等候）→ 蘇連多。若改搭私鐵：龐貝入口寄物以付費估算，超大行李先寫信詢問。',
+          activities: [
+            { time: '09:00', title: '包車從那不勒斯飯店赴龐貝', note: '退房後 6 件行李隨車，約定參觀後的上車地點。' },
+            { time: '09:45', title: '參觀龐貝古城遺址 (Parco Archeologico di Pompei)', note: '重點參觀廣場 (Forum)、大劇場、阿波羅神殿、浴場與秘儀莊園（約 3 小時，務必防曬補水）。' },
+            { time: '14:00', title: '包車南下蘇連多 (Sorrento)', note: '入住後逛塔索廣場、檸檬酒商店與海濱懸崖日落。' }
+          ]
+        },
+        {
+          dayNum: 8,
+          date: '6/18 (五)',
+          title: '【調整日】蘇連多 ↔ 卡普里島 (Capri) 跳島一日遊',
+          isAdjusted: true,
+          stayLabel: '蘇連多｜Sorrento 續住第2晚 (待訂)',
+          stayClass: 'stay-sorrento',
+          logistics: '⛴️ 旺季訂票提醒：6 月中旬為卡普里旺季，務必提前線上預訂蘇連多 Marina Piccola 港口出發的來回高速渡輪票（船程僅 25 分鐘）。',
+          activities: [
+            { time: '08:30', title: '蘇連多港口搭高速渡輪前往卡普里島 Marina Grande', note: '登島後若海象允許，優先至碼頭右側購買藍洞 (Grotta Azzurra) 接駁船票。' },
+            { time: '11:30', title: '前往山城 Anacapri 搭乘單人景觀纜車 (Seggiovia)', note: '登上全島最高點 Monte Solaro 索拉羅山，360 度俯瞰拿坡里灣與情人岩。' },
+            { time: '14:30', title: 'Capri 鎮翁貝托一世廣場 & 奧古斯都花園', note: '欣賞克虜伯盤山道與 Faraglioni 情人岩經典視角，17:30 搭船返回蘇連多享用海鮮晚餐。' }
+          ]
+        },
+        {
+          dayNum: 9,
+          date: '6/19 (六)',
+          title: '【調整日】阿瑪菲海岸全程渡輪跳島 → 薩萊諾搭夜行臥鋪火車',
+          isAdjusted: true,
+          stayLabel: '夜行臥鋪火車｜Intercity Notte 1955 (3間雙人包廂)',
+          stayClass: 'stay-train',
+          logistics: '⛴️ 建議另包車把 6 件大行李從蘇連多直送薩萊諾，人輕裝搭船。蘇連多→波西塔諾需搭 NLG、Positano Jet 等（非 Travelmar）。海象不佳常停航，要備陸路方案。夜車時刻以開賣公告為準。',
+          activities: [
+            { time: '09:30', title: '渡輪：蘇連多 → 波西塔諾 (Positano)', note: '行李由包車直送薩萊諾。漫步彩色山城、聖母升天教堂與 Spiaggia Grande 海灘。' },
+            { time: '13:30', title: '搭渡輪：波西塔諾 → 阿瑪菲 (Amalfi)', note: '船程僅 15 分鐘。參觀阿瑪菲主教座堂、品嚐超巨型阿瑪菲檸檬冰沙（可依體力決定是否搭公車上 Ravello）。' },
+            { time: '17:30', title: '搭末班渡輪：阿瑪菲 → 薩萊諾 (Salerno)', note: '約 18:10 抵達薩萊諾，與行李包車會合（或先取回行李寄放車站），晚餐並補給隔日早餐。' },
+            { time: '23:14', title: '搭乘義鐵 Intercity Notte 夜行臥鋪火車南下西西里', note: '預訂 3 間雙人臥鋪包廂。發車時間為暫定，2027 年班表公布後再確認。' }
+          ]
+        },
+        {
+          dayNum: 10,
+          date: '6/20 (日)',
+          title: '【調整日】凌晨火車渡輪橫渡海峽 → 陶爾米納山城 (Taormina)',
+          isAdjusted: true,
+          stayLabel: '陶爾米納｜Taormina 3間雙人房/公寓 (待訂)',
+          stayClass: 'stay-taormina',
+          logistics: '🚕 上山交通：凌晨火車會在 Villa San Giovanni 駛上火車渡輪橫渡墨西拿海峽（有興趣可起床觀賞奇景）。約 06:30–07:00 抵達山腳下的 Taormina-Giardini 站，6 人帶行李直接叫 2 台計程車上山至飯店寄放最省力！',
+          activities: [
+            { time: '07:15', title: '抵達陶爾米納山城並寄放行李、享用西西里早餐', note: '推薦品嚐經典 Granita 冰沙配熱呼呼的 Brioche 圓麵包。' },
+            { time: '09:30', title: '參觀古希臘露天劇場 (Teatro Antico di Taormina)', note: '趁早光線最佳時入場，以愛奧尼亞海與埃特納火山為背景的千年劇場遺址。' },
+            { time: '14:00', title: '翁貝托一世大道、四月九日廣場 & 纜車下美麗島 (Isola Bella)', note: '下午可搭纜車下海岸線散步，欣賞心形連島沙洲美景。' }
+          ]
+        },
+        {
+          dayNum: 11,
+          date: '6/21 (一)',
+          title: '【調整日】陶爾米納 → 卡塔尼亞市集巡禮 → 傍晚直達巴士赴巴勒莫',
+          isAdjusted: true,
+          stayLabel: '巴勒莫｜Palermo 3間雙人房/公寓 (待訂)',
+          stayClass: 'stay-palermo',
+          logistics: '🚌 零浪費行李動線：上午搭國鐵到 Catania Centrale（約 45 分鐘），直接把 6 件行李寄放在車站內或正對面 Via Archimede 的 SAIS 巴士總站旁。傍晚取行李過馬路即上 SAIS 直達巴士赴巴勒莫（約 2 小時 40 分），提前卡位讓隔天巴勒莫觀光超充裕！',
+          activities: [
+            { time: '09:30', title: '搭火車前往卡塔尼亞 (Catania) 並寄放行李', note: '車次密集，沿途欣賞海岸火山岩景觀。' },
+            { time: '10:45', title: '卡塔尼亞魚市場 (La Pescheria)、大教堂廣場與大象噴泉', note: '體驗西西里最熱鬧接地氣的傳統市場，午餐大啖現炸海鮮與西西里炸飯糰 (Arancini)。' },
+            { time: '14:30', title: '漫步埃特納大街 (Via Etnea) & 貝里尼花園', note: '品嚐百年名店 Savia 的瑞可塔起司捲 (Cannoli)。' },
+            { time: '18:00', title: '搭乘 SAIS Autolinee 直達巴士前往首府巴勒莫 (Palermo)', note: '約 20:40 抵達巴勒莫中央車站附近飯店入住。' }
+          ]
+        },
+        {
+          dayNum: 12,
+          date: '6/22 (二)',
+          title: '【調整日】巴勒莫文化巡禮 → 晚班機 AZ1790 直飛米蘭 LIN',
+          isAdjusted: true,
+          stayLabel: '米蘭｜Easylife - Schiaparelli 2 (已訂第1晚)',
+          stayClass: 'stay-milan',
+          logistics: '✈️ 航班與機場提醒：行李退房後寄放巴勒莫飯店，16:45 領行李搭機場巴士或機場快線前往 PMO 機場（約 45–50 分鐘）。ITA Airways AZ1790（約 19:20–20:10 起飛）降落於米蘭市區旁的「利納特機場 LIN」，搭地鐵 M4 線或包車 20 分鐘即達米蘭公寓！',
+          activities: [
+            { time: '09:00', title: '諾曼王宮 (Palazzo dei Normanni) & 帕拉提那禮拜堂', note: '欣賞拜占庭、諾曼與阿拉伯藝術融合的璀璨金色馬賽克壁畫（建議提前預約門票）。' },
+            { time: '11:30', title: '巴勒莫主教座堂 (Cattedrale di Palermo) & 四首歌廣場', note: '參觀融合多文明建築風格的大教堂，並走訪巴洛克式四首歌廣場與普雷托利亞噴泉。' },
+            { time: '14:00', title: 'Ballarò 傳統市場午餐 & 馬西莫劇院 (Teatro Massimo)', note: '《教父3》經典階梯取景地拍照，16:45 領行李前往 PMO 機場搭機返抵米蘭。' }
+          ]
+        },
+        {
+          dayNum: 13,
+          date: '6/23 (三)',
+          title: '米蘭市區經典一日遊：大教堂與《最後的晚餐》',
+          isAdjusted: false,
+          stayLabel: '米蘭｜Easylife - Schiaparelli 2 (已訂第2晚)',
+          stayClass: 'stay-milan',
+          logistics: '',
+          activities: [
+            { time: '上午', title: '米蘭大教堂 (Duomo di Milano) 登頂 & 艾曼紐二世迴廊', note: '欣賞哥德式尖塔石林與精品長廊。' },
+            { time: '下午', title: '恩寵聖母教堂《最後的晚餐》& 斯福爾扎古堡', note: '務必提前搶訂《最後的晚餐》參觀時段，傍晚至運河區 (Navigli) 享受開胃酒晚餐。' }
+          ]
+        },
+        {
+          dayNum: 14,
+          date: '6/24 (四)',
+          title: '科莫湖 (Lake Como) 湖光山色一日遊',
+          isAdjusted: false,
+          stayLabel: '米蘭｜Easylife - Schiaparelli 2 (已訂第3晚)',
+          stayClass: 'stay-milan',
+          logistics: '',
+          activities: [
+            { time: '全日', title: '米蘭中央車站 → 瓦倫納 (Varenna) & 貝拉焦 (Bellagio)', note: '搭火車約 1 小時抵瓦倫納，轉搭湖區渡輪暢遊科莫湖最美小鎮貝拉焦，傍晚返回米蘭整理戰利品。' }
+          ]
+        },
+        {
+          dayNum: 15,
+          date: '6/25 (五)',
+          title: '米蘭 MXP 退稅搭機 → 哥本哈根轉機返亞洲',
+          isAdjusted: false,
+          stayLabel: '機上過夜｜SAS 長程航班',
+          stayClass: 'stay-transit',
+          logistics: '',
+          activities: [
+            { time: '上午', title: '前往米蘭馬爾彭薩機場 (MXP) 辦理退稅與登機', note: '預留充足時間辦理義大利與歐盟商品退稅。' },
+            { time: '下午', title: '米蘭 MXP → 哥本哈根 CPH → 東京羽田 HND（SAS 航空）', note: '經哥本哈根順暢轉機飛返東京。' }
+          ]
+        },
+        {
+          dayNum: 16,
+          date: '6/26 (六)',
+          title: '東京羽田轉機 → 返抵台北松山',
+          isAdjusted: false,
+          stayLabel: '甜蜜的家｜台北',
+          stayClass: 'stay-transit',
+          logistics: '',
+          activities: [
+            { time: '白天', title: '抵達東京羽田 HND → 轉乘長榮航空 BR189 返回台北松山 TSA', note: '圓滿結束 16 天南義與西西里島跨區壯遊！' }
+          ]
+        }
+      ],
+      hotels: [
+        { id: 's1', dates: '6/11 – 6/12', nights: 1, city: '東京羽田', name: '東橫INN 東京羽田機場2號店', room: '雙人房 x 3間', breakfast: '含早餐', status: 'confirmed', statusText: '已確認無需變動', currency: 'JPY', amount: 39000 },
+        { id: 's2', dates: '6/12 – 6/13', nights: 1, city: '哥本哈根', name: '尼波城市酒店 City Hotel Nebo', room: '雙人房 x 3間', breakfast: '含早餐', status: 'confirmed', statusText: '已確認無需變動', currency: 'EUR', amount: 540 },
+        { id: 's3', dates: '6/13 – 6/15', nights: 2, city: '巴里 Bari', name: 'Enea Luxury Apartments', room: '雙臥室/三臥室公寓 (6人)', breakfast: '不含', status: 'modify', statusText: '⚠️ 需改期：原訂3晚改為2晚 (退6/15晚)', currency: 'EUR', amount: 520 },
+        { id: 's4', dates: '6/15 – 6/16', nights: 1, city: '馬泰拉 Matera', name: 'Al Primo Vico', room: '洞穴套房 x 3間', breakfast: '含早餐', status: 'modify', statusText: '⚠️ 需改期：原訂6/16–6/17 1晚，改為6/15–6/16 1晚', currency: 'EUR', amount: 340 },
+        { id: 's5', dates: '6/16 – 6/17', nights: 1, city: '那不勒斯 Napoli', name: '那不勒斯中央車站 / 老城精選飯店 (待訂)', room: '雙人房 x 3間', breakfast: '含早餐', status: 'pending', statusText: '🔵 新路線待訂 (6/16入住，方便寄行李)', currency: 'EUR', amount: 420 },
+        { id: 's6', dates: '6/17 – 6/19', nights: 2, city: '蘇連多 Sorrento', name: '蘇連多市區精選飯店 / 公寓 (待訂)', room: '雙人房 x 3間', breakfast: '含早餐', status: 'pending', statusText: '🔵 新路線待訂 (近車站與港口)', currency: 'EUR', amount: 880 },
+        { id: 's7', dates: '6/19 – 6/20', nights: 1, city: '夜行臥鋪火車', name: 'Trenitalia Intercity Notte 1955', room: 'Vagone Letto 雙人臥鋪包廂 x 3間', breakfast: '含簡易早餐', status: 'pending', statusText: '🔵 待搶訂 (費用計入交通表 t10)', currency: 'EUR', amount: 0 },
+        { id: 's8', dates: '6/20 – 6/21', nights: 1, city: '陶爾米納 Taormina', name: '陶爾米納山城景觀飯店 / 公寓 (待訂)', room: '雙人房 x 3間', breakfast: '含早餐', status: 'pending', statusText: '🔵 新路線待訂 (近翁貝托大道)', currency: 'EUR', amount: 460 },
+        { id: 's9', dates: '6/21 – 6/22', nights: 1, city: '巴勒莫 Palermo', name: '巴勒莫中央車站 / 馬西莫劇院周邊 (待訂)', room: '雙人房 x 3間', breakfast: '含早餐', status: 'pending', statusText: '🔵 新路線待訂 (方便6/22寄行李赴機場)', currency: 'EUR', amount: 360 },
+        { id: 's10', dates: '6/22 – 6/25', nights: 3, city: '米蘭 Milan', name: 'Easylife - Milano - Schiaparelli 2', room: '6人設計公寓', breakfast: '不含', status: 'confirmed', statusText: '已確認無需變動', currency: 'EUR', amount: 1180 }
+      ],
+      flights: [
+        { id: 'f1', date: '6/11–6/13 & 6/25–6/26', route: 'TSA ⇄ HND ⇄ CPH ⇄ MXP', airline: '長榮航空 + 北歐航空 SAS', note: '國際線來回聯程機票（已開票）', status: 'confirmed', statusText: '已確認', currency: 'TWD', amount: 288000 },
+        { id: 'f2', date: '6/13 (日)', route: '米蘭 MXP → 巴里 BRI', airline: '瑞安航空 Ryanair FR 278', note: '21:35 起飛 / 23:10 抵達（含6件20kg託運）', status: 'confirmed', statusText: '已確認', currency: 'EUR', amount: 480 },
+        { id: 'f3', date: '6/22 (二)', route: '巴勒莫 PMO → 米蘭 LIN', airline: '義大利航空 ITA Airways AZ1790', note: '約 19:20–20:10 起飛（降落市區 LIN 機場，含6件託運）', status: 'pending', statusText: '🔵 新路線待訂', currency: 'EUR', amount: 660 },
+        { id: 'f4', date: '原計劃取消', route: '卡塔尼亞 CTA → 那不勒斯 → 米蘭', airline: '原內陸段航班調整取消', note: '改由陸海路線一路向南，西西里由巴勒莫直飛米蘭', status: 'cancelled', statusText: '已取消/無需購買', currency: 'EUR', amount: 0 }
+      ],
+      ground: [
+        { id: 't1', date: '6/11–6/13 & 6/25–6/26', route: '東京羽田＆哥本哈根機場市區火車', note: '6人交通卡 / 單程票估算', currency: 'EUR', amount: 150 },
+        { id: 't2', date: '6/13 (日)', route: '巴里機場 BRI → 巴里市區公寓 (6人夜間接機包車)', note: '23:10 深夜抵達，已預約賓士 8 人座箱型車', currency: 'EUR', amount: 95 },
+        { id: 't3', date: '6/14 (一)', route: '【包車】巴里 ↔ Polignano a Mare ↔ Alberobello 一日遊', note: '8 小時 6 人包車含司機油資，免轉車且行李留飯店', currency: 'EUR', amount: 420 },
+        { id: 't4', date: '6/15 (二)', route: '【包車】巴里公寓 → 馬泰拉石窟飯店點對點接送', note: '約 1 小時車程，直送離洞穴飯店最近處卸6件大行李', currency: 'EUR', amount: 160 },
+        { id: 't5', date: '6/16 (三)', route: '馬泰拉 → 那不勒斯 (Miccolis / MarinoBus 直達巴士)', note: '6人車票＋大件行李，約 3.5–4 小時直達那不勒斯（若改包車約 €450）', currency: 'EUR', amount: 165 },
+        { id: 't6', date: '6/17 (四)', route: '【包車】那不勒斯 → 龐貝古城（行李隨車）→ 蘇連多', note: '⚠️ 待報價，金額仍是原私鐵估值', currency: 'EUR', amount: 75 },
+        { id: 't7', date: '6/18 (五)', route: '蘇連多 ↔ 卡普里島來回高速渡輪 + 島上公車/纜車', note: '6人來回船票（約 €42/人）＋島上交通（藍洞另計）', currency: 'EUR', amount: 360 },
+        { id: 't8', date: '6/19 (六)', route: '阿瑪菲海岸渡輪 (蘇連多→波西塔諾→阿瑪菲→薩萊諾)', note: '首段非 Travelmar；金額為估算', currency: 'EUR', amount: 310 },
+        { id: 't9', date: '6/19 (六)', route: '【包車】6 件大行李 蘇連多 → 薩萊諾直送', note: '⚠️ 待報價，金額仍是原寄物估值', currency: 'EUR', amount: 90 },
+        { id: 't10', date: '6/19 (六)', route: '義鐵 Intercity Notte 1955 夜行臥鋪火車 (薩萊諾 → 陶爾米納)', note: '預訂 3 間雙人獨立臥鋪包廂 Vagone Letto（含火車渡輪過海峽）', currency: 'EUR', amount: 540 },
+        { id: 't11', date: '6/20 (日)', route: 'Taormina-Giardini 車站 ↔ 陶爾米納市區計程車 + 美麗島纜車', note: '上下山 2 台計程車接駁＋6人纜車來回票', currency: 'EUR', amount: 110 },
+        { id: 't12', date: '6/21 (一)', route: '陶爾米納 → 卡塔尼亞國鐵 + 車站行李寄放', note: '6人火車票（約 €5.5/人）＋6件行李寄放', currency: 'EUR', amount: 75 },
+        { id: 't13', date: '6/21 (一)', route: '卡塔尼亞 → 巴勒莫 SAIS Autolinee 直達長途巴士', note: '6人車票（約 €14.5/人），約 2 小時 40 分直達巴勒莫', currency: 'EUR', amount: 90 },
+        { id: 't14', date: '6/22 (二)', route: '巴勒莫市區 → PMO 機場快線 + 米蘭 LIN 機場 → 中央車站公寓', note: '巴勒莫 Prestia e Comandè 巴士＋米蘭地鐵 M4 / 接駁', currency: 'EUR', amount: 95 },
+        { id: 't15', date: '6/23–6/25', route: '米蘭地鐵 48h 券 + 科莫湖來回火車渡輪 + 赴 MXP 機場快線', note: '6人市區與科莫湖一日遊交通總計', currency: 'EUR', amount: 240 }
+      ],
+      todos: [
+        { id: 'td0a', group: '🔥 優先處理：已訂住宿改期與新住宿預訂', text: '確認巴里、馬泰拉兩筆訂房的免費取消／改期期限', due: '立即處理', done: false },
+        { id: 'td0b', group: '🔥 優先處理：已訂住宿改期與新住宿預訂', text: '取得 6/17 龐貝段與 6/19 行李直送包車報價', due: '出發前 3–4 個月', done: false },
+        { id: 'td0c', group: '🔥 優先處理：已訂住宿改期與新住宿預訂', text: '向渡輪公司確認大行李規定，並準備停航的陸路備案', due: '出發前 1–2 個月', done: false },
+        { id: 'td0d', group: '🔥 優先處理：已訂住宿改期與新住宿預訂', text: '夜車搶不到或取消的備案：查那不勒斯飛西西里航班', due: '夜車開賣時', done: false },
+        { id: 'td0e', group: '🔥 優先處理：已訂住宿改期與新住宿預訂', text: '查 ETIAS 是否已上路、投保旅遊險（含延誤與行李）', due: '出發前 3 個月', done: false },
+        { id: 'td1', group: '🔥 優先處理：已訂住宿改期與新住宿預訂', text: '聯繫 Booking 修改巴里 Enea Luxury Apartments（6/13–6/16 改為 6/13–6/15，縮短為 2 晚）', due: '立即處理', done: false },
+        { id: 'td2', group: '🔥 優先處理：已訂住宿改期與新住宿預訂', text: '聯繫馬泰拉 Al Primo Vico 修改入住日（原訂 6/16–6/17 改為 6/15–6/16，維持 1 晚）', due: '立即處理', done: false },
+        { id: 'td3', group: '🔥 優先處理：已訂住宿改期與新住宿預訂', text: '預訂 6/16–6/17 那不勒斯 Napoli 住宿（3 間雙人房，建議近 Napoli Centrale 車站或老城區）', due: '出發前 4–6 個月', done: false },
+        { id: 'td4', group: '🔥 優先處理：已訂住宿改期與新住宿預訂', text: '預訂 6/17–6/19 蘇連多 Sorrento 住宿（3 間雙人房或 6 人電梯公寓，近車站港口）', due: '出發前 4–6 個月', done: false },
+        { id: 'td5', group: '🔥 優先處理：已訂住宿改期與新住宿預訂', text: '預訂 6/20–6/21 陶爾米納 Taormina 住宿（3 間雙人房，注意山城階梯坡度）', due: '出發前 4–6 個月', done: false },
+        { id: 'td6', group: '🔥 優先處理：已訂住宿改期與新住宿預訂', text: '預訂 6/21–6/22 巴勒莫 Palermo 住宿（近中央車站或馬西莫劇院，方便寄放行李）', due: '出發前 4–6 個月', done: false },
+        { id: 'td7', group: '🚄 關鍵跨區車票與機票搶訂', text: '搶訂 6/19 義鐵 Intercity Notte 1955（薩萊諾→陶爾米納）3 間雙人獨立臥鋪包廂 Vagone Letto', due: '出發前 90–120 天開放即搶', done: false },
+        { id: 'td8', group: '🚄 關鍵跨區車票與機票搶訂', text: '預訂 6/22 義大利航空 ITA Airways AZ1790（巴勒莫 PMO → 米蘭 LIN）6 人機票含託運行李', due: '出發前 3–5 個月', done: false },
+        { id: 'td9', group: '🚄 關鍵跨區車票與機票搶訂', text: '預訂 6/16 Miccolis / MarinoBus 直達長途巴士（馬泰拉 → 那不勒斯，6 人座＋大件行李）', due: '出發前 60–90 天', done: false },
+        { id: 'td10', group: '⛴️ 渡輪、包車與熱門景點門票', text: '確認 6/14（巴里雙鎮一日遊）與 6/15（巴里→馬泰拉）6 人賓士箱型車包車報價', due: '出發前 2–3 個月', done: false },
+        { id: 'td11', group: '⛴️ 渡輪、包車與熱門景點門票', text: '預訂 6/18 卡普里島來回渡輪 ＆ 6/19 阿瑪菲海岸三段渡輪（首段非 Travelmar）', due: '出發前 30–60 天', done: false },
+        { id: 'td12', group: '⛴️ 渡輪、包車與熱門景點門票', text: '預約 6/22 巴勒莫帕拉提那禮拜堂 ＆ 6/23 米蘭《最後的晚餐》＋米蘭大教堂登頂門票', due: '依官網開放日搶訂', done: false }
+      ]
     };
-  } catch (e) {
-    return { url: DEFAULT_GAS_URL, token: "", autoSync: true };
-  }
-}
 
-function saveCloudConfigObj(cfg) {
-  try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
-}
+    let appData = loadData();
+    let currentFilter = 'all';
+    let quickFilter = 'all';
+    let mapRegionMode = 'all';
+    let selectedStopId = 'stop4';
+    let editingTarget = null;
+    const GOOGLE_MAPS_KEY = 'AIzaSyDZj0mWhm6VRO_dD0kBTa2bzNQdvSPXK2I';
+    let gMap = null, gInfo = null;
+    let gMarkers = {};
+    let currentMapMode = 'street';
 
-function setCloudStatus(state, text) {
-  const el = document.getElementById("cloud-status");
-  if (!el) return;
-  el.className = "cloud-status " + (state || "");
-  el.textContent = text;
-}
-
-function toggleAutoSync() {
-  const cfg = getCloudConfig();
-  cfg.autoSync = document.getElementById("auto-sync-chk").checked;
-  saveCloudConfigObj(cfg);
-  if (cfg.autoSync) {
-    scheduleAutoPush();
-  } else if (autoSyncTimer) {
-    clearTimeout(autoSyncTimer);
-  }
-}
-
-function scheduleAutoPush() {
-  const cfg = getCloudConfig();
-  if (!cfg.autoSync || !cfg.url) return;
-  if (autoSyncTimer) clearTimeout(autoSyncTimer);
-  setCloudStatus("syncing", "⏳ 偵測到變更，即將自動同步至雲端...");
-  autoSyncTimer = setTimeout(() => {
-    pushToCloud(false);
-  }, 1500);
-}
-
-function buildPayload() {
-  const store = loadStore();
-  const fullHotels = {};
-  STAYS.forEach(s => { fullHotels[s.id] = getRowData(s, store); });
-  return {
-    version: CURRENT_SCHEMA_VERSION,
-    rates: getRates(),
-    hotels: fullHotels,
-    flights: loadFlights(),
-    transports: loadTransports()
-  };
-}
-
-function applyPayload(obj) {
-  if (!obj || typeof obj !== "object") return;
-  if (obj.hotels) saveStore(obj.hotels);
-  if (Array.isArray(obj.flights)) saveFlights(obj.flights);
-  if (Array.isArray(obj.transports)) saveTransports(obj.transports);
-  if (obj.rates && obj.rates.eur && obj.rates.jpy) {
-    document.getElementById("rate-eur").value = obj.rates.eur;
-    document.getElementById("rate-jpy").value = obj.rates.jpy;
-    try { localStorage.setItem(RATES_KEY, JSON.stringify(obj.rates)); } catch (e) {}
-  }
-  renderHotelTable();
-  renderFlightTable();
-  renderTransportTable();
-  renderDays();
-}
-
-async function pullFromCloud(isManual = false) {
-  const cfg = getCloudConfig();
-  if (!cfg.url) {
-    setCloudStatus("err", "⚠️ 尚未設定 Apps Script 網址");
-    return;
-  }
-  if (isSyncing) return;
-  isSyncing = true;
-  setCloudStatus("syncing", "⬇️ 正在從雲端載入最新資料...");
-  try {
-    const sep = cfg.url.includes("?") ? "&" : "?";
-    const reqUrl = cfg.token ? `${cfg.url}${sep}token=${encodeURIComponent(cfg.token)}` : cfg.url;
-    const res = await fetch(reqUrl, { method: "GET" });
-    const json = await res.json();
-    if (json.status === "ok" && json.data) {
-      if ((json.data.version || 0) < CURRENT_SCHEMA_VERSION) {
-        setCloudStatus("syncing", "☁️ 偵測到新版行程結構，正在自動更新雲端資料庫...");
-        isSyncing = false;
-        await pushToCloud(false);
-        return;
+    // 義大利境內站點真實經緯度 (lat, lng) 與簡易示意圖相對座標 (x, y)
+    const MAP_STOPS = [
+      {
+        id: 'stop1', seq: 1, name: '米蘭 MXP', en: 'Milan Malpensa', lat: 45.6301, lng: 8.7255, x: 155, y: 82,
+        days: 'D3 (6/13) 轉機', dayNum: 3, region: 'north', stay: false,
+        transportToNext: '✈️ 瑞安航空 FR 278 直飛巴里（1h40m）',
+        desc: '由哥本哈根飛抵米蘭 MXP 後，晚間轉乘瑞安航空飛往南義普利亞首府巴里。',
+        hotelRef: '過境轉機點'
+      },
+      {
+        id: 'stop2', seq: 2, name: '巴里 Bari', en: 'Puglia Base', lat: 41.1171, lng: 16.8719, x: 405, y: 295,
+        days: 'D3–D4 (6/13–6/15 住2晚)', dayNum: 4, region: 'south', stay: true,
+        transportToNext: '🚐 6人包車往返雙鎮一日遊（單程約 35m）',
+        desc: '普利亞大區基地！6 件大行李全留巴里公寓，輕裝出發一日遊。',
+        hotelRef: 'Enea Luxury Apartments（需改期為 2 晚）'
+      },
+      {
+        id: 'stop3', seq: 3, name: '波利尼亞諾', en: 'Polignano a Mare', lat: 40.9961, lng: 17.2181, x: 448, y: 312,
+        days: 'D4 上午 (6/14)', dayNum: 4, region: 'south', stay: false,
+        transportToNext: '🚐 6人包車向內陸前往蘑菇村（約 35m）',
+        desc: '位於巴里東南方亞得里亞海懸崖上，以 Lama Monachile 峽灣海灘與白牆老城聞名。',
+        hotelRef: '當日往返（宿巴里）'
+      },
+      {
+        id: 'stop4', seq: 4, name: '阿爾貝羅貝洛', en: 'Alberobello', lat: 40.7864, lng: 17.2409, x: 454, y: 344,
+        days: 'D4 下午 (6/14)', dayNum: 4, region: 'south', stay: false,
+        transportToNext: '🚐 傍晚包車返回巴里，隔日前往馬泰拉',
+        desc: '世界文化遺產 Trulli 圓錐石頂蘑菇屋聚落，位於普利亞丘陵地帶。',
+        hotelRef: '當日往返（宿巴里）'
+      },
+      {
+        id: 'stop5', seq: 5, name: '馬泰拉 Matera', en: 'Sassi di Matera', lat: 40.6663, lng: 16.6043, x: 386, y: 356,
+        days: 'D5 (6/15–6/16 住1晚)', dayNum: 5, region: 'south', stay: true,
+        transportToNext: '🚌 Miccolis/MarinoBus 直達巴士赴那不勒斯（約 3.5–4h）',
+        desc: '跨越巴西利卡塔大區邊界，千年石灰岩洞穴石窟古城，日落與萬家燈火夜景絕美。',
+        hotelRef: 'Al Primo Vico（需改期為 6/15–6/16 1 晚）'
+      },
+      {
+        id: 'stop6', seq: 6, name: '那不勒斯 Napoli', en: 'Naples', lat: 40.8518, lng: 14.2681, x: 266, y: 326,
+        days: 'D6 (6/16–6/17 住1晚)', dayNum: 6, region: 'south', stay: true,
+        transportToNext: '🚆 Circumvesuviana 私鐵南下龐貝（約 35m）',
+        desc: '西岸坎帕尼亞首府，下午漫步歷史老城區、新堡、拱廊街並享用正宗窯烤披薩。',
+        hotelRef: '那不勒斯車站/老城飯店（待訂 6/16–6/17）'
+      },
+      {
+        id: 'stop7', seq: 7, name: '龐貝古城', en: 'Pompei', lat: 40.7462, lng: 14.4989, x: 288, y: 345,
+        days: 'D7 上午 (6/17)', dayNum: 7, region: 'south', stay: false,
+        transportToNext: '🚆 續搭私鐵沿拿坡里灣南下蘇連多（約 35m）',
+        desc: '位於維蘇威火山山腳下，入口與車站均設有行李寄放處，參觀後順路南下不走回頭路。',
+        hotelRef: '中途停靠參觀（當晚宿蘇連多）'
+      },
+      {
+        id: 'stop8', seq: 8, name: '蘇連多 Sorrento', en: 'Sorrento Peninsula', lat: 40.6263, lng: 14.3758, x: 274, y: 368,
+        days: 'D7–D8 (6/17–6/19 住2晚)', dayNum: 7, region: 'south', stay: true,
+        transportToNext: '⛴️ 高速渡輪 25 分鐘跳島卡普里（D8 往返）',
+        desc: '蘇連多半島門戶，懸崖海景與檸檬酒之鄉，作為卡普里與阿瑪菲海岸跳島基地。',
+        hotelRef: '蘇連多市區飯店/公寓（待訂 6/17–6/19）'
+      },
+      {
+        id: 'stop9', seq: 9, name: '卡普里島 Capri', en: 'Capri Island', lat: 40.5532, lng: 14.2222, x: 242, y: 382,
+        days: 'D8 全日 (6/18)', dayNum: 8, region: 'south', stay: false,
+        transportToNext: '⛴️ 傍晚渡輪返回蘇連多，D9 啟程阿瑪菲海岸渡輪線',
+        desc: '位於蘇連多半島西側外海，走訪藍洞、Anacapri 索拉羅山單人纜車與奧古斯都花園。',
+        hotelRef: '當日往返（宿蘇連多）'
+      },
+      {
+        id: 'stop10', seq: 10, name: '波西塔諾 & 阿瑪菲', en: 'Positano & Amalfi', lat: 40.6281, lng: 14.4850, x: 300, y: 374,
+        days: 'D9 白天 (6/19)', dayNum: 9, region: 'south', stay: false,
+        transportToNext: '⛴️ 末班渡輪東行至薩萊諾（約 40m）',
+        desc: '阿瑪菲海岸南側最精華兩座垂直彩色山城，全程搭渡輪避開夏季海岸公路大塞車。',
+        hotelRef: '沿海渡輪跳島（行李包車直送薩萊諾）'
+      },
+      {
+        id: 'stop11', seq: 11, name: '薩萊諾 Salerno', en: 'Salerno Night Train', lat: 40.6824, lng: 14.7681, x: 325, y: 363,
+        days: 'D9 晚間 (6/19 23:14發車)', dayNum: 9, region: 'south', stay: true,
+        transportToNext: '🚆 義鐵 Intercity Notte 1955 臥鋪火車渡輪過海峽',
+        desc: '阿瑪菲海岸東端交通樞紐，海濱晚餐後搭乘夜行臥鋪火車南下，凌晨連火車駛上渡輪橫渡海峽！',
+        hotelRef: '義鐵夜行臥鋪包廂 Vagone Letto × 3 間'
+      },
+      {
+        id: 'stop12', seq: 12, name: '陶爾米納', en: 'Taormina', lat: 37.8516, lng: 15.2853, x: 342, y: 505,
+        days: 'D10 (6/20–6/21 住1晚)', dayNum: 10, region: 'south', stay: true,
+        transportToNext: '🚆 國鐵沿西西里東岸南下卡塔尼亞（約 45m）',
+        desc: '西西里東岸懸崖山城，古希臘露天劇場遠眺埃特納火山與愛奧尼亞海、美麗島沙洲。',
+        hotelRef: '陶爾米納景觀飯店/公寓（待訂 6/20–6/21）'
+      },
+      {
+        id: 'stop13', seq: 13, name: '卡塔尼亞 Catania', en: 'Catania', lat: 37.5079, lng: 15.0830, x: 332, y: 534,
+        days: 'D11 白天 (6/21)', dayNum: 11, region: 'south', stay: false,
+        transportToNext: '🚌 18:00 SAIS 直達巴士橫跨西西里赴巴勒莫（2h40m）',
+        desc: '埃特納火山腳下的巴洛克黑岩城市，逛熱鬧魚市場、大象噴泉與享用西西里炸飯糰。',
+        hotelRef: '車站寄放行李，傍晚巴士赴巴勒莫'
+      },
+      {
+        id: 'stop14', seq: 14, name: '巴勒莫 → 米蘭 LIN', en: 'Palermo → Milan LIN', lat: 38.1157, lng: 13.3615, x: 222, y: 492,
+        days: 'D11晚–D14 (6/21–6/25)', dayNum: 12, region: 'south', stay: true,
+        transportToNext: '✈️ 6/22 晚班機 ITA AZ1790 直飛米蘭 LIN 機場（1h35m）',
+        desc: '西西里首府文化巡禮（諾曼王宮、主教座堂、馬西莫劇院），6/22 晚間直飛回米蘭市區並遊科莫湖。',
+        hotelRef: '6/21 巴勒莫（待訂）｜6/22–25 米蘭公寓（已訂）'
       }
-      applyPayload(json.data);
-      setCloudStatus("ok", `☁️ 已載入雲端最新資料（更新時間：${json.updatedAt || "剛剛"}）`);
-    } else if (json.status === "empty") {
-      setCloudStatus("syncing", "☁️ 雲端尚無資料，正在將目前版本初始化上傳...");
-      isSyncing = false;
-      await pushToCloud(false);
-      return;
-    } else {
-      setCloudStatus("err", `❌ 載入失敗：${json.message || "未知錯誤"}`);
+    ];
+
+    const MAP_SEGMENTS = [
+      { from: 'stop1', to: 'stop2', mode: 'flight', label: 'FR 278' },
+      { from: 'stop2', to: 'stop3', mode: 'road', label: '包車' },
+      { from: 'stop3', to: 'stop4', mode: 'road', label: '包車' },
+      { from: 'stop4', to: 'stop2', mode: 'road', label: '' },
+      { from: 'stop2', to: 'stop5', mode: 'road', label: '包車 1h' },
+      { from: 'stop5', to: 'stop6', mode: 'road', label: '直達巴士' },
+      { from: 'stop6', to: 'stop7', mode: 'road', label: '私鐵 35m' },
+      { from: 'stop7', to: 'stop8', mode: 'road', label: '私鐵 35m' },
+      { from: 'stop8', to: 'stop9', mode: 'ferry', label: '渡輪 25m' },
+      { from: 'stop8', to: 'stop10', mode: 'ferry', label: '渡輪跳島' },
+      { from: 'stop10', to: 'stop11', mode: 'ferry', label: '渡輪' },
+      { from: 'stop11', to: 'stop12', mode: 'train', label: '夜車渡輪' },
+      { from: 'stop12', to: 'stop13', mode: 'road', label: '國鐵 45m' },
+      { from: 'stop13', to: 'stop14', mode: 'road', label: 'SAIS 巴士' },
+      { from: 'stop14', to: 'stop1', mode: 'flight', label: 'AZ1790 返米蘭' }
+    ];
+
+    // 每日簡易版結構化對照表（與完整行程同步連動）
+    const QUICK_DAILY_META = [
+      { dayNum: 1, routeBrief: '台北松山 TSA → 東京羽田 HND（過境轉機）', transportBrief: '長榮 BR190（16:00–20:10）＋ 羽田機場免費接駁巴士', hotelId: 's1', customState: 'green', stateText: '🟢 已訂確認', roomText: '雙人房 × 3 間（含早餐）' },
+      { dayNum: 2, routeBrief: '東京羽田 HND → 哥本哈根 CPH（蒂沃利花園／新港散步）', transportBrief: '北歐航空 SAS 商務艙直飛 ＋ 機場火車 15 分鐘進中央車站', hotelId: 's2', customState: 'green', stateText: '🟢 已訂確認', roomText: '雙人房 × 3 間（含早餐）' },
+      { dayNum: 3, routeBrief: '哥本哈根 CPH → 米蘭 MXP → 飛抵南義巴里 BRI', transportBrief: 'SAS 飛米蘭轉瑞安航空 FR 278（23:10 抵巴里）＋ 預約 6 人夜間包車接機', hotelId: 's3', customState: 'yellow', stateText: '🟡 需改期（3晚改2晚）', roomText: '6人整層公寓（退 6/15 晚）' },
+      { dayNum: 4, routeBrief: '【調整核心】巴里基地一日遊：Polignano 懸崖海灘 ＆ Alberobello 蘑菇屋', transportBrief: '6 人包車 8 小時往返（無直達火車）；6 件大行李全留巴里公寓輕裝出遊', hotelId: 's3', customState: 'green', stateText: '🟢 已訂（續住第2晚）', roomText: '6人整層公寓' },
+      { dayNum: 5, routeBrief: '【調整核心】巴里 → 馬泰拉 Sassi 石窟古城日落與萬家燈火夜景', transportBrief: '上午 6 人包車點對點直送（約 1 小時），請司機開至離洞穴飯店最近平面處卸行李', hotelId: 's4', customState: 'yellow', stateText: '🟡 需改期（提前1天入住）', roomText: '洞穴套房 × 3 間（改 6/15–16）' },
+      { dayNum: 6, routeBrief: '【最新調整】馬泰拉 → 那不勒斯老城區、新堡與正宗拿坡里披薩', transportBrief: '上午搭 Miccolis / MarinoBus 直達長途巴士（約 3.5–4 小時，或包箱型車）直達那不勒斯', hotelId: 's5', customState: 'red', stateText: '🔴 待訂新住宿', roomText: '雙人房 × 3 間（近中央車站/老城）' },
+      { dayNum: 7, routeBrief: '【調整核心】那不勒斯 → 龐貝古城遺址 → 南下蘇連多懸崖日落', transportBrief: '6 人包車走那不勒斯→龐貝→蘇連多，行李隨車（待報價）', hotelId: 's6', customState: 'red', stateText: '🔴 待訂新住宿', roomText: '雙人房 × 3 間（住 2 晚）' },
+      { dayNum: 8, routeBrief: '【調整核心】蘇連多 ↔ 卡普里島跳島（藍洞／索拉羅山纜車／奧古斯都花園）', transportBrief: '蘇連多 Marina Piccola 搭高速渡輪來回（單程 25 分鐘，旺季務必先訂船票）＋ 島上公車纜車', hotelId: 's6', customState: 'red', stateText: '🔴 待訂（續住第2晚）', roomText: '雙人房 × 3 間' },
+      { dayNum: 9, routeBrief: '【調整核心】阿瑪菲海岸渡輪跳島（波西塔諾→阿瑪菲→薩萊諾）→ 夜行臥鋪', transportBrief: '大行李包車直送薩萊諾（待報價）；人搭渡輪；晚上搭夜車（時刻待公告）', hotelId: 's7', customState: 'blue', stateText: '🔵 夜行臥鋪火車', roomText: 'Vagone Letto 雙人臥鋪包廂 × 3 間' },
+      { dayNum: 10, routeBrief: '【調整核心】凌晨火車渡輪過海峽 → 陶爾米納古希臘劇場 ＆ 美麗島', transportBrief: '火車駛上渡輪橫渡墨西拿海峽，06:30 抵山腳車站轉 2 台計程車上山（約 15 分鐘）寄行李', hotelId: 's8', customState: 'red', stateText: '🔴 待訂新住宿', roomText: '雙人房 × 3 間（陶爾米納山城）' },
+      { dayNum: 11, routeBrief: '【調整核心】陶爾米納 → 卡塔尼亞魚市場巡禮 → 傍晚巴士跨島赴巴勒莫', transportBrief: '上午國鐵 45 分鐘赴卡塔尼亞（行李寄車站）；18:00 搭對面 SAIS 直達巴士 2h40m 赴巴勒莫', hotelId: 's9', customState: 'red', stateText: '🔴 待訂新住宿', roomText: '雙人房 × 3 間（近車站/劇院）' },
+      { dayNum: 12, routeBrief: '【調整核心】巴勒莫諾曼王宮 ＆ 大教堂 → 晚班機 AZ1790 直飛米蘭 LIN', transportBrief: '16:45 搭機場巴士/快線 45 分鐘赴 PMO 機場；ITA AZ1790（約 19:30 起飛）降落市區 LIN 機場', hotelId: 's10', customState: 'green', stateText: '🟢 已訂確認（第1晚）', roomText: 'Easylife 6人設計公寓' },
+      { dayNum: 13, routeBrief: '米蘭大教堂登頂、艾曼紐二世迴廊 ＆《最後的晚餐》藝術巡禮', transportBrief: '米蘭市區地鐵／步行（務必提前官網搶訂《最後的晚餐》預約時段）', hotelId: 's10', customState: 'green', stateText: '🟢 已訂確認（第2晚）', roomText: 'Easylife 6人設計公寓' },
+      { dayNum: 14, routeBrief: '科莫湖 Lake Como 一日遊（瓦倫納 Varenna ＆ 貝拉焦 Bellagio）', transportBrief: '米蘭中央車站搭區間火車 1 小時抵瓦倫納 ＋ 科莫湖中區渡輪跳島來回', hotelId: 's10', customState: 'green', stateText: '🟢 已訂確認（第3晚）', roomText: 'Easylife 6人設計公寓' },
+      { dayNum: 15, routeBrief: '米蘭馬爾彭薩 MXP 退稅 → 哥本哈根 CPH 轉機飛返東京', transportBrief: '米蘭中央車站搭 Malpensa Express 機場快線 ＋ SAS 航空長程段返亞洲', hotelId: null, customState: 'gray', stateText: '✈️ 機上過夜', roomText: 'SAS 跨洲長程航班' },
+      { dayNum: 16, routeBrief: '抵達東京羽田 HND → 轉機返抵台北松山 TSA 甜蜜的家', transportBrief: '羽田機場轉機 ＋ 長榮航空 BR189 飛返台北松山機場', hotelId: null, customState: 'gray', stateText: '🏠 圓滿返抵台北', roomText: '結束 16 日壯遊' }
+    ];
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.days) && Array.isArray(parsed.hotels)) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('讀取 localStorage 失敗，改用預設資料', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
     }
-  } catch (err) {
-    setCloudStatus("err", "❌ 無法連線至雲端（請確認 GAS 部署權限設為「所有人」）");
-  } finally {
-    isSyncing = false;
-  }
-}
 
-async function pushToCloud(isManual = false) {
-  const cfg = getCloudConfig();
-  if (!cfg.url) {
-    setCloudStatus("err", "⚠️ 尚未設定 Apps Script 網址");
-    return;
-  }
-  if (autoSyncTimer) {
-    clearTimeout(autoSyncTimer);
-    autoSyncTimer = null;
-  }
-  if (isSyncing) return;
-  isSyncing = true;
-  setCloudStatus("syncing", "⬆️ 正在同步儲存至 Google 雲端...");
-  try {
-    const body = JSON.stringify({
-      token: cfg.token || "",
-      data: buildPayload()
-    });
-    // 使用 text/plain 避免瀏覽器觸發 CORS OPTIONS 預檢請求，Apps Script 仍可由 e.postData.contents 正常解析 JSON
-    const res = await fetch(cfg.url, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: body
-    });
-    const json = await res.json();
-    if (json.status === "ok") {
-      setCloudStatus("ok", `☁️ 已同步至雲端（${json.updatedAt || "剛剛"}）`);
-    } else {
-      setCloudStatus("err", `❌ 同步失敗：${json.message || "未知錯誤"}`);
+    function saveData(notify = false) {
+      try {
+        appData.meta.updatedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        console.warn('儲存 localStorage 失敗', e);
+      }
+      recalculateAll();
+      if (notify) showToast('✅ 已自動儲存並重新計算預算');
     }
-  } catch (err) {
-    setCloudStatus("err", "❌ 上傳雲端失敗（請檢查網路或 GAS 部署設定）");
-  } finally {
-    isSyncing = false;
-  }
-}
 
-function openCloudModal() {
-  const cfg = getCloudConfig();
-  document.getElementById("cfg-gas-url").value = cfg.url;
-  document.getElementById("cfg-gas-token").value = cfg.token;
-  document.getElementById("cloud-modal").classList.add("open");
-}
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const targetPanel = document.getElementById(`tab-${tabId}`);
+      if (targetPanel) targetPanel.classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
 
-function closeCloudModal() {
-  document.getElementById("cloud-modal").classList.remove("open");
-}
-
-function resetGasUrl() {
-  document.getElementById("cfg-gas-url").value = DEFAULT_GAS_URL;
-  document.getElementById("cfg-gas-token").value = "";
-}
-
-function saveCloudConfig() {
-  const cfg = getCloudConfig();
-  cfg.url = document.getElementById("cfg-gas-url").value.trim() || DEFAULT_GAS_URL;
-  cfg.token = document.getElementById("cfg-gas-token").value.trim();
-  saveCloudConfigObj(cfg);
-  closeCloudModal();
-  pullFromCloud(true);
-}
-
-/* ---------- 匯率讀取與更新 ---------- */
-function loadRates() {
-  try {
-    const r = JSON.parse(localStorage.getItem(RATES_KEY));
-    if (r && r.eur && r.jpy) {
-      document.getElementById("rate-eur").value = r.eur;
-      document.getElementById("rate-jpy").value = r.jpy;
+      if (tabId === 'map') {
+        if (currentMapMode === 'schematic') {
+          renderSchematicSvg();
+        } else {
+          setTimeout(() => {
+            initGoogleMap();
+          }, 60);
+        }
+      }
     }
-  } catch (e) {}
-}
 
-function getRates() {
-  return {
-    eur: parseFloat(document.getElementById("rate-eur").value) || 35.66,
-    jpy: parseFloat(document.getElementById("rate-jpy").value) || 0.205
-  };
-}
-
-function updateRates() {
-  const r = getRates();
-  try { localStorage.setItem(RATES_KEY, JSON.stringify(r)); } catch (e) {}
-  updateTotals();
-  scheduleAutoPush();
-}
-
-function parseToTWD(rawStr, rates) {
-  const raw = String(rawStr || "").trim();
-  if (!raw) return { twd: 0, isForeign: false };
-  const numMatch = raw.replace(/,/g, "").match(/(\d+(?:\.\d+)?)/);
-  if (!numMatch) return { twd: 0, isForeign: false };
-  const val = parseFloat(numMatch[1]);
-  if (/€|eur/i.test(raw)) return { twd: val * rates.eur, isForeign: true };
-  if (/¥|jpy|日幣|日圓/i.test(raw)) return { twd: val * rates.jpy, isForeign: true };
-  return { twd: val, isForeign: false };
-}
-
-/* ---------- 住宿儲存與讀取 ---------- */
-function loadStore() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
-  catch (e) { return {}; }
-}
-
-function saveStore(obj) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (e) {}
-}
-
-function getRowData(s, store) {
-  const r = store[s.id] || {};
-  return {
-    dates: r.dates !== undefined ? r.dates : s.dates,
-    nights: r.nights !== undefined ? r.nights : s.nights,
-    area: r.area !== undefined ? r.area : s.area,
-    name: r.name !== undefined ? r.name : s.name,
-    room: r.room !== undefined ? r.room : s.room,
-    breakfast: r.breakfast !== undefined ? r.breakfast : s.breakfast,
-    source: r.source !== undefined ? r.source : s.source,
-    booked: r.booked !== undefined ? r.booked : s.booked,
-    price: r.price !== undefined ? r.price : s.price
-  };
-}
-
-function updateStay(id, field, val) {
-  const store = loadStore();
-  if (!store[id]) store[id] = {};
-  store[id][field] = val;
-  saveStore(store);
-  if (field === "booked") {
-    const priceInput = document.getElementById(`h-price-${id}`);
-    if (priceInput) {
-      priceInput.classList.toggle("price-unbooked", normalizeBooked(val) !== "有");
+    function updateRates() {
+      const eur = parseFloat(document.getElementById('rateEUR').value);
+      const jpy = parseFloat(document.getElementById('rateJPY').value);
+      if (!isNaN(eur) && eur > 0) appData.rates.EUR = eur;
+      if (!isNaN(jpy) && jpy > 0) appData.rates.JPY = jpy;
+      saveData(true);
+      renderHotels();
+      renderTransport();
     }
-  }
-  updateTotals();
-  renderDays();
-  scheduleAutoPush();
-}
 
-/* ---------- 航班儲存、讀取與編輯 ---------- */
-function loadFlights() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(FLIGHTS_KEY));
-    if (Array.isArray(saved) && saved.length) return saved;
-  } catch (e) {}
-  return DEFAULT_FLIGHTS.map(f => ({ ...f }));
-}
-
-function saveFlights(list) {
-  try { localStorage.setItem(FLIGHTS_KEY, JSON.stringify(list)); } catch (e) {}
-}
-
-function updateFlight(id, field, val) {
-  const list = loadFlights();
-  const item = list.find(x => x.id === id);
-  if (!item) return;
-  item[field] = val;
-  saveFlights(list);
-  updateTotals();
-  scheduleAutoPush();
-}
-
-function addFlightRow() {
-  const list = loadFlights();
-  list.push({
-    id: "f" + Date.now(),
-    date: "",
-    route: "",
-    note: "",
-    pricePP: ""
-  });
-  saveFlights(list);
-  renderFlightTable();
-  scheduleAutoPush();
-}
-
-function deleteFlightRow(id) {
-  const list = loadFlights();
-  if (list.length <= 1) {
-    if (!confirm("確定清除最後一筆航班資料嗎？")) return;
-    saveFlights([{ id: "f" + Date.now(), date: "", route: "", note: "", pricePP: "" }]);
-  } else {
-    saveFlights(list.filter(x => x.id !== id));
-  }
-  renderFlightTable();
-  scheduleAutoPush();
-}
-
-function resetFlights() {
-  if (!confirm("確定還原為預設的 4 筆航班報價資料嗎？")) return;
-  try { localStorage.removeItem(FLIGHTS_KEY); } catch (e) {}
-  renderFlightTable();
-  pushToCloud(false);
-}
-
-function renderFlightTable() {
-  const list = loadFlights();
-  const tbody = document.getElementById("flight-tbody");
-  tbody.innerHTML = list.map(f => `
-    <tr>
-      <td><input class="tbl-input" placeholder="如：06/15 (二)" value="${esc(f.date)}" oninput="updateFlight('${f.id}','date',this.value)"></td>
-      <td><input class="tbl-input wide" placeholder="航段與班次說明" value="${esc(f.route)}" oninput="updateFlight('${f.id}','route',this.value)"></td>
-      <td><input class="tbl-input wide" placeholder="行李與票價條件" value="${esc(f.note)}" oninput="updateFlight('${f.id}','note',this.value)"></td>
-      <td class="r">
-        <input class="tbl-input num" placeholder="如：TWD 3,000 或 €80" value="${esc(f.pricePP)}" oninput="updateFlight('${f.id}','pricePP',this.value)">
-        <span class="sub-note" id="f-twd-${f.id}"></span>
-      </td>
-      <td class="r"><strong id="f-all-${f.id}">TWD 0</strong></td>
-      <td class="c no-print"><button class="del-btn" title="刪除此列" onclick="deleteFlightRow('${f.id}')">✕</button></td>
-    </tr>
-  `).join("");
-  updateTotals();
-}
-
-/* ---------- 總計與台幣即時結算 ---------- */
-const fmtTWD = n => `TWD ${Math.round(n).toLocaleString()}`;
-
-function formatPriceDisplay(rawStr) {
-  const s = String(rawStr || "").trim();
-  if (!s) return "";
-  if (/^\d+(\.\d+)?$/.test(s)) return `TWD ${Number(s).toLocaleString()}`;
-  return s;
-}
-
-function updateTotals() {
-  const store = loadStore();
-  const flights = loadFlights();
-  const rates = getRates();
-
-  let nights = 0;
-  let hotelTotalTWD = 0;
-  STAYS.forEach(s => {
-    const row = getRowData(s, store);
-    nights += Number(row.nights) || 0;
-    const parsed = parseToTWD(row.price, rates);
-    hotelTotalTWD += parsed.twd;
-    const hHintEl = document.getElementById(`h-twd-${s.id}`);
-    if (hHintEl) {
-      hHintEl.textContent = parsed.isForeign && parsed.twd > 0 ? `≈ ${fmtTWD(parsed.twd)}` : "";
+    function toTWD(amount, currency) {
+      const val = Number(amount) || 0;
+      if (currency === 'EUR') return val * (appData.rates.EUR || 35.66);
+      if (currency === 'JPY') return val * (appData.rates.JPY || 0.205);
+      return val;
     }
-  });
 
-  let flightPP = 0;
-  flights.forEach(f => {
-    const parsed = parseToTWD(f.pricePP, rates);
-    flightPP += parsed.twd;
-    const twdHintEl = document.getElementById(`f-twd-${f.id}`);
-    const allEl = document.getElementById(`f-all-${f.id}`);
-    if (twdHintEl) {
-      twdHintEl.textContent = parsed.isForeign && parsed.twd > 0 ? `≈ ${fmtTWD(parsed.twd)}` : "";
+    function formatNum(num) {
+      return Math.round(Number(num) || 0).toLocaleString('zh-TW');
     }
-    if (allEl) {
-      allEl.textContent = fmtTWD(parsed.twd * GROUP_SIZE);
+
+    function recalculateAll() {
+      const eurInput = document.getElementById('rateEUR');
+      const jpyInput = document.getElementById('rateJPY');
+      if (eurInput) eurInput.value = appData.rates.EUR;
+      if (jpyInput) jpyInput.value = appData.rates.JPY;
+
+      const hotelTWD = appData.hotels.reduce((sum, h) => sum + toTWD(h.amount, h.currency), 0);
+      const flightTWD = appData.flights.reduce((sum, f) => f.status === 'cancelled' ? sum : sum + toTWD(f.amount, f.currency), 0);
+      const groundTWD = appData.ground.reduce((sum, g) => sum + toTWD(g.amount, g.currency), 0);
+      const transportTWD = flightTWD + groundTWD;
+      const grandTotalTWD = hotelTWD + transportTWD;
+      const eurRate = appData.rates.EUR || 35.66;
+
+      const elTotalTWD = document.getElementById('kpiTotalTWD');
+      const elTotalEUR = document.getElementById('kpiTotalEUR');
+      const elPPTWD = document.getElementById('kpiPerPersonTWD');
+      const elPPEUR = document.getElementById('kpiPerPersonEUR');
+      const elBreakdown = document.getElementById('kpiBreakdown');
+
+      if (elTotalTWD) elTotalTWD.textContent = `NT$ ${formatNum(grandTotalTWD)}`;
+      if (elTotalEUR) elTotalEUR.textContent = `約 € ${formatNum(grandTotalTWD / eurRate)} EUR（含已訂與待訂估算）`;
+      if (elPPTWD) elPPTWD.textContent = `NT$ ${formatNum(grandTotalTWD / 6)}`;
+      if (elPPEUR) elPPEUR.textContent = `約 € ${formatNum((grandTotalTWD / 6) / eurRate)} EUR / 人`;
+      if (elBreakdown) {
+        elBreakdown.textContent = `機票 ${formatNum(flightTWD / 10000)}萬 ｜ 住宿 ${formatNum(hotelTWD / 10000)}萬 ｜ 交通 ${formatNum(groundTWD / 10000)}萬`;
+      }
     }
-  });
-  const flightAll = flightPP * GROUP_SIZE;
 
-  document.getElementById("f-total-pp").textContent = fmtTWD(flightPP);
-  document.getElementById("f-total-6").textContent = fmtTWD(flightAll);
-
-  const transports = loadTransports();
-  let transportAll = 0;
-  transports.forEach(t => {
-    const parsed = parseToTWD(t.priceTotal, rates);
-    transportAll += parsed.twd;
-    const twdHintEl = document.getElementById(`t-twd-${t.id}`);
-    const ppEl = document.getElementById(`t-pp-${t.id}`);
-    if (twdHintEl) {
-      twdHintEl.textContent = parsed.isForeign && parsed.twd > 0 ? `≈ ${fmtTWD(parsed.twd)}` : "";
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
     }
-    if (ppEl) {
-      ppEl.textContent = fmtTWD(parsed.twd / GROUP_SIZE);
+
+    // Google 地圖與簡易示意圖雙模式
+    function focusRegion() {
+      if (!gMap) return;
+      const south = mapRegionMode === 'south';
+      gMap.setCenter(south ? { lat: 39.45, lng: 15.35 } : { lat: 41.8, lng: 13.5 });
+      gMap.setZoom(south ? 7 : 6);
     }
-  });
-  const transportPP = transportAll / GROUP_SIZE;
 
-  const tAllEl = document.getElementById("t-total-6");
-  const tPpEl = document.getElementById("t-total-pp");
-  if (tAllEl) tAllEl.textContent = fmtTWD(transportAll);
-  if (tPpEl) tPpEl.textContent = fmtTWD(transportPP);
+    function filterMapRegion(mode, btn) {
+      mapRegionMode = mode;
+      document.querySelectorAll('#tab-map .filter-pills .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (currentMapMode === 'schematic') renderSchematicSvg();
+      else focusRegion();
+    }
 
-  document.getElementById("total-nights").textContent = `${nights} 晚`;
-  document.getElementById("total-price").textContent = fmtTWD(hotelTotalTWD);
+    function switchMapTile(styleType) {
+      currentMapMode = styleType;
+      const realDiv = document.getElementById('realGoogleStyleMap');
+      const svgDiv = document.getElementById('schematicSvgWrapper');
+      const btns = { street: 'btnMapStyleStreet', terrain: 'btnMapStyleTerrain', schematic: 'btnMapStyleSchematic' };
+      Object.entries(btns).forEach(([k, id]) => {
+        const b = document.getElementById(id);
+        if (b) { b.style.background = k === styleType ? 'var(--navy)' : ''; b.style.color = k === styleType ? '#fff' : ''; }
+      });
+      const schematic = styleType === 'schematic';
+      if (realDiv) realDiv.style.display = schematic ? 'none' : 'block';
+      if (svgDiv) svgDiv.style.display = schematic ? 'flex' : 'none';
+      if (schematic) { renderSchematicSvg(); return; }
+      initGoogleMap();
+      if (gMap) gMap.setMapTypeId(styleType === 'terrain' ? 'terrain' : 'roadmap');
+    }
 
-  const hotelPP = hotelTotalTWD / GROUP_SIZE;
-  const grandPP = flightPP + hotelPP + transportPP;
-  const grandAll = flightAll + hotelTotalTWD + transportAll;
-  document.getElementById("pp-total").textContent = fmtTWD(grandPP);
-  document.getElementById("pp-breakdown").textContent =
-    `（機票：${fmtTWD(flightPP)} ｜ 住宿(6人均分)：${fmtTWD(hotelPP)} ｜ 陸路交通(6人均分)：${fmtTWD(transportPP)} ｜ 6人總計：${fmtTWD(grandAll)}）`;
-}
+    function renderSchematicSvg() {
+      const container = document.getElementById('schematicSvgWrapper');
+      if (!container) return;
 
-/* ---------- 陸路交通儲存、讀取與編輯 ---------- */
-const TRANSPORT_MODES = ["私人包車", "火車／捷運", "火車＋巴士", "渡輪／快艇", "計程車／接駁", "巴士", "其他"];
+      const viewBox = mapRegionMode === 'south' ? '185 265 325 305' : '60 40 460 545';
+      const stopMap = Object.fromEntries(MAP_STOPS.map(s => [s.id, s]));
 
-function loadTransports() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(TRANSPORTS_KEY));
-    if (Array.isArray(saved) && saved.length) return saved;
-  } catch (e) {}
-  return DEFAULT_TRANSPORTS.map(t => ({ ...t }));
-}
+      const linesSvg = MAP_SEGMENTS.map(seg => {
+        const s1 = stopMap[seg.from];
+        const s2 = stopMap[seg.to];
+        if (!s1 || !s2) return '';
+        let stroke = '#EA4335';
+        let dash = '';
+        if (seg.mode === 'flight') { stroke = '#0284C7'; dash = '6,5'; }
+        else if (seg.mode === 'ferry') { stroke = '#0D9488'; dash = '4,4'; }
+        else if (seg.mode === 'train') { stroke = '#7C3AED'; dash = '7,3'; }
 
-function saveTransports(list) {
-  try { localStorage.setItem(TRANSPORTS_KEY, JSON.stringify(list)); } catch (e) {}
-}
+        const mx = (s1.x + s2.x) / 2;
+        const my = (s1.y + s2.y) / 2;
+        return `
+          <line x1="${s1.x}" y1="${s1.y}" x2="${s2.x}" y2="${s2.y}" stroke="${stroke}" stroke-width="2.4" stroke-dasharray="${dash}" stroke-linecap="round" opacity="0.88" />
+          ${seg.label ? `<text x="${mx}" y="${my - 4}" font-size="8.5" font-weight="700" fill="${stroke}" text-anchor="middle" style="paint-order:stroke; stroke:#fff; stroke-width:2.5px;">${escapeHtml(seg.label)}</text>` : ''}
+        `;
+      }).join('');
 
-function updateTransport(id, field, val) {
-  const list = loadTransports();
-  const item = list.find(x => x.id === id);
-  if (!item) return;
-  item[field] = val;
-  saveTransports(list);
-  updateTotals();
-  scheduleAutoPush();
-}
+      const nodesSvg = MAP_STOPS.map(stop => {
+        const isSelected = stop.id === selectedStopId;
+        const fill = stop.stay ? '#EA4335' : '#1B365D';
+        const labelOffsetX = (stop.id === 'stop5' || stop.id === 'stop6' || stop.id === 'stop8' || stop.id === 'stop9' || stop.id === 'stop14') ? -13 : 13;
+        const textAnchor = labelOffsetX < 0 ? 'end' : 'start';
+        return `
+          <g class="svg-stop-node" onclick="selectMapStop('${stop.id}', false)">
+            ${isSelected ? `<circle cx="${stop.x}" cy="${stop.y}" r="16" fill="rgba(234,67,53,0.24)" />` : ''}
+            <circle class="node-dot" cx="${stop.x}" cy="${stop.y}" r="${isSelected ? 10.5 : 8.5}" fill="${fill}" stroke="#FFFFFF" stroke-width="2" />
+            <text x="${stop.x}" y="${stop.y + 3}" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">${stop.seq}</text>
+            <text x="${stop.x + labelOffsetX}" y="${stop.y + 3.5}" font-size="10" font-weight="800" fill="#1B365D" text-anchor="${textAnchor}" style="paint-order:stroke; stroke:#FFFFFF; stroke-width:3px;">${escapeHtml(stop.name)}</text>
+          </g>
+        `;
+      }).join('');
 
-function addTransportRow() {
-  const list = loadTransports();
-  list.push({
-    id: "t" + Date.now(),
-    date: "",
-    route: "",
-    mode: "私人包車",
-    priceTotal: ""
-  });
-  saveTransports(list);
-  renderTransportTable();
-  scheduleAutoPush();
-}
+      container.innerHTML = `
+        <svg viewBox="${viewBox}" style="width:100%; height:100%; max-height:600px;">
+          <!-- 海域標註 -->
+          <text x="145" y="345" font-size="12" font-weight="700" fill="#7BA4C7" letter-spacing="2">第勒尼安海</text>
+          <text x="415" y="210" font-size="12" font-weight="700" fill="#7BA4C7" letter-spacing="2">亞得里亞海</text>
+          <text x="425" y="475" font-size="12" font-weight="700" fill="#7BA4C7" letter-spacing="2">愛奧尼亞海</text>
 
-function deleteTransportRow(id) {
-  const list = loadTransports();
-  if (list.length <= 1) {
-    if (!confirm("確定清除最後一筆陸路交通資料嗎？")) return;
-    saveTransports([{ id: "t" + Date.now(), date: "", route: "", mode: "私人包車", priceTotal: "" }]);
-  } else {
-    saveTransports(list.filter(x => x.id !== id));
-  }
-  renderTransportTable();
-  scheduleAutoPush();
-}
+          <!-- 義大利半島簡化輪廓 -->
+          <path d="M 105,65 L 220,62 L 265,115 L 245,155 L 315,235 L 395,275 L 478,332 L 495,375 L 468,382 L 440,352 L 410,362 L 405,402 L 385,438 L 368,485 L 350,485 L 348,432 L 325,382 L 285,375 L 258,335 L 210,275 L 165,215 L 122,155 L 95,125 Z"
+                fill="#F7F3EB" stroke="#B8C8D8" stroke-width="2" stroke-linejoin="round" />
 
-function resetTransports() {
-  if (!confirm("確定還原為預設的 14 筆陸路交通預估明細嗎？")) return;
-  try { localStorage.removeItem(TRANSPORTS_KEY); } catch (e) {}
-  renderTransportTable();
-  pushToCloud(false);
-}
+          <!-- 西西里島簡化輪廓 -->
+          <path d="M 205,482 L 348,492 L 336,558 L 282,552 L 200,515 Z"
+                fill="#F7F3EB" stroke="#B8C8D8" stroke-width="2" stroke-linejoin="round" />
 
-function renderTransportTable() {
-  const list = loadTransports();
-  const tbody = document.getElementById("transport-tbody");
-  if (!tbody) return;
-  tbody.innerHTML = list.map(t => {
-    const curMode = TRANSPORT_MODES.includes(t.mode) ? t.mode : (t.mode ? "其他" : "");
-    const opts = [
-      `<option value="" ${curMode === "" ? "selected" : ""}>—</option>`,
-      ...TRANSPORT_MODES.map(m => `<option value="${esc(m)}" ${curMode === m ? "selected" : ""}>${esc(m)}</option>`)
-    ].join("");
-    return `
-      <tr>
-        <td><input class="tbl-input" placeholder="如：06/16 (三)" value="${esc(t.date)}" oninput="updateTransport('${t.id}','date',this.value)"></td>
-        <td><input class="tbl-input wide" placeholder="移動路線與行程說明" value="${esc(t.route)}" oninput="updateTransport('${t.id}','route',this.value)"></td>
-        <td>
-          <select class="tbl-select" onchange="updateTransport('${t.id}','mode',this.value)">
-            ${opts}
-          </select>
-        </td>
-        <td class="r">
-          <input class="tbl-input num" placeholder="如：€240 或 8500" value="${esc(t.priceTotal)}" oninput="updateTransport('${t.id}','priceTotal',this.value)">
-          <span class="sub-note" id="t-twd-${t.id}"></span>
-        </td>
-        <td class="r"><strong id="t-pp-${t.id}">TWD 0</strong></td>
-        <td class="c no-print"><button class="del-btn" title="刪除此列" onclick="deleteTransportRow('${t.id}')">✕</button></td>
-      </tr>
-    `;
-  }).join("");
-  updateTotals();
-}
+          ${linesSvg}
+          ${nodesSvg}
+        </svg>
+      `;
+    }
 
-function copyTransportTable() {
-  const list = loadTransports();
-  const rates = getRates();
-  const header = ["日期", "移動路線與行程說明", "交通工具方式", "6人原幣預估", "6人台幣(TWD)", "每人均攤(TWD)"].join("\t");
-  const rows = list.map(t => {
-    const twd = Math.round(parseToTWD(t.priceTotal, rates).twd);
-    return [t.date, t.route, t.mode, t.priceTotal, twd, Math.round(twd / GROUP_SIZE)].join("\t");
-  });
-  const text = [header, ...rows].join("\n");
-  navigator.clipboard.writeText(text).then(() => {
-    const btn = document.getElementById("copyTransportBtn");
-    btn.textContent = "✅ 已複製（可直接貼上 Excel）";
-    setTimeout(() => { btn.textContent = "📋 複製表格（Excel）"; }, 2200);
-  });
-}
+    function loadGoogleMaps() {
+      if (document.getElementById('gmapsScript')) return;
+      const el = document.createElement('script');
+      el.id = 'gmapsScript';
+      el.async = true;
+      el.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_KEY}&loading=async&language=zh-TW&callback=onGoogleMapsReady`;
+      el.onerror = () => { el.remove(); switchMapTile('schematic'); };
+      document.head.appendChild(el);
+    }
+    window.onGoogleMapsReady = () => { if (currentMapMode !== 'schematic') switchMapTile(currentMapMode); };
+    window.gm_authFailure = () => {
+      switchMapTile('schematic');
+      alert('Google 地圖金鑰驗證失敗，已改顯示簡易示意圖。請檢查 API 啟用、帳單與網址限制。');
+    };
 
-function normalizeBreakfast(val) {
-  const v = String(val || "").trim();
-  if (!v) return "";
-  if (v.startsWith("有")) return "有";
-  if (v.startsWith("無")) return "無";
-  return v;
-}
+    function initGoogleMap() {
+      const container = document.getElementById('realGoogleStyleMap');
+      if (!container || gMap) return;
+      if (!window.google || !google.maps || !google.maps.Map) { loadGoogleMaps(); return; }
 
-function normalizeSource(val) {
-  const v = String(val || "").trim();
-  if (!v) return "";
-  if (/booking/i.test(v)) return "Booking";
-  if (v.includes("易遊網")) return "易遊網";
-  if (v.includes("官網")) return "官網";
-  if (["Booking", "易遊網", "官網", "其他"].includes(v)) return v;
-  return "其他";
-}
+      gMap = new google.maps.Map(container, { center: { lat: 41.8, lng: 13.5 }, zoom: 6, streetViewControl: false });
+      gInfo = new google.maps.InfoWindow();
+      const stopMap = Object.fromEntries(MAP_STOPS.map(s => [s.id, s]));
+      const colors = { flight: '#0284C7', ferry: '#0D9488', train: '#7C3AED' };
 
-function normalizeBooked(val) {
-  const v = String(val || "").trim();
-  if (!v) return "";
-  if (v.startsWith("有") || v === "是" || /yes|true/i.test(v)) return "有";
-  if (v.startsWith("無") || v === "否" || /no|false/i.test(v)) return "無";
-  return v;
-}
+      MAP_SEGMENTS.forEach(seg => {
+        const s1 = stopMap[seg.from], s2 = stopMap[seg.to];
+        if (!s1 || !s2) return;
+        const color = colors[seg.mode] || '#EA4335';
+        const dashed = !!colors[seg.mode];
+        new google.maps.Polyline({
+          map: gMap,
+          path: [{ lat: s1.lat, lng: s1.lng }, { lat: s2.lat, lng: s2.lng }],
+          strokeColor: color,
+          strokeWeight: 3.5,
+          strokeOpacity: dashed ? 0 : 0.88,
+          icons: dashed ? [{ icon: { path: 'M 0,-1 0,1', strokeOpacity: 0.9, scale: 3 }, offset: '0', repeat: '14px' }] : []
+        });
+      });
 
-function renderHotelTable() {
-  const store = loadStore();
-  const tbody = document.getElementById("hotel-tbody");
-  tbody.innerHTML = STAYS.map(s => {
-    const row = getRowData(s, store);
-    const bfVal = normalizeBreakfast(row.breakfast);
-    const srcVal = normalizeSource(row.source);
-    const bkVal = normalizeBooked(row.booked);
-    return `
-      <tr style="${getStayStyleAttr(s.id)}">
-        <td><span class="stay-dot"></span><input class="tbl-input" style="width:calc(100% - 16px);display:inline-block" value="${esc(row.dates)}" oninput="updateStay('${s.id}','dates',this.value)"></td>
-        <td class="c"><input class="tbl-input num" type="number" min="0" style="width:52px;text-align:center" value="${esc(row.nights)}" oninput="updateStay('${s.id}','nights',this.value)"></td>
-        <td><input class="tbl-input" value="${esc(row.area)}" oninput="updateStay('${s.id}','area',this.value)"></td>
-        <td><input class="tbl-input wide" placeholder="輸入飯店 / 公寓名稱" value="${esc(row.name)}" oninput="updateStay('${s.id}','name',this.value)"></td>
-        <td><input class="tbl-input" placeholder="如：雙人房×3" value="${esc(row.room)}" oninput="updateStay('${s.id}','room',this.value)"></td>
-        <td>
-          <select class="tbl-select" onchange="updateStay('${s.id}','breakfast',this.value)">
-            <option value="" ${bfVal === "" ? "selected" : ""}>—</option>
-            <option value="有" ${bfVal === "有" ? "selected" : ""}>有</option>
-            <option value="無" ${bfVal === "無" ? "selected" : ""}>無</option>
-          </select>
-        </td>
-        <td>
-          <select class="tbl-select" onchange="updateStay('${s.id}','source',this.value)">
-            <option value="" ${srcVal === "" ? "selected" : ""}>—</option>
-            <option value="Booking" ${srcVal === "Booking" ? "selected" : ""}>Booking</option>
-            <option value="易遊網" ${srcVal === "易遊網" ? "selected" : ""}>易遊網</option>
-            <option value="官網" ${srcVal === "官網" ? "selected" : ""}>官網</option>
-            <option value="其他" ${srcVal === "其他" ? "selected" : ""}>其他</option>
-          </select>
-        </td>
-        <td>
-          <select class="tbl-select" onchange="updateStay('${s.id}','booked',this.value)">
-            <option value="" ${bkVal === "" ? "selected" : ""}>—</option>
-            <option value="有" ${bkVal === "有" ? "selected" : ""}>有</option>
-            <option value="無" ${bkVal === "無" ? "selected" : ""}>無</option>
-          </select>
-        </td>
-        <td class="r">
-          <input id="h-price-${s.id}" class="tbl-input num ${bkVal === "有" ? "" : "price-unbooked"}" placeholder="如：15000" value="${esc(row.price)}" oninput="updateStay('${s.id}','price',this.value)">
-          <span class="sub-note" id="h-twd-${s.id}"></span>
-        </td>
-      </tr>`;
-  }).join("");
-  updateTotals();
-}
+      MAP_STOPS.forEach(stop => {
+        const marker = new google.maps.Marker({
+          map: gMap,
+          position: { lat: stop.lat, lng: stop.lng },
+          title: `${stop.seq}. ${stop.name}`,
+          label: { text: String(stop.seq), color: '#fff', fontWeight: '700' }
+        });
+        marker.addListener('click', () => { selectMapStop(stop.id, false); openStopInfo(stop); });
+        gMarkers[stop.id] = marker;
+      });
+      focusRegion();
+    }
 
-function renderDays() {
-  const store = loadStore();
-  const q = (document.getElementById("q").value || "").trim().toLowerCase();
-  const wrap = document.getElementById("itinerary");
+    function openStopInfo(stop) {
+      const q = encodeURIComponent(`${stop.lat},${stop.lng}`);
+      gInfo.setContent(`<div style="max-width:240px;color:#1F2937">
+        <b>${stop.seq}. ${escapeHtml(stop.name)}</b><br>${escapeHtml(stop.days)}<br>${escapeHtml(stop.desc)}<br>
+        <span style="color:#0F766E">${escapeHtml(stop.transportToNext)}</span><br>
+        <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">在 Google 地圖開啟</a></div>`);
+      gInfo.open({ map: gMap, anchor: gMarkers[stop.id] });
+    }
 
-  wrap.innerHTML = DATA.map(item => {
-    const stayObj = item.stayId ? STAYS.find(x => x.id === item.stayId) : null;
-    const row = stayObj ? getRowData(stayObj, store) : {};
-    const priceText = formatPriceDisplay(row.price);
-    const hSummary = stayObj ? [row.name, row.room, row.breakfast ? `早餐：${row.breakfast}` : "", row.source ? `(${row.source})` : "", row.booked ? `已預訂：${row.booked}` : "", priceText].filter(Boolean).join(" ｜ ") : "";
+    function selectMapStop(stopId, flyToMarker = true) {
+      selectedStopId = stopId;
+      const stop = MAP_STOPS.find(s => s.id === stopId);
+      if (currentMapMode === 'schematic') {
+        renderSchematicSvg();
+      } else if (stop && gMap && flyToMarker) {
+        gMap.panTo({ lat: stop.lat, lng: stop.lng });
+        gMap.setZoom(stop.id === 'stop1' ? 8 : 9);
+        openStopInfo(stop);
+      }
+      renderMapMode();
+    }
 
-    const hay = `${item.day} ${item.date} ${item.route} ${item.nightNote} ${item.traffic} ${item.plan} ${hSummary}`.toLowerCase();
-    if (q && !hay.includes(q)) return "";
+    function renderMapMode() {
+      const selectedCard = document.getElementById('mapSelectedCard');
+      const routeList = document.getElementById('mapRouteList');
+      if (!selectedCard || !routeList) return;
 
-    return `
-      <div class="day-card" style="${getStayStyleAttr(item.stayId)}">
-        <div class="day-head">
-          <div class="day-title"><span class="day-badge">${item.day}</span>${item.date} ｜ ${item.route}</div>
-          <div class="stay-tag"><span class="stay-dot"></span>${item.nightNote}</div>
-        </div>
-        <div class="grid">
-          <div class="row-item">
-            <div class="label">交通移動</div>
-            <div>${item.traffic}</div>
+      const stopMap = Object.fromEntries(MAP_STOPS.map(s => [s.id, s]));
+      const currentStop = stopMap[selectedStopId] || MAP_STOPS[0];
+
+      selectedCard.innerHTML = `
+        <div style="background:linear-gradient(135deg, #1B365D 0%, #244575 100%); color:#FFFFFF; border-radius:12px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <span style="background:var(--terracotta); padding:3px 10px; border-radius:999px; font-size:0.76rem; font-weight:800;">第 ${currentStop.seq} 站 ｜ ${escapeHtml(currentStop.days)}</span>
+            <span style="font-size:0.76rem; color:#CBD5E1;">${escapeHtml(currentStop.en)}</span>
           </div>
-          <div class="row-item">
-            <div class="label">行程重點</div>
-            <div>${item.plan}</div>
+          <h3 style="font-size:1.22rem; font-weight:800; margin-bottom:8px;">📍 ${escapeHtml(currentStop.name)}</h3>
+          <p style="font-size:0.86rem; color:#E2E8F0; line-height:1.55; margin-bottom:10px;">${escapeHtml(currentStop.desc)}</p>
+          <div style="background:rgba(255,255,255,0.12); border-radius:8px; padding:8px 10px; font-size:0.82rem; margin-bottom:8px;">
+            <div><strong>➡️ 下一段接駁：</strong>${escapeHtml(currentStop.transportToNext)}</div>
+            <div style="margin-top:4px;"><strong>🛏️ 住宿狀態：</strong>${escapeHtml(currentStop.hotelRef)}</div>
           </div>
-          <div class="row-item">
-            <div class="label">住宿資訊</div>
-            <div class="hotel-preview ${hSummary ? "" : "empty"}">${item.stayId ? (esc(hSummary) || "尚未填寫（可於上方「住宿總表」直接編輯）") : "機上 / 溫暖的家"}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(currentStop.en + ', Italy')}" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm" style="text-decoration:none;">🌐 開啟 Google Maps 原生視窗 ↗</a>
+            <button class="btn btn-primary btn-sm" onclick="jumpToDetailDay(${currentStop.dayNum})">查看 D${currentStop.dayNum} 完整時間軸 →</button>
           </div>
         </div>
-      </div>`;
-  }).join("");
-}
+      `;
 
-function copyHotelTable() {
-  const store = loadStore();
-  const header = ["住宿日期", "天數", "區域", "住宿名稱", "房型配置", "有無早餐", "訂房來源", "已預訂", "價格"].join("\t");
-  const rows = STAYS.map(s => {
-    const row = getRowData(s, store);
-    return [row.dates, row.nights, row.area, row.name, row.room, row.breakfast, row.source, row.booked, row.price].join("\t");
-  });
-  const text = [header, ...rows].join("\n");
-  navigator.clipboard.writeText(text).then(() => {
-    const btn = document.getElementById("copyBtn");
-    btn.textContent = "✅ 已複製（可直接貼上 Excel）";
-    setTimeout(() => { btn.textContent = "📋 複製表格（Excel）"; }, 2200);
-  });
-}
+      routeList.innerHTML = MAP_STOPS.map(stop => `
+        <button class="route-step-btn ${stop.id === selectedStopId ? 'active' : ''}" onclick="selectMapStop('${stop.id}', true)">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="width:24px; height:24px; border-radius:50%; background:${stop.stay ? '#EA4335' : 'var(--navy)'}; color:#fff; font-size:0.78rem; font-weight:800; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">${stop.seq}</span>
+            <div>
+              <div style="font-weight:800; font-size:0.88rem; color:var(--navy);">${escapeHtml(stop.name)} <span style="font-weight:500; font-size:0.78rem; color:var(--text-muted);">(${escapeHtml(stop.days)})</span></div>
+              <div style="font-size:0.77rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(stop.transportToNext)}</div>
+            </div>
+          </div>
+          <span style="font-size:0.74rem; font-weight:700; color:${stop.stay ? '#EA4335' : 'var(--olive)'}; white-space:nowrap;">${stop.stay ? '🛏️ 過夜' : '📸 遊覽'}</span>
+        </button>
+      `).join('');
+    }
 
-function copyFlightTable() {
-  const flights = loadFlights();
-  const rates = getRates();
-  const header = ["日期", "航段與班次", "行李與票價條件", "每人原幣報價", "每人台幣(TWD)", "6人總計(TWD)"].join("\t");
-  const rows = flights.map(f => {
-    const twd = Math.round(parseToTWD(f.pricePP, rates).twd);
-    return [f.date, f.route, f.note, f.pricePP, twd, twd * GROUP_SIZE].join("\t");
-  });
-  const text = [header, ...rows].join("\n");
-  navigator.clipboard.writeText(text).then(() => {
-    const btn = document.getElementById("copyFlightBtn");
-    btn.textContent = "✅ 已複製（可直接貼上 Excel）";
-    setTimeout(() => { btn.textContent = "📋 複製表格（Excel）"; }, 2200);
-  });
-}
+    // 渲染簡易版總覽
+    function filterQuickSummary(mode, btn) {
+      quickFilter = mode;
+      document.querySelectorAll('#tab-quick .filter-pills .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderQuickSummary();
+    }
 
-function exportData() {
-  const payload = buildPayload();
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "italy_16d_v20_backup.json";
-  a.click();
-}
+    function renderQuickSummary() {
+      const container = document.getElementById('quickSummaryContainer');
+      if (!container) return;
 
-function importData(e) {
-  const f = e.target.files[0];
-  if (!f) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const obj = JSON.parse(reader.result);
-      if (obj && (obj.version === 2 || obj.version === 3 || obj.version === 4 || obj.version === 5 || obj.version === 6 || obj.version === 7 || obj.version === 8 || obj.version === 9 || obj.version === 10 || obj.version === 11 || obj.version === 12 || obj.version === 13 || obj.version === 14 || obj.version === 15 || obj.version === 16 || obj.version === 17 || obj.version === 18 || obj.version === 19 || obj.version === 20)) {
-        applyPayload(obj);
-      } else {
-        saveStore(obj);
-        renderHotelTable();
-        renderFlightTable();
-        renderDays();
+      const merged = appData.days.map(day => {
+        const meta = QUICK_DAILY_META.find(m => m.dayNum === day.dayNum) || {};
+        const hotel = meta.hotelId ? appData.hotels.find(h => h.id === meta.hotelId) : null;
+        return { day, meta, hotel };
+      }).filter(({ day, meta }) => {
+        if (quickFilter === 'adjusted') return day.isAdjusted;
+        if (quickFilter === 'unbooked') return meta.customState === 'red' || meta.customState === 'yellow' || meta.customState === 'blue';
+        return true;
+      });
+
+      container.innerHTML = merged.map(({ day, meta, hotel }) => {
+        const stateClass = `state-${meta.customState || 'gray'}`;
+        const hotelName = hotel ? hotel.name : (day.stayLabel.split('｜')[1] || day.stayLabel);
+
+        return `
+          <div class="summary-card ${day.isAdjusted ? 'adjusted-core' : ''}">
+            <div>
+              <div class="summary-top">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="day-badge" style="${day.isAdjusted ? 'background:var(--terracotta);' : ''}">D${day.dayNum}</span>
+                  <strong style="color:var(--navy); font-size:0.95rem;">${escapeHtml(day.date)}</strong>
+                </div>
+                <span class="hotel-state-pill ${stateClass}">${escapeHtml(meta.stateText || '')}</span>
+              </div>
+              <div class="summary-route" style="margin:10px 0 8px;">${escapeHtml(meta.routeBrief || day.title)}</div>
+              <div class="summary-info-box">
+                <span class="summary-info-label">🚄 交通與動線：</span>${escapeHtml(meta.transportBrief || '')}
+              </div>
+            </div>
+            <div class="summary-stay-footer">
+              <div>
+                <span style="font-weight:700; color:var(--navy);">🛏️ ${escapeHtml(hotelName)}</span>
+                <div style="font-size:0.77rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(meta.roomText || '')}</div>
+              </div>
+              <button class="btn btn-secondary btn-sm no-print" onclick="jumpToDetailDay(${day.dayNum})">詳情 →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function jumpToDetailDay(dayNum) {
+      const itineraryBtn = document.querySelector('.tab-btn[data-tab="itinerary"]');
+      if (itineraryBtn) switchTab('itinerary', itineraryBtn);
+      currentFilter = 'all';
+      renderItinerary();
+      setTimeout(() => {
+        const cards = document.querySelectorAll('#itineraryContainer .day-card');
+        if (cards[dayNum - 1]) {
+          cards[dayNum - 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 80);
+    }
+
+    function copyLineSummary() {
+      const lines = [
+        '🇮🇹 2027 義大利南部・阿瑪菲・西西里島 16日行程簡易總表（6人團）',
+        '===================================='
+      ];
+      appData.days.forEach(day => {
+        const meta = QUICK_DAILY_META.find(m => m.dayNum === day.dayNum) || {};
+        const hotel = meta.hotelId ? appData.hotels.find(h => h.id === meta.hotelId) : null;
+        const hotelName = hotel ? hotel.name : day.stayLabel;
+        lines.push(`【D${day.dayNum} ${day.date}】${meta.routeBrief || day.title}`);
+        lines.push(`  🚄 交通：${meta.transportBrief || ''}`);
+        lines.push(`  🛏️ 住宿：${hotelName}（${meta.stateText || ''}）`);
+        lines.push('');
+      });
+      const text = lines.join('\n');
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('📲 已複製 16 日簡易行程文字，可直接貼上 LINE 群組！');
+      } catch (err) {
+        showToast('❌ 複製失敗，請手動選取複製');
       }
-      scheduleAutoPush();
-    } catch (err) {
-      alert("JSON 檔案格式不正確");
+      document.body.removeChild(textarea);
     }
-  };
-  reader.readAsText(f);
-  e.target.value = "";
-}
 
-function resetHotels() {
-  if (!confirm("確定還原為最新的 14 晚預設住宿資料嗎？")) return;
-  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-  renderHotelTable();
-  renderDays();
-  pushToCloud(false);
-}
-
-function esc(s) {
-  return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-}
-
-
-/* ---------- 表格自由調整欄寬（支援住宿總表與航班報價一覽，滑鼠／觸控與記憶寬度） ---------- */
-const COL_WIDTHS_KEY = "eu-trip-hotel-col-widths-v20";
-const DEFAULT_HOTEL_COL_WIDTHS = [110, 56, 130, 240, 150, 82, 98, 76, 115];
-
-const FLIGHT_COL_WIDTHS_KEY = "eu-trip-flight-col-widths-v20";
-const DEFAULT_FLIGHT_COL_WIDTHS = [105, 340, 310, 145, 125, 48];
-
-const TRANSPORT_COL_WIDTHS_KEY = "eu-trip-transport-col-widths-v20";
-const DEFAULT_TRANSPORT_COL_WIDTHS = [115, 430, 130, 185, 130, 48];
-
-function loadColWidths(storageKey, defaults) {
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (Array.isArray(saved) && saved.length === defaults.length) {
-      return saved.map(w => Math.max(40, Number(w) || 100));
+    function printQuickTabOnly() {
+      const quickBtn = document.querySelector('.tab-btn[data-tab="quick"]');
+      if (quickBtn) switchTab('quick', quickBtn);
+      window.print();
     }
-  } catch (e) {}
-  return [...defaults];
-}
 
-function saveColWidths(storageKey, widths) {
-  try { localStorage.setItem(storageKey, JSON.stringify(widths)); } catch (e) {}
-}
+    // 篩選天數
+    function filterDays(mode, btn) {
+      currentFilter = mode;
+      document.querySelectorAll('.filter-pills .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderItinerary();
+    }
 
-function applyColWidths(tableId, colgroupId, widths) {
-  const table = document.getElementById(tableId);
-  const colgroup = document.getElementById(colgroupId);
-  if (!table || !colgroup) return;
-  colgroup.innerHTML = widths.map(w => `<col style="width:${w}px">`).join("");
-  const totalW = widths.reduce((sum, w) => sum + w, 0);
-  table.style.width = totalW + "px";
-}
+    // 渲染每日行程
+    function renderItinerary() {
+      const container = document.getElementById('itineraryContainer');
+      const filtered = appData.days.filter(d => {
+        if (currentFilter === 'adjusted') return d.isAdjusted;
+        if (currentFilter === 'booked') return !d.isAdjusted;
+        return true;
+      });
 
-function resetHotelColWidths() {
-  try { localStorage.removeItem(COL_WIDTHS_KEY); } catch (e) {}
-  applyColWidths("hotel-table", "hotel-colgroup", [...DEFAULT_HOTEL_COL_WIDTHS]);
-}
+      container.innerHTML = filtered.map((day) => {
+        const realIndex = appData.days.findIndex(x => x.dayNum === day.dayNum);
+        const activitiesHtml = day.activities.map((act, actIdx) => `
+          <li class="activity-item">
+            <div class="activity-main">
+              <div>
+                <span class="activity-time">${escapeHtml(act.time)}</span>
+                <span class="activity-title">${escapeHtml(act.title)}</span>
+              </div>
+              <div class="activity-note">${escapeHtml(act.note)}</div>
+            </div>
+            <button class="btn btn-secondary btn-sm no-print" onclick="openEditModal(${realIndex}, ${actIdx})">✏️ 編輯</button>
+          </li>
+        `).join('');
 
-function resetFlightColWidths() {
-  try { localStorage.removeItem(FLIGHT_COL_WIDTHS_KEY); } catch (e) {}
-  applyColWidths("flight-table", "flight-colgroup", [...DEFAULT_FLIGHT_COL_WIDTHS]);
-}
+        return `
+          <article class="day-card ${day.isAdjusted ? 'adjusted-day' : ''}">
+            <div class="day-header">
+              <div class="day-title-wrap">
+                <span class="day-badge">D${day.dayNum}</span>
+                <span class="day-date">${escapeHtml(day.date)} — ${escapeHtml(day.title)}</span>
+                ${day.isAdjusted ? '<span class="adjusted-tag">✨ 路線調整核心日</span>' : ''}
+              </div>
+              <span class="stay-badge ${day.stayClass}">🛏️ ${escapeHtml(day.stayLabel)}</span>
+            </div>
+            ${day.logistics ? `<div class="logistics-alert"><div>${escapeHtml(day.logistics)}</div></div>` : ''}
+            <ul class="activity-list">${activitiesHtml}</ul>
+            <div style="margin-top:10px; text-align:right;" class="no-print">
+              <button class="btn btn-secondary btn-sm" onclick="addNewActivity(${realIndex})">＋ 新增此日行程筆記</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
 
-function resetTransportColWidths() {
-  try { localStorage.removeItem(TRANSPORT_COL_WIDTHS_KEY); } catch (e) {}
-  applyColWidths("transport-table", "transport-colgroup", [...DEFAULT_TRANSPORT_COL_WIDTHS]);
-}
+    // 編輯行程 Modal
+    function openEditModal(dayIdx, actIdx) {
+      editingTarget = { dayIdx, actIdx };
+      const act = appData.days[dayIdx].activities[actIdx];
+      document.getElementById('modalTitle').textContent = `編輯 D${appData.days[dayIdx].dayNum} (${appData.days[dayIdx].date}) 行程項目`;
+      document.getElementById('editTime').value = act.time;
+      document.getElementById('editTitle').value = act.title;
+      document.getElementById('editNote').value = act.note;
+      document.getElementById('editModal').classList.add('open');
+    }
 
-function initTableColumnResizers(tableId, colgroupId, theadRowId, storageKey, defaults) {
-  const widths = loadColWidths(storageKey, defaults);
-  applyColWidths(tableId, colgroupId, widths);
-  const ths = document.querySelectorAll(`#${theadRowId} th`);
-  ths.forEach((th, idx) => {
-    const handle = document.createElement("div");
-    handle.className = "col-resizer no-print";
-    handle.title = "左右拖曳調整欄寬（雙擊恢復預設寬度）";
+    function addNewActivity(dayIdx) {
+      appData.days[dayIdx].activities.push({
+        time: '彈性時段',
+        title: '新增景點或餐廳筆記',
+        note: '點擊右側編輯按鈕填寫詳細資訊'
+      });
+      saveData(false);
+      renderItinerary();
+      openEditModal(dayIdx, appData.days[dayIdx].activities.length - 1);
+    }
 
-    handle.addEventListener("dblclick", e => {
-      e.stopPropagation();
-      const cur = loadColWidths(storageKey, defaults);
-      cur[idx] = defaults[idx];
-      saveColWidths(storageKey, cur);
-      applyColWidths(tableId, colgroupId, cur);
-    });
+    function closeModal() {
+      document.getElementById('editModal').classList.remove('open');
+      editingTarget = null;
+    }
 
-    handle.addEventListener("pointerdown", e => {
-      e.preventDefault();
-      e.stopPropagation();
-      handle.setPointerCapture(e.pointerId);
-      handle.classList.add("resizing");
-      const startX = e.clientX;
-      const curWidths = loadColWidths(storageKey, defaults);
-      const startW = th.getBoundingClientRect().width || curWidths[idx];
-
-      const onMove = ev => {
-        const nextW = Math.max(40, Math.round(startW + (ev.clientX - startX)));
-        curWidths[idx] = nextW;
-        applyColWidths(tableId, colgroupId, curWidths);
+    function saveActivityEdit() {
+      if (!editingTarget) return;
+      const { dayIdx, actIdx } = editingTarget;
+      appData.days[dayIdx].activities[actIdx] = {
+        time: document.getElementById('editTime').value.trim() || '時段',
+        title: document.getElementById('editTitle').value.trim() || '未命名項目',
+        note: document.getElementById('editNote').value.trim()
       };
+      closeModal();
+      saveData(true);
+      renderItinerary();
+    }
 
-      const onUp = ev => {
-        handle.classList.remove("resizing");
-        handle.releasePointerCapture(ev.pointerId);
-        handle.removeEventListener("pointermove", onMove);
-        handle.removeEventListener("pointerup", onUp);
-        saveColWidths(storageKey, curWidths);
+    // 渲染住宿表
+    function renderHotels() {
+      const tbody = document.getElementById('hotelsBody');
+      let totalTWD = 0;
+
+      tbody.innerHTML = appData.hotels.map((h, idx) => {
+        const twd = toTWD(h.amount, h.currency);
+        totalTWD += twd;
+        const statusClass = h.status === 'confirmed' ? 'status-confirmed' : (h.status === 'modify' ? 'status-modify' : 'status-pending');
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(h.id)}</strong></td>
+            <td><input class="inline-input" style="width:108px;" value="${escapeHtml(h.dates)}" onchange="updateHotel(${idx}, 'dates', this.value)" /></td>
+            <td><input type="number" class="inline-input" style="width:54px; text-align:center;" value="${h.nights}" onchange="updateHotel(${idx}, 'nights', Number(this.value))" /></td>
+            <td><strong>${escapeHtml(h.city)}</strong></td>
+            <td><input class="inline-input" style="min-width:190px;" value="${escapeHtml(h.name)}" onchange="updateHotel(${idx}, 'name', this.value)" /></td>
+            <td>${escapeHtml(h.room)}</td>
+            <td>${escapeHtml(h.breakfast)}</td>
+            <td><span class="status-badge ${statusClass}">${escapeHtml(h.statusText)}</span></td>
+            <td>
+              <select class="inline-input" style="width:72px;" onchange="updateHotel(${idx}, 'currency', this.value)">
+                <option value="EUR" ${h.currency==='EUR'?'selected':''}>EUR</option>
+                <option value="JPY" ${h.currency==='JPY'?'selected':''}>JPY</option>
+                <option value="TWD" ${h.currency==='TWD'?'selected':''}>TWD</option>
+              </select>
+            </td>
+            <td style="text-align:right;">
+              <input type="number" class="inline-input num-input" value="${h.amount}" onchange="updateHotel(${idx}, 'amount', Number(this.value))" />
+            </td>
+            <td style="text-align:right; font-weight:700;">NT$ ${formatNum(twd)}</td>
+            <td style="text-align:right; color:var(--text-muted);">NT$ ${formatNum(twd / 6)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('hotelsFoot').innerHTML = `
+        <tr style="background:#F4F1EA; font-weight:800;">
+          <td colspan="10" style="text-align:right;">住宿總計 (13晚飯店 + 1晚臥鋪火車)：</td>
+          <td style="text-align:right; color:var(--navy);">NT$ ${formatNum(totalTWD)}</td>
+          <td style="text-align:right; color:var(--terracotta);">NT$ ${formatNum(totalTWD / 6)} /人</td>
+        </tr>
+      `;
+    }
+
+    function updateHotel(idx, field, val) {
+      appData.hotels[idx][field] = val;
+      saveData(true);
+      renderHotels();
+    }
+
+    function addHotelRow() {
+      const nextNum = appData.hotels.length + 1;
+      appData.hotels.push({
+        id: `s${nextNum}`,
+        dates: '6/XX – 6/XX',
+        nights: 1,
+        city: '新增城市',
+        name: '飯店名稱',
+        room: '雙人房 x 3間',
+        breakfast: '含早餐',
+        status: 'pending',
+        statusText: '🔵 待訂',
+        currency: 'EUR',
+        amount: 300
+      });
+      saveData(true);
+      renderHotels();
+    }
+
+    // 渲染航班與地面交通表
+    function renderTransport() {
+      // Flights
+      const fBody = document.getElementById('flightsBody');
+      let fTotalTWD = 0;
+
+      fBody.innerHTML = appData.flights.map((f, idx) => {
+        const twd = toTWD(f.amount, f.currency);
+        fTotalTWD += twd;
+        const isCancelled = f.status === 'cancelled';
+        const statusClass = f.status === 'confirmed' ? 'status-confirmed' : (f.status === 'pending' ? 'status-pending' : 'status-cancelled');
+
+        return `
+          <tr class="${isCancelled ? 'row-cancelled' : ''}">
+            <td><strong>${escapeHtml(f.id)}</strong></td>
+            <td>${escapeHtml(f.date)}</td>
+            <td><strong>${escapeHtml(f.route)}</strong></td>
+            <td>${escapeHtml(f.airline)}</td>
+            <td style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(f.note)}</td>
+            <td><span class="status-badge ${statusClass}">${escapeHtml(f.statusText)}</span></td>
+            <td>${escapeHtml(f.currency)}</td>
+            <td style="text-align:right;">
+              <input type="number" class="inline-input num-input" value="${f.amount}" ${isCancelled?'disabled':''} onchange="updateFlight(${idx}, Number(this.value))" />
+            </td>
+            <td style="text-align:right; font-weight:700;">NT$ ${formatNum(twd)}</td>
+            <td style="text-align:right; color:var(--text-muted);">NT$ ${formatNum(twd / 6)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('flightsFoot').innerHTML = `
+        <tr style="background:#F4F1EA; font-weight:800;">
+          <td colspan="8" style="text-align:right;">機票總計 (6人)：</td>
+          <td style="text-align:right; color:var(--navy);">NT$ ${formatNum(fTotalTWD)}</td>
+          <td style="text-align:right; color:var(--terracotta);">NT$ ${formatNum(fTotalTWD / 6)} /人</td>
+        </tr>
+      `;
+
+      // Ground
+      const gBody = document.getElementById('groundBody');
+      let gTotalTWD = 0;
+
+      gBody.innerHTML = appData.ground.map((g, idx) => {
+        const twd = toTWD(g.amount, g.currency);
+        gTotalTWD += twd;
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(g.id)}</strong></td>
+            <td style="white-space:nowrap;">${escapeHtml(g.date)}</td>
+            <td><input class="inline-input" style="min-width:240px;" value="${escapeHtml(g.route)}" onchange="updateGround(${idx}, 'route', this.value)" /></td>
+            <td style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(g.note)}</td>
+            <td>
+              <select class="inline-input" style="width:72px;" onchange="updateGround(${idx}, 'currency', this.value)">
+                <option value="EUR" ${g.currency==='EUR'?'selected':''}>EUR</option>
+                <option value="TWD" ${g.currency==='TWD'?'selected':''}>TWD</option>
+              </select>
+            </td>
+            <td style="text-align:right;">
+              <input type="number" class="inline-input num-input" value="${g.amount}" onchange="updateGround(${idx}, 'amount', Number(this.value))" />
+            </td>
+            <td style="text-align:right; font-weight:700;">NT$ ${formatNum(twd)}</td>
+            <td style="text-align:right; color:var(--text-muted);">NT$ ${formatNum(twd / 6)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('groundFoot').innerHTML = `
+        <tr style="background:#F4F1EA; font-weight:800;">
+          <td colspan="6" style="text-align:right;">地面包車、渡輪與臥鋪火車總計 (6人)：</td>
+          <td style="text-align:right; color:var(--navy);">NT$ ${formatNum(gTotalTWD)}</td>
+          <td style="text-align:right; color:var(--terracotta);">NT$ ${formatNum(gTotalTWD / 6)} /人</td>
+        </tr>
+      `;
+    }
+
+    function updateFlight(idx, amount) {
+      appData.flights[idx].amount = amount;
+      saveData(true);
+      renderTransport();
+    }
+
+    function updateGround(idx, field, val) {
+      appData.ground[idx][field] = val;
+      saveData(true);
+      renderTransport();
+    }
+
+    function addGroundRow() {
+      const nextNum = appData.ground.length + 1;
+      appData.ground.push({
+        id: `t${nextNum}`,
+        date: '6/XX',
+        route: '新增交通接駁項目',
+        note: '6人合計費用',
+        currency: 'EUR',
+        amount: 60
+      });
+      saveData(true);
+      renderTransport();
+    }
+
+    // 渲染待辦清單
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      const groups = {};
+      appData.todos.forEach((t, idx) => {
+        if (!groups[t.group]) groups[t.group] = [];
+        groups[t.group].push({ ...t, idx });
+      });
+
+      container.innerHTML = Object.entries(groups).map(([groupName, items]) => {
+        const doneCount = items.filter(i => i.done).length;
+        const itemsHtml = items.map(item => `
+          <label class="todo-item ${item.done ? 'done' : ''}">
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTodo(${item.idx})" />
+            <div>
+              <span class="todo-text">${escapeHtml(item.text)}</span>
+              <span class="todo-meta">⏰ 建議時程：${escapeHtml(item.due)}</span>
+            </div>
+          </label>
+        `).join('');
+
+        return `
+          <div class="checklist-group">
+            <h3>
+              <span>${escapeHtml(groupName)}</span>
+              <span style="font-size:0.8rem; color:var(--olive);">${doneCount} / ${items.length}</span>
+            </h3>
+            ${itemsHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleTodo(idx) {
+      appData.todos[idx].done = !appData.todos[idx].done;
+      saveData(true);
+      renderChecklist();
+    }
+
+    function addCustomTodo() {
+      const input = document.getElementById('newTodoInput');
+      const text = input.value.trim();
+      if (!text) return;
+      appData.todos.push({
+        id: `td_${Date.now()}`,
+        group: '📝 自訂行前待辦事項',
+        text,
+        due: '出發前確認',
+        done: false
+      });
+      input.value = '';
+      saveData(true);
+      renderChecklist();
+    }
+
+    // JSON 匯出 / 匯入 / 重設
+    function exportJSON() {
+      const payload = {
+        CloudSyncData: {
+          exportedAt: new Date().toISOString(),
+          source: '2027-EUR-travel-MIL-SIL-MIL',
+          data: appData
+        },
+        ...appData
       };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `2027-Italy-Sicily-6pax-itinerary-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📤 已匯出 JSON 備份檔');
+    }
 
-      handle.addEventListener("pointermove", onMove);
-      handle.addEventListener("pointerup", onUp);
-    });
+    function triggerImport() {
+      document.getElementById('jsonFileInput').click();
+    }
 
-    th.appendChild(handle);
-  });
-}
+    function handleImportJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const imported = parsed.CloudSyncData?.data || parsed;
+          if (imported.days && imported.hotels && imported.flights && imported.ground) {
+            appData = imported;
+            saveData(true);
+            initRender();
+            showToast('📥 成功匯入 JSON 行程資料');
+          } else {
+            showToast('❌ JSON 格式不相符，請確認檔案內容');
+          }
+        } catch (err) {
+          showToast('❌ 讀取 JSON 檔案失敗');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
 
-// 初始化載入本地快取，並啟動雲端同步
-initTableColumnResizers("hotel-table", "hotel-colgroup", "hotel-thead-row", COL_WIDTHS_KEY, DEFAULT_HOTEL_COL_WIDTHS);
-initTableColumnResizers("flight-table", "flight-colgroup", "flight-thead-row", FLIGHT_COL_WIDTHS_KEY, DEFAULT_FLIGHT_COL_WIDTHS);
-initTableColumnResizers("transport-table", "transport-colgroup", "transport-thead-row", TRANSPORT_COL_WIDTHS_KEY, DEFAULT_TRANSPORT_COL_WIDTHS);
-const initCfg = getCloudConfig();
-document.getElementById("auto-sync-chk").checked = initCfg.autoSync;
-loadRates();
-renderHotelTable();
-renderFlightTable();
-renderTransportTable();
-renderDays();
-if (window.matchMedia) {
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-    renderHotelTable();
-    renderDays();
-  });
-}
-pullFromCloud(false);
-</script>
+    function resetDefaultData() {
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveData(true);
+      initRender();
+      showToast('🔄 已重設為 2027 調整版預設行程');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function initRender() {
+      recalculateAll();
+      renderQuickSummary();
+      renderMapMode();
+      renderItinerary();
+      renderHotels();
+      renderTransport();
+      renderChecklist();
+    }
+
+    window.addEventListener('DOMContentLoaded', initRender);
+  </script>
 </body>
 </html>
